@@ -453,7 +453,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ok: false,
           needsGithubAction: true,
           message:
-            'In-browser instant web search requires the Supabase Edge Function (`web-research`). Without Supabase, click "Run Live Web Sync on GitHub" and enter this school name in `target_query` — it will search the web and update your live site automatically!',
+            'In-browser instant web search requires the Supabase Edge Function (`web-research`). Without Supabase, click "Run Live Web Sync on GitHub" and enter this school name in `target_query` ??? it will search the web and update your live site automatically!',
         };
       }
 
@@ -542,9 +542,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             changelog: [
               {
                 timestamp: new Date().toISOString(),
-                type: 'discovered',
+                type: 'discovered' as const,
                 school_name: newSchool.name,
-                summary: `Live web search added ${newSchool.name} — ${newProgram.name} (${newSchool.global_tier}, ${newSchool.credibility_score}/100).`,
+                summary: `Live web search added ${newSchool.name} ??? ${newProgram.name} (${newSchool.global_tier}, ${newSchool.credibility_score}/100).`,
                 source_url: newProgram.official_url,
               },
               ...prev.syncMeta.changelog,
@@ -554,7 +554,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
         return {
           ok: true,
-          addedSchoolName: `${newSchool.name} — ${newProgram.name}`,
+          addedSchoolName: `${newSchool.name} ??? ${newProgram.name}`,
           message: `Found and added ${newSchool.name} (${newProgram.name}) with ${newDeadlines.length} round(s)!`,
         };
       } catch (err) {
