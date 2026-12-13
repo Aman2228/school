@@ -1,7 +1,7 @@
 {
   "sync_meta": {
-    "last_synced_at": "2026-12-13T20:58:59Z",
-    "sync_source": "baseline",
+    "last_synced_at": "2026-12-13T21:09:28.582Z",
+    "sync_source": "github-actions-web",
     "total_schools": 63,
     "total_programs": 118,
     "newly_discovered_school_ids": [],
