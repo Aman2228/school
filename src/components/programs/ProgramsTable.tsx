@@ -273,11 +273,11 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
                 <span className="text-xs font-medium">
                   {nextDeadlineObj.deadline?.deadline_at
                     ? formatShortDate(nextDeadlineObj.deadline.deadline_at, settings.timezone)
-                    : nextDeadlineObj.deadline?.round_label ?? '—'}
+                    : nextDeadlineObj.deadline?.round_label ?? '???'}
                 </span>
               </div>
               <div className="text-[11px] text-muted-foreground">
-                {nextDeadlineObj.deadline?.round_label ? `${nextDeadlineObj.deadline.round_label} · ` : ''}
+                {nextDeadlineObj.deadline?.round_label ? `${nextDeadlineObj.deadline.round_label} ?? ` : ''}
                 {nextDeadlineObj.openRounds}/{nextDeadlineObj.totalRounds} rounds open
               </div>
               {nextDeadlineObj.deadline && <ConfidenceBadge deadline={nextDeadlineObj.deadline} compact />}
@@ -307,7 +307,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
                 )}
               </div>
               <div className="text-[11px] text-muted-foreground">
-                {p.test_waiver_possible ? 'Waiver/Optional' : 'Exam req.'} ·{' '}
+                {p.test_waiver_possible ? 'Waiver/Optional' : 'Exam req.'} ??{' '}
                 {p.accepts_freshers ? 'Freshers OK' : 'Exp. req.'}
               </div>
             </div>
@@ -434,7 +434,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
         </div>
         <div className="flex items-center gap-1.5">
           <Button
-            variant={isRankSorted ? 'primary' : 'outline'}
+            variant={isRankSorted ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSorting([{ id: 'rank', desc: true }])}
             title="Sort by credibility & popularity score"
@@ -442,7 +442,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
             <Award className="h-3.5 w-3.5" /> Top Ranked
           </Button>
           <Button
-            variant={!isRankSorted ? 'primary' : 'outline'}
+            variant={!isRankSorted ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSorting([{ id: 'nextDeadline', desc: false }])}
             title="Sort by soonest open deadline"
@@ -598,7 +598,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
           Showing <strong className="text-foreground">{tableData.length}</strong> of {programsWithRelations.length} ranked programs
         </span>
         <Link href="/compare" className="text-primary hover:underline font-medium">
-          Compare up to 4 programs →
+          Compare up to 4 programs ???
         </Link>
       </div>
 
