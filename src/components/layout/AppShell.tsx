@@ -26,10 +26,10 @@ import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/programs', label: 'Programs', icon: GraduationCap },
+  { href: '/programs', label: 'Schools', icon: GraduationCap },
   { href: '/calendar', label: 'Calendar', icon: CalendarDays },
   { href: '/compare', label: 'Compare', icon: GitCompare },
-  { href: '/admin', label: 'Data Admin', icon: Database },
+  { href: '/admin', label: 'Live Fetch', icon: Database },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
