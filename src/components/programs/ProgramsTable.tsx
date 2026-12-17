@@ -21,6 +21,7 @@ import {
   X,
   Award,
   Clock,
+  ShieldCheck,
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import {
@@ -29,7 +30,7 @@ import {
   GLOBAL_TIERS,
   type ProgramWithRelations,
 } from '@/lib/database.types';
-import { resolveNextDeadline, urgencyMeta, formatShortDate } from '@/lib/deadlines';
+import { resolveNextDeadline, urgencyMeta, formatShortDate, isDeadlineStale } from '@/lib/deadlines';
 import { formatMoney, cn } from '@/lib/utils';
 import { SchoolAvatar } from '@/components/shared/SchoolAvatar';
 import { ConfidenceBadge } from '@/components/shared/ConfidenceBadge';
@@ -54,6 +55,7 @@ type PresetId =
   | 'freshers-mim'
   | 'closing-30'
   | 'no-gmat'
+  | 'needs-verify'
   | 'shortlisted';
 
 const PRESETS: { id: PresetId; label: string }[] = [
@@ -64,12 +66,12 @@ const PRESETS: { id: PresetId; label: string }[] = [
   { id: 'deferred-mba', label: 'Deferred MBAs' },
   { id: 'freshers-mim', label: 'Freshers MiM' },
   { id: 'closing-30', label: 'Closing in 30d' },
-  { id: 'no-gmat', label: 'No GMAT / Waiver' },
+  { id: 'needs-verify', label: 'Needs Verify' },
   { id: 'shortlisted', label: 'My Applications' },
 ];
 
 export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: string) => void }) {
-  const { programsWithRelations, setApplicationStatus, settings } = useStore();
+  const { programsWithRelations, setApplicationStatus, verifyDeadlineNow, settings } = useStore();
 
   const [search, setSearch] = useState('');
   const [regionFilter, setRegionFilter] = useState('all');
@@ -181,6 +183,10 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
           }
         }
 
+        if (activePreset === 'needs-verify') {
+          if (!program.deadlines.some((d) => isDeadlineStale(d, now))) return false;
+        }
+
         if (statusFilter === 'ACTIVE_ONLY') {
           if (!program.application || program.application.status === 'skipped') return false;
         } else if (statusFilter === 'untracked') {
@@ -208,6 +214,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
     withinDays,
     statusFilter,
     maxTuition,
+    activePreset,
   ]);
 
   const columns = useMemo(
@@ -273,14 +280,30 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
                 <span className="text-xs font-medium">
                   {nextDeadlineObj.deadline?.deadline_at
                     ? formatShortDate(nextDeadlineObj.deadline.deadline_at, settings.timezone)
-                    : nextDeadlineObj.deadline?.round_label ?? '???'}
+                    : nextDeadlineObj.deadline?.round_label ?? '—'}
                 </span>
               </div>
               <div className="text-[11px] text-muted-foreground">
-                {nextDeadlineObj.deadline?.round_label ? `${nextDeadlineObj.deadline.round_label} ?? ` : ''}
+                {nextDeadlineObj.deadline?.round_label ? `${nextDeadlineObj.deadline.round_label} · ` : ''}
                 {nextDeadlineObj.openRounds}/{nextDeadlineObj.totalRounds} rounds open
               </div>
-              {nextDeadlineObj.deadline && <ConfidenceBadge deadline={nextDeadlineObj.deadline} compact />}
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {nextDeadlineObj.deadline && <ConfidenceBadge deadline={nextDeadlineObj.deadline} compact />}
+                {nextDeadlineObj.deadline && isDeadlineStale(nextDeadlineObj.deadline) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const url = nextDeadlineObj.deadline?.source_url || info.row.original.program.official_url;
+                      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+                      verifyDeadlineNow(nextDeadlineObj.deadline!.id);
+                    }}
+                    className="inline-flex items-center gap-0.5 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200"
+                    title="Open official source & mark verified"
+                  >
+                    <ShieldCheck className="h-2.5 w-2.5" /> Verify
+                  </button>
+                )}
+              </div>
             </div>
           );
         },
@@ -307,7 +330,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
                 )}
               </div>
               <div className="text-[11px] text-muted-foreground">
-                {p.test_waiver_possible ? 'Waiver/Optional' : 'Exam req.'} ??{' '}
+                {p.test_waiver_possible ? 'Waiver/Optional' : 'Exam req.'} ·{' '}
                 {p.accepts_freshers ? 'Freshers OK' : 'Exp. req.'}
               </div>
             </div>
@@ -382,7 +405,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
         },
       }),
     ],
-    [onSelectProgram, setApplicationStatus, settings.timezone]
+    [onSelectProgram, setApplicationStatus, verifyDeadlineNow, settings.timezone]
   );
 
   const table = useReactTable({
@@ -598,7 +621,7 @@ export function ProgramsTable({ onSelectProgram }: { onSelectProgram: (id: strin
           Showing <strong className="text-foreground">{tableData.length}</strong> of {programsWithRelations.length} ranked programs
         </span>
         <Link href="/compare" className="text-primary hover:underline font-medium">
-          Compare up to 4 programs ???
+          Compare up to 4 programs →
         </Link>
       </div>
 
