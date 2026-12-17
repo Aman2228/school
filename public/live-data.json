@@ -1,11 +1,18 @@
 {
   "sync_meta": {
-    "last_synced_at": "2026-12-17T01:33:49.890Z",
-    "sync_source": "github-actions-web",
-    "total_schools": 63,
-    "total_programs": 118,
+    "last_synced_at": "2026-12-17T15:22:55Z",
+    "sync_source": "baseline",
+    "total_schools": 70,
+    "total_programs": 125,
     "newly_discovered_school_ids": [],
     "changelog": [
+      {
+        "timestamp": "2026-12-17T15:22:55Z",
+        "type": "verified",
+        "school_name": "Live Verification Pass (Dec 17, 2026)",
+        "summary": "Verified 9 previously TBD programs (Booth MiM & Scholars, Oxford MFE, Cambridge MPhil, MIT MFin, Mannheim MMM, SSE, IIM Mumbai, IMI Delhi) with scholarship info & added 7 schools (Duke Fuqua MMS, IIM Udaipur/Trichy/Ranchi, IIT KGP VGSoM, IIT Madras DoMS, GIM Goa).",
+        "source_url": null
+      },
       {
         "timestamp": "2026-12-13T20:58:59Z",
         "type": "discovered",
@@ -351,6 +358,22 @@
       "ranking_summary": "Oxbridge Prestige · Top UK MPhil Management",
       "accreditations": [
         "EQUIS"
+      ],
+      "is_new_discovery": false
+    },
+    {
+      "id": "b594ba19-3b13-5ac8-8d73-26cc4a24de6b",
+      "name": "Duke University — Fuqua School of Business",
+      "country": "United States",
+      "city": "Durham, NC",
+      "website": "https://www.fuqua.duke.edu",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "S-Tier",
+      "credibility_score": 93,
+      "ranking_summary": "US Top 10 Business School · Premier STEM MiM (MMS)",
+      "accreditations": [
+        "AACSB"
       ],
       "is_new_discovery": false
     },
@@ -899,6 +922,70 @@
       "is_new_discovery": false
     },
     {
+      "id": "e252b9a4-c4e0-5199-942c-27617f536127",
+      "name": "IIM Udaipur",
+      "country": "India",
+      "city": "Udaipur",
+      "website": "https://www.iimu.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 1",
+      "credibility_score": 85,
+      "ranking_summary": "AACSB Accredited · Fastest-Rising New IIM (FT MiM Global)",
+      "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": false
+    },
+    {
+      "id": "5cbd667d-a17a-5b14-b249-108fb768d657",
+      "name": "IIT Kharagpur — VGSoM",
+      "country": "India",
+      "city": "Kharagpur",
+      "website": "https://som.iitkgp.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 1",
+      "credibility_score": 85,
+      "ranking_summary": "NIRF Top 20 · High-ROI Oldest IIT B-School",
+      "accreditations": [
+        "NIRF Top 20"
+      ],
+      "is_new_discovery": false
+    },
+    {
+      "id": "0190deaa-c0c7-59f1-b864-d16b59ad0411",
+      "name": "IIM Tiruchirappalli (Trichy)",
+      "country": "India",
+      "city": "Tiruchirappalli",
+      "website": "https://www.iimtrichy.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 1",
+      "credibility_score": 84,
+      "ranking_summary": "AMBA Accredited · Coordinating Institute IIM JAP 2027",
+      "accreditations": [
+        "AMBA"
+      ],
+      "is_new_discovery": false
+    },
+    {
+      "id": "d787f7ba-1c69-50a5-a22d-b0489d9ec377",
+      "name": "IIT Madras — DoMS",
+      "country": "India",
+      "city": "Chennai",
+      "website": "https://doms.iitm.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 1",
+      "credibility_score": 84,
+      "ranking_summary": "NIRF Top 20 · High-ROI Analytics & Operations MBA",
+      "accreditations": [
+        "NIRF Top 20"
+      ],
+      "is_new_discovery": false
+    },
+    {
       "id": "4248a2d6-b38a-524c-9dc1-6c0081b2051f",
       "name": "SIBM Pune",
       "country": "India",
@@ -911,6 +998,22 @@
       "ranking_summary": "NIRF Top 15 · Flagship Symbiosis MBA",
       "accreditations": [
         "NIRF Top 15"
+      ],
+      "is_new_discovery": false
+    },
+    {
+      "id": "f85d864b-e9b0-514f-a720-4688f881ff1d",
+      "name": "IIM Ranchi",
+      "country": "India",
+      "city": "Ranchi",
+      "website": "https://iimranchi.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 83,
+      "ranking_summary": "NIRF Top 20 · Strong Core & HR MBA",
+      "accreditations": [
+        "NIRF Top 20"
       ],
       "is_new_discovery": false
     },
@@ -1007,6 +1110,22 @@
       "ranking_summary": "AACSB Accredited · Marketing Legacy",
       "accreditations": [
         "AACSB"
+      ],
+      "is_new_discovery": false
+    },
+    {
+      "id": "197c17a2-c1a5-57cf-be31-6bd85c6bdcb6",
+      "name": "GIM Goa (Goa Institute of Management)",
+      "country": "India",
+      "city": "Sanquelim, Goa",
+      "website": "https://gim.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 79,
+      "ranking_summary": "AMBA Accredited · Top Private B-School (Core / BDA / HCM)",
+      "accreditations": [
+        "AMBA"
       ],
       "is_new_discovery": false
     },
@@ -2646,7 +2765,7 @@
       "currency": "INR",
       "application_fee": 2500,
       "official_url": "https://www.imi.edu/delhi/pgdm-admission",
-      "notes": "Separate IMI form (₹2,500 + GST). Accepts CAT 2026, XAT 2027, and GMAT. Holistic shortlisting + PI in Jan 2027."
+      "notes": "Separate IMI form (₹2,500 + GST). Accepts CAT 2026, XAT 2027, and GMAT. Holistic shortlisting + PI in Jan 2027. | URGENT: Closes Dec 19, 2026. Scholarships: Up to 100% merit/pre-admission tuition waivers."
     },
     {
       "id": "a103c7f5-7972-53e9-9706-3091a919449f",
@@ -2871,7 +2990,7 @@
       "currency": "USD",
       "application_fee": 150,
       "official_url": "https://mitsloan.mit.edu/mfin",
-      "notes": "STEM-designated 18-month (or 12-month) flagship quant/corporate finance master's for freshers and early-career grads. Exact 2027 cutoff auto-verified via web sync."
+      "notes": "STEM-designated 18-month (or 12-month) flagship quant/corporate finance master's for freshers and early-career grads. Exact 2027 cutoff auto-verified via web sync. | Scholarships: MIT MFin Fellowship (auto-considered for all incl. international) + RA/TA positions; GMAT/GRE optional; no TOEFL/IELTS accepted."
     },
     {
       "id": "1f42c58a-e844-59c9-90f8-dcc4cb6a03d6",
@@ -2931,7 +3050,7 @@
       "currency": "USD",
       "application_fee": 0,
       "official_url": "https://www.chicagobooth.edu/mba/full-time/admissions/chicago-booth-scholars",
-      "notes": "M7 analytical/finance powerhouse. Waived application fee ($0). Expected early April 2027 — exact date auto-verified via web sync."
+      "notes": "M7 analytical/finance powerhouse. Waived application fee ($0). Expected early April 2027 — exact date auto-verified via web sync. | Scholarships: Merit scholarships awarded upon matriculation; $250 app fee waived ($0)."
     },
     {
       "id": "667cdb32-e62f-5a04-918e-b81a2941453d",
@@ -2951,7 +3070,7 @@
       "currency": "USD",
       "application_fee": 100,
       "official_url": "https://www.chicagobooth.edu/masters-in-management",
-      "notes": "10-month STEM-eligible MiM from Chicago Booth designed for recent graduates (<=2 yrs work-ex). Exact 2027 rounds auto-verified via web sync."
+      "notes": "10-month STEM-eligible MiM from Chicago Booth designed for recent graduates (<=2 yrs work-ex). Exact 2027 rounds auto-verified via web sync. | Scholarships: Merit-based Booth scholarships considered automatically; GMAT/GRE waiver possible for 3.4+ GPA with 3+ STEM/quant courses."
     },
     {
       "id": "58dda103-ddeb-536d-a915-6a2be258c371",
@@ -3053,7 +3172,7 @@
       "currency": "GBP",
       "application_fee": 150,
       "official_url": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics",
-      "notes": "World-top pre-experience finance master's (9 months, Sep-Jun). 2027 tuition £66,690. GMAT/GRE required; IELTS 7.5 / TOEFL 110; 500-word personal statement. Exact 2027 stage dates auto-verified via web sync."
+      "notes": "World-top pre-experience finance master's (9 months, Sep-Jun). 2027 tuition £66,690. GMAT/GRE required; IELTS 7.5 / TOEFL 110; 500-word personal statement. Exact 2027 stage dates auto-verified via web sync. | Scholarships: Auto-considered for Saïd scholarships (e.g. Eddid Financial £23k, cutoff Jan 6, 2027). Apply by Stage 2 for max funding."
     },
     {
       "id": "26fbff6f-58b7-5dc2-9063-da8a79a42fdb",
@@ -3072,7 +3191,7 @@
       "currency": "GBP",
       "application_fee": 85,
       "official_url": "https://www.jbs.cam.ac.uk/programmes/mphil-management/",
-      "notes": "Designed specifically for non-business graduates (engineering, science, humanities) with <1 yr full-time work experience. GMAT/GRE not required. Auto-verified via web sync."
+      "notes": "Designed specifically for non-business graduates (engineering, science, humanities) with <1 yr full-time work experience. GMAT/GRE not required. Auto-verified via web sync. | Scholarships: Wolfson (£25k–£53k), Commonwealth, British Council & Cambridge Trust funding — apply early before Feb 25, 2027."
     },
     {
       "id": "b0516bcc-c56d-5e16-8201-1bc8a38adb1d",
@@ -3153,7 +3272,7 @@
       "currency": "EUR",
       "application_fee": 0,
       "official_url": "https://www.bwl.uni-mannheim.de/en/programs/mmm/",
-      "notes": "Triple-accredited German public university (~€1,500/sem non-EU tuition in Baden-Württemberg). Massive ROI. Exact 2027 window auto-verified via web sync."
+      "notes": "Triple-accredited German public university (~€1,500/sem non-EU tuition in Baden-Württemberg). Massive ROI. Exact 2027 window auto-verified via web sync. | Window opens Apr 1, 2027. Scholarships: DAAD & Deutschlandstipendium; ~€1,500/sem non-EU tuition."
     },
     {
       "id": "2bfa0273-7dd0-5c79-aff7-4caeb6c688b1",
@@ -3173,7 +3292,7 @@
       "currency": "SEK",
       "application_fee": 900,
       "official_url": "https://www.hhs.se/en/education/msc/mbm/",
-      "notes": "Nordic #1 business school (FT Top 20 MiM). Exact Jan 2027 application deadline auto-verified via web sync."
+      "notes": "Nordic #1 business school (FT Top 20 MiM). Exact Jan 2027 application deadline auto-verified via web sync. | App fee: FREE (SEK 0). Scholarships: SSE tuition waivers & Swedish Institute scholarships available for non-EU students."
     },
     {
       "id": "efaa9bc8-3a18-5161-938d-ada8bd21f377",
@@ -3269,7 +3388,7 @@
       "currency": "INR",
       "application_fee": 2000,
       "official_url": "https://iimmumbai.ac.in",
-      "notes": "NIRF Top 10 & India's #1 Operations/Supply Chain B-school in Mumbai. Full-time MBA form opens post-CAT results (auto-verified via web sync)."
+      "notes": "NIRF Top 10 & India's #1 Operations/Supply Chain B-school in Mumbai. Full-time MBA form opens post-CAT results (auto-verified via web sync). | Scholarships: Need-based & merit tuition waivers + GoI Central Sector scholarships."
     },
     {
       "id": "cf8bc574-5e66-54b8-81ac-95fa1d9f789b",
@@ -3470,6 +3589,142 @@
       "application_fee": 1700,
       "official_url": "https://xim.edu.in",
       "notes": "Strong legacy Tier-2 Indian B-school accepting CAT, XAT, GMAT, and XGMT. Exact cutoff auto-verified via web sync."
+    },
+    {
+      "id": "58de3515-f254-5d4b-800f-90f03c4e1db2",
+      "school_id": "b594ba19-3b13-5ac8-8d73-26cc4a24de6b",
+      "name": "Master of Management Studies (MMS)",
+      "degree_type": "MiM",
+      "duration_months": 10,
+      "intake": "Jul 2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": 2,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "USD",
+      "application_fee": 125,
+      "official_url": "https://www.fuqua.duke.edu/programs/duke-mms/admissions-facts-dates",
+      "notes": "10-month STEM-designated MiM for recent grads. Scholarships: Merit-based awards granted in every round (early R1/R2 strongly recommended for max scholarship & visa timing)."
+    },
+    {
+      "id": "38482559-f80f-55e2-a1ed-7d25b95a3a38",
+      "school_id": "e252b9a4-c4e0-5199-942c-27617f536127",
+      "name": "MBA (2-Year Full-Time)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "Jun 2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 2150000,
+      "currency": "INR",
+      "application_fee": 0,
+      "official_url": "https://www.iimu.ac.in",
+      "notes": "Admits via CAT 2026 + IIM CAP/JAP post-CAT registration. Scholarships: Need-based financial assistance & merit scholarships available."
+    },
+    {
+      "id": "f50391f7-55d1-5395-aeae-e89988798e27",
+      "school_id": "0190deaa-c0c7-59f1-b864-d16b59ad0411",
+      "name": "PGPM (MBA)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "Jun 2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1950000,
+      "currency": "INR",
+      "application_fee": 0,
+      "official_url": "https://www.iimtrichy.ac.in",
+      "notes": "Strong finance & consulting placements. Coordinating IIM for JAP 2027. Scholarships: Merit & need-based financial aid."
+    },
+    {
+      "id": "9e9361db-ffde-555c-ad0e-711df9f89100",
+      "school_id": "f85d864b-e9b0-514f-a720-4688f881ff1d",
+      "name": "MBA & MBA-HR",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "Jun 2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1920000,
+      "currency": "INR",
+      "application_fee": 0,
+      "official_url": "https://iimranchi.ac.in",
+      "notes": "Via CAT 2026 + CAP/JAP post-CAT registration. Scholarships: Need-based & GoI scholarships."
+    },
+    {
+      "id": "96d2f217-24cd-51fe-8fbf-8172eebf6a74",
+      "school_id": "5cbd667d-a17a-5b14-b249-108fb768d657",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "Jul 2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1304000,
+      "currency": "INR",
+      "application_fee": 1600,
+      "official_url": "https://som.iitkgp.ac.in",
+      "notes": "High ROI (~₹13L fee, median ~₹22.75 LPA). Opens post-CAT results (Jan–Feb 2027). Scholarships: Institute merit-cum-means & GoI aid."
+    },
+    {
+      "id": "2094806d-1ea3-58f4-897b-446ea57cfe9e",
+      "school_id": "d787f7ba-1c69-50a5-a22d-b0489d9ec377",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "Jul 2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1291000,
+      "currency": "INR",
+      "application_fee": 1600,
+      "official_url": "https://doms.iitm.ac.in",
+      "notes": "Strong ROI (~₹12.9L fee) & tech/analytics placements. Expected late Jan 2027 post-CAT result. Scholarships: Institute & GoI tuition waivers."
+    },
+    {
+      "id": "0b795b4b-4337-5c2b-850b-88241202bdeb",
+      "school_id": "197c17a2-c1a5-57cf-be31-6bd85c6bdcb6",
+      "name": "PGDM (Core / Big Data Analytics / BIFS)",
+      "degree_type": "PGDM",
+      "duration_months": 24,
+      "intake": "Jun 2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT",
+        "XAT",
+        "GMAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 2050000,
+      "currency": "INR",
+      "application_fee": 2000,
+      "official_url": "https://gim.ac.in",
+      "notes": "Scholarships: Academic Competence & Achievers scholarships (up to ₹5L tuition waiver)."
     }
   ],
   "deadlines": [
@@ -5344,28 +5599,6 @@
       "last_verified_at": null
     },
     {
-      "id": "9e39ee67-5f4a-5dc1-b510-3ad69815f6ca",
-      "program_id": "e1ca9010-a3f6-54de-bc8b-a4bfc2898718",
-      "round_label": "Round 1 Application Deadline",
-      "deadline_at": "2026-12-19T23:59:00+05:30",
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://admission.imi.edu/delhi/",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "69524674-b59a-5252-b14c-4824b1050378",
-      "program_id": "e1ca9010-a3f6-54de-bc8b-a4bfc2898718",
-      "round_label": "Phase 2 (If Announced)",
-      "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.imi.edu/delhi/pgdm-admission",
-      "last_verified_at": null
-    },
-    {
       "id": "0f8980b6-451b-5037-9acd-1d53d3db574b",
       "program_id": "a103c7f5-7972-53e9-9706-3091a919449f",
       "round_label": "Single Application Window",
@@ -5520,17 +5753,6 @@
       "last_verified_at": "2026-12-14"
     },
     {
-      "id": "5f2b2aaf-71b5-5f0b-9477-4633ef1b1380",
-      "program_id": "b7d005fc-ec57-54d8-9cc3-63932b60806a",
-      "round_label": "2027 Intake (Verify)",
-      "deadline_at": null,
-      "timezone": "America/New_York",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://mitsloan.mit.edu/mfin/admissions",
-      "last_verified_at": null
-    },
-    {
       "id": "e01d95ff-6d9b-54e0-97e2-21fbed583237",
       "program_id": "1f42c58a-e844-59c9-90f8-dcc4cb6a03d6",
       "round_label": "Deferred Enrollment Deadline",
@@ -5551,28 +5773,6 @@
       "confidence": "tracker",
       "source_url": "https://theartofapplying.com/deferred-mba-programs/",
       "last_verified_at": "2026-12-14"
-    },
-    {
-      "id": "d8b037d1-b9bc-5688-b782-3e3fe73d2a5c",
-      "program_id": "f989b532-2f9b-5f12-ab2e-d8149f62d457",
-      "round_label": "Booth Scholars Round (Verify)",
-      "deadline_at": null,
-      "timezone": "America/Chicago",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.chicagobooth.edu/mba/full-time/admissions/chicago-booth-scholars",
-      "last_verified_at": null
-    },
-    {
-      "id": "0b19960a-82b0-530c-a2fc-03d247769c3a",
-      "program_id": "667cdb32-e62f-5a04-918e-b81a2941453d",
-      "round_label": "2027 Intake Rounds (Verify)",
-      "deadline_at": null,
-      "timezone": "America/Chicago",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.chicagobooth.edu/masters-in-management/admissions",
-      "last_verified_at": null
     },
     {
       "id": "0fb69207-58d0-5696-9c57-ca111fb89cb1",
@@ -5641,28 +5841,6 @@
       "last_verified_at": "2026-12-14"
     },
     {
-      "id": "067907cc-cfc3-5e4b-9f0b-93f8b79c4caf",
-      "program_id": "94125cc0-7367-5ef8-ba51-aae69325e9b7",
-      "round_label": "2027 Stages (Verify)",
-      "deadline_at": null,
-      "timezone": "Europe/London",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics",
-      "last_verified_at": null
-    },
-    {
-      "id": "e20ba501-e978-5fe6-be69-4948ad71dc81",
-      "program_id": "26fbff6f-58b7-5dc2-9063-da8a79a42fdb",
-      "round_label": "2027 Intake (Verify)",
-      "deadline_at": null,
-      "timezone": "Europe/London",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://www.jbs.cam.ac.uk/programmes/mphil-management/",
-      "last_verified_at": null
-    },
-    {
       "id": "be2e3b94-1335-5726-a91c-bd45116ede65",
       "program_id": "b0516bcc-c56d-5e16-8201-1bc8a38adb1d",
       "round_label": "Rolling (Funding Cutoff)",
@@ -5693,28 +5871,6 @@
       "is_rolling": true,
       "confidence": "unverified",
       "source_url": "https://www.whu.edu/en/programs/master-in-management/",
-      "last_verified_at": null
-    },
-    {
-      "id": "1869368b-fcf3-5d23-9a1a-703634d41ee4",
-      "program_id": "9da94e17-aba0-5419-9bda-b160b44b259c",
-      "round_label": "Fall 2027 Window (Verify)",
-      "deadline_at": null,
-      "timezone": "Europe/Berlin",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.bwl.uni-mannheim.de/en/programs/mmm/",
-      "last_verified_at": null
-    },
-    {
-      "id": "ee800bd2-fd1c-5c9b-aac3-aa938fe4551d",
-      "program_id": "2bfa0273-7dd0-5c79-aff7-4caeb6c688b1",
-      "round_label": "2027 Intake (Verify)",
-      "deadline_at": null,
-      "timezone": "Europe/Stockholm",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.hhs.se/en/education/msc/mbm/",
       "last_verified_at": null
     },
     {
@@ -5760,17 +5916,6 @@
       "confidence": "tracker",
       "source_url": "https://www.masaischool.com/blog/iift-mba-admission-process/",
       "last_verified_at": "2026-12-14"
-    },
-    {
-      "id": "99ea0fa9-10ea-5515-980b-bec0e32ee57d",
-      "program_id": "d1cb7096-07cf-51fe-88d9-cc31b1d2c774",
-      "round_label": "Full-Time MBA (Post-CAT Form)",
-      "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://iimmumbai.ac.in",
-      "last_verified_at": null
     },
     {
       "id": "977284d7-fa7a-5db1-9e0e-50217f017aee",
@@ -5881,6 +6026,281 @@
       "confidence": "unverified",
       "source_url": "https://xim.edu.in",
       "last_verified_at": null
+    },
+    {
+      "id": "5dce3cd1-956a-5bfb-ba6e-60c2c2f6c056",
+      "program_id": "667cdb32-e62f-5a04-918e-b81a2941453d",
+      "round_label": "Round 1",
+      "deadline_at": "2026-10-08T23:59:00-05:00",
+      "timezone": "America/Chicago",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.chicagobooth.edu/master-in-management/admissions/how-to-apply",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "f33e8ab4-95b5-5eab-b48a-3f516a9d67ab",
+      "program_id": "667cdb32-e62f-5a04-918e-b81a2941453d",
+      "round_label": "Round 2",
+      "deadline_at": "2027-01-07T23:59:00-06:00",
+      "timezone": "America/Chicago",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.chicagobooth.edu/master-in-management/admissions/how-to-apply",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "0c64c4f0-13f3-5057-a4ed-f638831829a0",
+      "program_id": "667cdb32-e62f-5a04-918e-b81a2941453d",
+      "round_label": "Round 3",
+      "deadline_at": "2027-03-04T23:59:00-06:00",
+      "timezone": "America/Chicago",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.chicagobooth.edu/master-in-management/admissions/how-to-apply",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "fba3a02d-ac83-5264-8a8c-e1ce675b5803",
+      "program_id": "667cdb32-e62f-5a04-918e-b81a2941453d",
+      "round_label": "Round 4",
+      "deadline_at": "2027-04-29T23:59:00-05:00",
+      "timezone": "America/Chicago",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.chicagobooth.edu/master-in-management/admissions/how-to-apply",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "6c5b929c-48cf-5d01-81fc-6eef67a4e59a",
+      "program_id": "f989b532-2f9b-5f12-ab2e-d8149f62d457",
+      "round_label": "Booth Scholars Deadline",
+      "deadline_at": "2027-04-01T23:59:00-05:00",
+      "timezone": "America/Chicago",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.chicagobooth.edu/mba/early-career-programs/chicago-booth-scholars/application-process",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "da9e05f0-af73-5b0a-beba-c09a2273d7bd",
+      "program_id": "94125cc0-7367-5ef8-ba51-aae69325e9b7",
+      "round_label": "Stage 1",
+      "deadline_at": "2026-10-21T23:59:00+01:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "e9d32663-c6bb-5a13-a699-b5160f3abfc6",
+      "program_id": "94125cc0-7367-5ef8-ba51-aae69325e9b7",
+      "round_label": "Stage 2 (Scholarship Priority)",
+      "deadline_at": "2027-01-06T23:59:00+00:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "d16f5aa3-ae92-5c3d-8f85-bdad8d8ed85d",
+      "program_id": "94125cc0-7367-5ef8-ba51-aae69325e9b7",
+      "round_label": "Stage 3",
+      "deadline_at": "2027-03-03T23:59:00+00:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "60b73d78-d730-5190-b4b0-d7aac7b86624",
+      "program_id": "26fbff6f-58b7-5dc2-9063-da8a79a42fdb",
+      "round_label": "Final Closing Date",
+      "deadline_at": "2027-02-25T23:59:00+00:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.jbs.cam.ac.uk/masters-degrees/mphil-management/apply/",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "7339d08d-b514-5687-8283-a35ac24019d3",
+      "program_id": "b7d005fc-ec57-54d8-9cc3-63932b60806a",
+      "round_label": "2027 Entry Deadline",
+      "deadline_at": "2027-01-05T15:00:00-05:00",
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://mitsloan.mit.edu/mfin/admissions",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "4739d44c-cd6e-5c06-9130-3991321ea87c",
+      "program_id": "9da94e17-aba0-5419-9bda-b160b44b259c",
+      "round_label": "Single Application Window",
+      "deadline_at": "2027-05-15T23:59:00+02:00",
+      "timezone": "Europe/Berlin",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.bwl.uni-mannheim.de/en/programs/master/mmm/application-information/",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "79c431e4-c8dc-5045-b76c-eddb3c4be3e0",
+      "program_id": "2bfa0273-7dd0-5c79-aff7-4caeb6c688b1",
+      "round_label": "Early Application",
+      "deadline_at": "2026-11-15T23:59:00+01:00",
+      "timezone": "Europe/Stockholm",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.hhs.se/education/master/international-business/mib-application/",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "a11c2c6a-d600-5ebb-9411-ffdef8e9a88d",
+      "program_id": "2bfa0273-7dd0-5c79-aff7-4caeb6c688b1",
+      "round_label": "General Deadline",
+      "deadline_at": "2027-01-15T23:59:00+01:00",
+      "timezone": "Europe/Stockholm",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.hhs.se/education/master/international-business/mib-application/",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "a493aa6c-3d18-5c3d-bb08-cd127ed14d46",
+      "program_id": "d1cb7096-07cf-51fe-88d9-cc31b1d2c774",
+      "round_label": "Full-Time MBA Form",
+      "deadline_at": "2027-01-31T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "tracker",
+      "source_url": "https://www.careers360.com/mba/articles/iim-admission-dates-2027",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "028551e3-2451-5804-af4f-0b0a5899785f",
+      "program_id": "58de3515-f254-5d4b-800f-90f03c4e1db2",
+      "round_label": "Round 1",
+      "deadline_at": "2026-10-07T23:59:00-04:00",
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.fuqua.duke.edu/programs/duke-mms/admissions-facts-dates",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "c9a88a1a-7b5f-577b-8acc-3293e4a08e3d",
+      "program_id": "58de3515-f254-5d4b-800f-90f03c4e1db2",
+      "round_label": "Round 2 (Intl Priority)",
+      "deadline_at": "2027-01-13T23:59:00-05:00",
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.fuqua.duke.edu/programs/duke-mms/admissions-facts-dates",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "fb8d7dc5-3c6f-5452-976e-3dd79177e397",
+      "program_id": "58de3515-f254-5d4b-800f-90f03c4e1db2",
+      "round_label": "Round 3",
+      "deadline_at": "2027-03-04T23:59:00-05:00",
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.fuqua.duke.edu/programs/duke-mms/admissions-facts-dates",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "79271103-22df-5375-912b-d0bbcf2e9652",
+      "program_id": "58de3515-f254-5d4b-800f-90f03c4e1db2",
+      "round_label": "Round 4",
+      "deadline_at": "2027-04-13T23:59:00-04:00",
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.fuqua.duke.edu/programs/duke-mms/admissions-facts-dates",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "1c3c4c50-a816-5208-b66f-0dd460a504d3",
+      "program_id": "38482559-f80f-55e2-a1ed-7d25b95a3a38",
+      "round_label": "CAP / JAP Registration (Tentative)",
+      "deadline_at": "2027-01-23T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "tracker",
+      "source_url": "https://www.careers360.com/mba/articles/iim-admission-dates-2027",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "4a65817b-fb09-5ce8-a177-3d69e2635f97",
+      "program_id": "f50391f7-55d1-5395-aeae-e89988798e27",
+      "round_label": "JAP 2027 Registration (Tentative)",
+      "deadline_at": "2027-01-23T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "tracker",
+      "source_url": "https://cracku.in/iim-jap-registration-2027/",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "b0b4494e-08f6-5ab5-94ee-20ef39f8996c",
+      "program_id": "9e9361db-ffde-555c-ad0e-711df9f89100",
+      "round_label": "CAP / JAP Registration (Tentative)",
+      "deadline_at": "2027-01-23T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "tracker",
+      "source_url": "https://www.careers360.com/mba/articles/iim-admission-dates-2027",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "79ff6416-6819-517c-a48e-9ed6c395e44f",
+      "program_id": "96d2f217-24cd-51fe-8fbf-8172eebf6a74",
+      "round_label": "Post-CAT Application (Verify)",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://collegedunia.com/articles/g-190218-mba-forms-that-are-still-open-after-the-cat",
+      "last_verified_at": null
+    },
+    {
+      "id": "73609557-dd6c-5c9d-93a9-d6761a8720ee",
+      "program_id": "2094806d-1ea3-58f4-897b-446ea57cfe9e",
+      "round_label": "Post-CAT Application (Verify)",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://collegedunia.com/articles/g-190218-mba-forms-that-are-still-open-after-the-cat",
+      "last_verified_at": null
+    },
+    {
+      "id": "06a3a1fd-0bb8-5dad-892c-69c06c519b30",
+      "program_id": "0b795b4b-4337-5c2b-850b-88241202bdeb",
+      "round_label": "Application Cutoff",
+      "deadline_at": "2027-01-04T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "tracker",
+      "source_url": "https://collegedunia.com/articles/g-190218-mba-forms-that-are-still-open-after-the-cat",
+      "last_verified_at": "2026-12-17"
+    },
+    {
+      "id": "8d198cbf-a640-5c67-9921-4b5bf4b25422",
+      "program_id": "e1ca9010-a3f6-54de-bc8b-a4bfc2898718",
+      "round_label": "Application Cutoff",
+      "deadline_at": "2026-12-19T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "tracker",
+      "source_url": "https://collegedunia.com/articles/g-190218-mba-forms-that-are-still-open-after-the-cat",
+      "last_verified_at": "2026-12-17"
     }
   ]
 }
