@@ -132,7 +132,7 @@ Return ONLY valid JSON matching this exact structure (no markdown commentary):
   "currency": "EUR",
   "application_fee": 150,
   "tests_accepted": ["GMAT", "GRE"],
-  "notes_update": "short 1-sentence factual note or null",
+  "notes_update": "short 1-sentence factual note incl. scholarships, waivers & scholarship cutoffs or null",
   "deadlines": [
     {
       "round_label": "Round 1",
