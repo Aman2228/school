@@ -39,6 +39,8 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const GITHUB_REPO = process.env.NEXT_PUBLIC_GITHUB_REPO || 'Aman2228/school';
 export const GITHUB_ACTIONS_SYNC_URL = `https://github.com/${GITHUB_REPO}/actions/workflows/sync-web.yml`;
 
+const SHARED_OWNER_ID = '00000000-0000-0000-0000-000000000001';
+
 const DEFAULT_SETTINGS: UserSettings = {
   timezone: 'Asia/Kolkata',
   reminder_days: [30, 14, 7, 3, 1],
@@ -216,7 +218,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     syncMeta: BASELINE_SYNC_META,
   });
 
-  const mode: 'supabase' | 'local' = isSupabaseConfigured && user ? 'supabase' : 'local';
+  const mode: 'supabase' | 'local' = isSupabaseConfigured ? 'supabase' : 'local';
 
   // Theme application
   useEffect(() => {
@@ -321,7 +323,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [fetchAndMergeLiveJson, persistLocal]);
 
   const loadSupabase = useCallback(
-    async (activeUser: User) => {
+    async (activeUser?: User | null) => {
       const supabase = getSupabaseClient();
       if (!supabase) return;
       setLoading(true);
@@ -333,7 +335,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           supabase.from('deadlines').select('*').order('deadline_at', { ascending: true }),
           supabase.from('applications').select('*'),
           supabase.from('tasks').select('*'),
-          supabase.from('settings').select('*').eq('owner', activeUser.id).maybeSingle(),
+          supabase.from('settings').select('*').eq('owner', SHARED_OWNER_ID).maybeSingle(),
         ]);
 
         if (schoolsRes.error) throw schoolsRes.error;
@@ -342,8 +344,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ? (settingsRes.data as UserSettings)
           : {
               ...DEFAULT_SETTINGS,
-              owner: activeUser.id,
-              email: activeUser.email ?? null,
+              owner: SHARED_OWNER_ID,
+              email: activeUser?.email ?? null,
               ics_token: generateId(),
             };
 
@@ -351,7 +353,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const nowIso = new Date().toISOString();
         const upsertedSettings = {
           ...settingsRow,
-          owner: activeUser.id,
+          owner: SHARED_OWNER_ID,
           last_opened_at: nowIso,
         };
         await supabase.from('settings').upsert(upsertedSettings, { onConflict: 'owner' });
@@ -390,21 +392,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (!active) return;
       const sessionUser = data.session?.user ?? null;
       setUser(sessionUser);
-      if (sessionUser) {
-        loadSupabase(sessionUser);
-      } else {
-        loadLocal();
-      }
+      loadSupabase(sessionUser);
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       const nextUser = session?.user ?? null;
       setUser(nextUser);
-      if (nextUser) {
-        loadSupabase(nextUser);
-      } else {
-        loadLocal();
-      }
+      loadSupabase(nextUser);
     });
 
     return () => {
@@ -453,7 +447,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ok: false,
           needsGithubAction: true,
           message:
-            'In-browser instant web search requires the Supabase Edge Function (`web-research`). Without Supabase, click "Run Live Web Sync on GitHub" and enter this school name in `target_query` ??? it will search the web and update your live site automatically!',
+            'In-browser instant web search requires the Supabase Edge Function (`web-research`). Without Supabase, click "Run Live Web Sync on GitHub" and enter this school name in `target_query` — it will search the web and update your live site automatically!',
         };
       }
 
@@ -523,10 +517,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           last_verified_at: d.deadline_at ? today : null,
         }));
 
-        if (mode === 'supabase' && user) {
-          await supabase.from('schools').insert({ ...newSchool, owner: user.id });
-          await supabase.from('programs').insert({ ...newProgram, owner: user.id });
-          await supabase.from('deadlines').insert(newDeadlines.map((d) => ({ ...d, owner: user.id })));
+        if (mode === 'supabase') {
+          await supabase.from('schools').insert({ ...newSchool, owner: SHARED_OWNER_ID });
+          await supabase.from('programs').insert({ ...newProgram, owner: SHARED_OWNER_ID });
+          await supabase.from('deadlines').insert(newDeadlines.map((d) => ({ ...d, owner: SHARED_OWNER_ID })));
         }
 
         updateLocalState((prev) => ({
@@ -544,7 +538,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 timestamp: new Date().toISOString(),
                 type: 'discovered' as const,
                 school_name: newSchool.name,
-                summary: `Live web search added ${newSchool.name} ??? ${newProgram.name} (${newSchool.global_tier}, ${newSchool.credibility_score}/100).`,
+                summary: `Live web search added ${newSchool.name} — ${newProgram.name} (${newSchool.global_tier}, ${newSchool.credibility_score}/100).`,
                 source_url: newProgram.official_url,
               },
               ...prev.syncMeta.changelog,
@@ -554,7 +548,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
         return {
           ok: true,
-          addedSchoolName: `${newSchool.name} ??? ${newProgram.name}`,
+          addedSchoolName: `${newSchool.name} — ${newProgram.name}`,
           message: `Found and added ${newSchool.name} (${newProgram.name}) with ${newDeadlines.length} round(s)!`,
         };
       } catch (err) {
@@ -592,16 +586,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // Seed
   const seedDatabase = useCallback(async () => {
     const bundle = buildSeedBundle();
-    if (mode === 'supabase' && user) {
+    if (mode === 'supabase') {
       const supabase = getSupabaseClient()!;
-      await supabase.from('schools').upsert(bundle.schools.map((s) => ({ ...s, owner: user.id })));
-      await supabase.from('programs').upsert(bundle.programs.map((p) => ({ ...p, owner: user.id })));
-      await supabase.from('deadlines').upsert(bundle.deadlines.map((d) => ({ ...d, owner: user.id })));
+      await supabase.from('schools').upsert(bundle.schools.map((s) => ({ ...s, owner: SHARED_OWNER_ID })));
+      await supabase.from('programs').upsert(bundle.programs.map((p) => ({ ...p, owner: SHARED_OWNER_ID })));
+      await supabase.from('deadlines').upsert(bundle.deadlines.map((d) => ({ ...d, owner: SHARED_OWNER_ID })));
       if (bundle.applications.length) {
-        await supabase.from('applications').upsert(bundle.applications.map((a) => ({ ...a, owner: user.id })));
+        await supabase.from('applications').upsert(bundle.applications.map((a) => ({ ...a, owner: SHARED_OWNER_ID })));
       }
       if (bundle.tasks.length) {
-        await supabase.from('tasks').upsert(bundle.tasks.map((t) => ({ ...t, owner: user.id })));
+        await supabase.from('tasks').upsert(bundle.tasks.map((t) => ({ ...t, owner: SHARED_OWNER_ID })));
       }
       await loadSupabase(user);
     } else {
@@ -619,16 +613,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const importBundle = useCallback(
     async (bundle: Partial<StoreState>) => {
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
         if (bundle.schools?.length) {
-          await supabase.from('schools').upsert(bundle.schools.map((s) => ({ ...s, owner: user.id })));
+          await supabase.from('schools').upsert(bundle.schools.map((s) => ({ ...s, owner: SHARED_OWNER_ID })));
         }
         if (bundle.programs?.length) {
-          await supabase.from('programs').upsert(bundle.programs.map((p) => ({ ...p, owner: user.id })));
+          await supabase.from('programs').upsert(bundle.programs.map((p) => ({ ...p, owner: SHARED_OWNER_ID })));
         }
         if (bundle.deadlines?.length) {
-          await supabase.from('deadlines').upsert(bundle.deadlines.map((d) => ({ ...d, owner: user.id })));
+          await supabase.from('deadlines').upsert(bundle.deadlines.map((d) => ({ ...d, owner: SHARED_OWNER_ID })));
         }
         await loadSupabase(user);
       } else {
@@ -653,9 +647,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         global_tier: school.global_tier ?? 'Tier 2',
         credibility_score: school.credibility_score ?? 75,
       };
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
-        await supabase.from('schools').insert({ ...record, owner: user.id });
+        await supabase.from('schools').insert({ ...record, owner: SHARED_OWNER_ID });
       }
       updateLocalState((prev) => ({ ...prev, schools: [...prev.schools, record] }));
       return record;
@@ -666,9 +660,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const addProgram = useCallback(
     async (program: Omit<Program, 'id'>) => {
       const record: Program = { ...program, id: generateId() };
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
-        await supabase.from('programs').insert({ ...record, owner: user.id });
+        await supabase.from('programs').insert({ ...record, owner: SHARED_OWNER_ID });
       }
       updateLocalState((prev) => ({ ...prev, programs: [...prev.programs, record] }));
       return record;
@@ -678,7 +672,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const updateProgramNotes = useCallback(
     async (programId: string, notes: string) => {
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
         await supabase.from('programs').update({ notes }).eq('id', programId);
       }
@@ -693,9 +687,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const addDeadline = useCallback(
     async (deadline: Omit<Deadline, 'id'>) => {
       const record: Deadline = { ...deadline, id: generateId() };
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
-        await supabase.from('deadlines').insert({ ...record, owner: user.id });
+        await supabase.from('deadlines').insert({ ...record, owner: SHARED_OWNER_ID });
       }
       updateLocalState((prev) => ({ ...prev, deadlines: [...prev.deadlines, record] }));
       return record;
@@ -705,7 +699,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const updateDeadline = useCallback(
     async (id: string, patch: Partial<Deadline>) => {
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
         await supabase.from('deadlines').update(patch).eq('id', id);
       }
@@ -731,7 +725,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const deleteDeadline = useCallback(
     async (id: string) => {
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
         await supabase.from('deadlines').delete().eq('id', id);
       }
@@ -755,7 +749,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           target_round_id: targetRoundId !== undefined ? targetRoundId : existing.target_round_id,
           applied_on: appliedOn,
         };
-        if (mode === 'supabase' && user) {
+        if (mode === 'supabase') {
           const supabase = getSupabaseClient()!;
           await supabase
             .from('applications')
@@ -786,11 +780,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 done: false,
               }));
 
-        if (mode === 'supabase' && user) {
+        if (mode === 'supabase') {
           const supabase = getSupabaseClient()!;
-          await supabase.from('applications').insert({ ...newApp, owner: user.id });
+          await supabase.from('applications').insert({ ...newApp, owner: SHARED_OWNER_ID });
           if (newTasks.length) {
-            await supabase.from('tasks').insert(newTasks.map((t) => ({ ...t, owner: user.id })));
+            await supabase.from('tasks').insert(newTasks.map((t) => ({ ...t, owner: SHARED_OWNER_ID })));
           }
         }
         updateLocalState((prev) => ({
@@ -805,7 +799,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const updateApplicationNotes = useCallback(
     async (applicationId: string, notes: string) => {
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
         await supabase.from('applications').update({ notes }).eq('id', applicationId);
       }
@@ -826,9 +820,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         due_on: dueOn ?? null,
         done: false,
       };
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
-        await supabase.from('tasks').insert({ ...task, owner: user.id });
+        await supabase.from('tasks').insert({ ...task, owner: SHARED_OWNER_ID });
       }
       updateLocalState((prev) => ({ ...prev, tasks: [...prev.tasks, task] }));
     },
@@ -840,7 +834,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const target = state.tasks.find((t) => t.id === taskId);
       if (!target) return;
       const nextDone = !target.done;
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
         await supabase.from('tasks').update({ done: nextDone }).eq('id', taskId);
       }
@@ -854,7 +848,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const deleteTask = useCallback(
     async (taskId: string) => {
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
         await supabase.from('tasks').delete().eq('id', taskId);
       }
@@ -869,9 +863,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const updateSettings = useCallback(
     async (patch: Partial<UserSettings>) => {
       const nextSettings: UserSettings = { ...state.settings, ...patch };
-      if (mode === 'supabase' && user) {
+      if (mode === 'supabase') {
         const supabase = getSupabaseClient()!;
-        await supabase.from('settings').upsert({ ...nextSettings, owner: user.id }, { onConflict: 'owner' });
+        await supabase.from('settings').upsert({ ...nextSettings, owner: SHARED_OWNER_ID }, { onConflict: 'owner' });
       }
       updateLocalState((prev) => ({ ...prev, settings: nextSettings }));
     },
