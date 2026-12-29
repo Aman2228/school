@@ -81,14 +81,16 @@ jobs:
           fi
 
       - name: Send Instant Phone Push Alert (ntfy)
-        if: always() && secrets.NTFY_TOPIC != ''
+        if: always()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           EVENT_NAME: ${{ github.event_name }}
           PORTAL_URL: https://aman2228.github.io/school/
         run: |
-          HR=$(date -u +%H)
-          # Skip silent overnight 2 AM IST push unless manually triggered or urgent deadlines exist
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "NTFY_TOPIC secret not set; skipping phone push."
+            exit 0
+          fi
           node - << 'EOF'
           const fs = require('node:fs');
           const topic = (process.env.NTFY_TOPIC || '').trim();
@@ -103,11 +105,11 @@ jobs:
           }
           const lines = [];
           if (s.urgent_7d.length > 0) {
-            lines.push(`URGENT (<=7 days):`);
+            lines.push('URGENT (<=7 days):');
             for (const u of s.urgent_7d) lines.push(`• ${u}`);
           }
           if (s.new_discoveries.length > 0) {
-            lines.push(`NEW DISCOVERIES:`);
+            lines.push('NEW DISCOVERIES:');
             for (const d of s.new_discoveries) lines.push(`• ${d}`);
           }
           lines.push(`Synced ${s.changes_count} updates | Tracking ${s.total_schools} schools, ${s.total_programs} programs.`);
@@ -132,13 +134,17 @@ jobs:
           EOF
 
       - name: Trigger Fresh Email Digest (Right After Research)
-        if: always() && secrets.CRON_SECRET != '' && secrets.NEXT_PUBLIC_SUPABASE_URL != ''
+        if: always()
         env:
           SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_EMAIL: ${{ github.event.inputs.send_email }}
         run: |
+          if [ -z "$CRON_SECRET" ] || [ -z "$SUPABASE_URL" ]; then
+            echo "CRON_SECRET or NEXT_PUBLIC_SUPABASE_URL not set; skipping email trigger."
+            exit 0
+          fi
           MODE="none"
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             MODE="$INPUT_EMAIL"
