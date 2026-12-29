@@ -13,7 +13,8 @@ import crypto from 'node:crypto';
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 const SYNC_MODE = process.env.SYNC_MODE || 'verify-and-discover';
 const TARGET_QUERY = (process.env.TARGET_QUERY || '').trim();
-const MAX_VERIFY = Number(process.env.MAX_VERIFY || 16);
+const MAX_VERIFY = Number(process.env.MAX_VERIFY || 24);
+const MAX_PROGRAM_AUDIT = Number(process.env.MAX_PROGRAM_AUDIT || 4);
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 const SUPABASE_OWNER_ID = (process.env.SUPABASE_OWNER_ID || '00000000-0000-0000-0000-000000000001').trim();
@@ -241,16 +242,16 @@ Return ONLY valid JSON with key "discoveries" (array of 1 object: { school, prog
 We already track these ${existingSchoolNames.length} schools:
 ${existingList}
 
-Identify up to 2 HIGH-CREDIBILITY Indian B-schools (IIMs, IIT management schools, XLRI, SPJIMR, MDI, IIFT, JBIMS, NMIMS, SIBM, SCMHRD, TISS, MICA, IMT Ghaziabad, IMI Delhi, XIMB, TAPMI, Great Lakes, FORE, GIM, IRMA, IIM Bodh Gaya, IIM Sirmaur, IIM Jammu, IIM Sambalpur, IIM Amritsar, IIM Vizag, IIM Nagpur, DSE, DFS, DBE, Sydenham SIMSREE, KJ Somaiya, Welingkar, etc.) that are NOT in our list above.
+Identify up to 3 HIGH-CREDIBILITY Indian B-schools (include ALL relevant MBA/PGDM/PGP/HRM/BA/Deferred programs offered by each school) (IIMs, IIT management schools, XLRI, SPJIMR, MDI, IIFT, JBIMS, NMIMS, SIBM, SCMHRD, TISS, MICA, IMT Ghaziabad, IMI Delhi, XIMB, TAPMI, Great Lakes, FORE, GIM, IRMA, IIM Bodh Gaya, IIM Sirmaur, IIM Jammu, IIM Sambalpur, IIM Amritsar, IIM Vizag, IIM Nagpur, DSE, DFS, DBE, Sydenham SIMSREE, KJ Somaiya, Welingkar, etc.) that are NOT in our list above.
 CRITICAL: Do NOT repeat any school already listed. NEVER invent a deadline date — use deadline_at: null and confidence: "unverified" unless confirmed in snippets.
-Return ONLY valid JSON with key "discoveries" (array of 1 to 2 objects matching { school: { name, country: "India", city, website, region: "India", global_tier, credibility_score, ranking_summary, accreditations }, programs: [{ name, degree_type, duration_months, intake, accepts_freshers, max_work_exp_years, tests_accepted, test_waiver_possible, tuition, currency: "INR", application_fee, official_url, notes, deadlines: [{ round_label, deadline_at, timezone: "Asia/Kolkata", is_rolling, confidence, source_url }] }] }).`
+Return ONLY valid JSON with key "discoveries" (array of 1 to 3 objects matching { school: { name, country: "India", city, website, region: "India", global_tier, credibility_score, ranking_summary, accreditations }, programs: [{ name, degree_type, duration_months, intake, accepts_freshers, max_work_exp_years, tests_accepted, test_waiver_possible, tuition, currency: "INR", application_fee, official_url, notes, deadlines: [{ round_label, deadline_at, timezone: "Asia/Kolkata", is_rolling, confidence, source_url }] }] }).`
       : `You are an elite global B-school admissions researcher. Today is ${TODAY}.
 We already track these ${existingSchoolNames.length} schools:
 ${existingList}
 
-Identify up to 2 HIGH-CREDIBILITY Abroad business schools (MiM, MFin, MSBA, MBA, Deferred MBA — e.g. US T25, UK Russell Group/LSE/Imperial/Warwick/Manchester/Edinburgh, Europe HEC/ESSEC/ESCP/EDHEC/emlyon/IE/ESADE/Bocconi/RSM/Mannheim/WHU/SSE/St. Gallen/ETH/WU Vienna, Canada Rotman/Ivey/Schulich/McGill, Asia NUS/NTU/SMU/HKUST/HKU/CUHK/ISB) that are NOT in our list above.
+Identify up to 3 HIGH-CREDIBILITY Abroad business schools (include ALL relevant MiM, MFin, MSBA, MBA, and Deferred MBA programs offered by each school) (MiM, MFin, MSBA, MBA, Deferred MBA — e.g. US T25, UK Russell Group/LSE/Imperial/Warwick/Manchester/Edinburgh, Europe HEC/ESSEC/ESCP/EDHEC/emlyon/IE/ESADE/Bocconi/RSM/Mannheim/WHU/SSE/St. Gallen/ETH/WU Vienna, Canada Rotman/Ivey/Schulich/McGill, Asia NUS/NTU/SMU/HKUST/HKU/CUHK/ISB) that are NOT in our list above.
 CRITICAL: Do NOT repeat any school already listed. NEVER invent a deadline date — use deadline_at: null and confidence: "unverified" unless confirmed in snippets.
-Return ONLY valid JSON with key "discoveries" (array of 1 to 2 objects matching { school: { name, country, city, website, region: "Abroad", global_tier, credibility_score, ranking_summary, accreditations }, programs: [{ name, degree_type, duration_months, intake, accepts_freshers, max_work_exp_years, tests_accepted, test_waiver_possible, tuition, currency, application_fee, official_url, notes, deadlines: [{ round_label, deadline_at, timezone, is_rolling, confidence, source_url }] }] }).`;
+Return ONLY valid JSON with key "discoveries" (array of 1 to 3 objects matching { school: { name, country, city, website, region: "Abroad", global_tier, credibility_score, ranking_summary, accreditations }, programs: [{ name, degree_type, duration_months, intake, accepts_freshers, max_work_exp_years, tests_accepted, test_waiver_possible, tuition, currency, application_fee, official_url, notes, deadlines: [{ round_label, deadline_at, timezone, is_rolling, confidence, source_url }] }] }).`;
 
   const searchQ = targetQuery
     ? targetQuery
@@ -261,6 +262,56 @@ Return ONLY valid JSON with key "discoveries" (array of 1 to 2 objects matching 
   const { data, groundedUrls } = await callFreeAi(prompt, searchQ);
   if (!data || !Array.isArray(data.discoveries)) return [];
   return data.discoveries.map((d) => ({ ...d, _fallbackUrl: groundedUrls[0] || null }));
+}
+
+
+async function auditMissingPrograms(school, existingPrograms) {
+  const existingNames = existingPrograms.map((p) => p.name).join(', ');
+  const prompt = `You are a thorough global & Indian B-school admissions researcher. Today is ${TODAY}.
+School: ${school.name} (${school.city || ''}, ${school.country})
+Programs ALREADY tracked for this school: ${existingNames || 'None'}
+
+Check the live web snippets below and identify up to 2 OTHER relevant flagship graduate management programs offered by ${school.name} that are NOT already tracked above (e.g., MBA, PGDM, PGP, PGP-YL, PGP-BA, PGP-FABM, HRM, MiM, MFin, MSBA, Deferred MBA, Executive/Early-Career MBA).
+CRITICAL RULES:
+1. Do NOT repeat or rename any program already tracked above. If no important program is missing, return {"missing_programs": []}.
+2. NEVER invent a deadline date — set deadline_at: null and confidence: "unverified" unless confirmed in the snippets.
+Return ONLY valid JSON:
+{
+  "missing_programs": [
+    {
+      "name": "Program Name",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": ["CAT", "GMAT"],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "${school.region === 'India' ? 'INR' : 'USD'}",
+      "application_fee": null,
+      "official_url": "${school.website || ''}",
+      "notes": "short factual note or null",
+      "deadlines": [
+        {
+          "round_label": "Round 1",
+          "deadline_at": null,
+          "timezone": "${school.region === 'India' ? 'Asia/Kolkata' : 'UTC'}",
+          "is_rolling": false,
+          "confidence": "unverified",
+          "source_url": "${school.website || ''}"
+        }
+      ]
+    }
+  ]
+}`;
+
+  const { data, groundedUrls } = await callFreeAi(
+    prompt,
+    `${school.name} MBA PGDM MiM MFin MSBA programs admissions 2026 2027`
+  );
+  if (!data || !Array.isArray(data.missing_programs)) return [];
+  return data.missing_programs.map((p) => ({ ...p, _fallbackUrl: groundedUrls[0] || school.website || null }));
 }
 
 async function upsertToSupabase(table, rows) {
@@ -550,6 +601,102 @@ async function main() {
         }
       } catch (err) {
         console.warn(`⚠️ Discovery pass (${regionHint || 'target'}) failed: ${err.message}`);
+      }
+      await sleep(1200);
+    }
+  }
+
+
+  // PASS 3: Audit existing India & Abroad schools for missing relevant programs
+  if (!TARGET_QUERY && (SYNC_MODE === 'verify-and-discover' || SYNC_MODE === 'discover-only') && MAX_PROGRAM_AUDIT > 0) {
+    const progsBySchool = new Map();
+    for (const p of payload.programs) {
+      const list = progsBySchool.get(p.school_id) || [];
+      list.push(p);
+      progsBySchool.set(p.school_id, list);
+    }
+    const sortedSchools = [...payload.schools].sort((a, b) => {
+      const cntA = (progsBySchool.get(a.id) || []).length;
+      const cntB = (progsBySchool.get(b.id) || []).length;
+      if (cntA !== cntB) return cntA - cntB;
+      return (b.credibility_score || 70) - (a.credibility_score || 70);
+    });
+    const halfAudit = Math.max(1, Math.floor(MAX_PROGRAM_AUDIT / 2));
+    const indiaAudit = sortedSchools.filter((s) => s.region === 'India' || s.country === 'India').slice(0, halfAudit);
+    const abroadAudit = sortedSchools.filter((s) => s.region !== 'India' && s.country !== 'India').slice(0, MAX_PROGRAM_AUDIT - indiaAudit.length);
+    const auditTargets = [...indiaAudit, ...abroadAudit];
+
+    console.log(`🔎 Pass 3: Auditing ${auditTargets.length} schools (${indiaAudit.length} India + ${abroadAudit.length} Abroad) for missing relevant programs...`);
+    for (const school of auditTargets) {
+      try {
+        const existingProgs = progsBySchool.get(school.id) || [];
+        const existingProgNorms = new Set(existingProgs.map((p) => normalizeName(p.name)));
+        const missing = await auditMissingPrograms(school, existingProgs);
+        for (const p of missing) {
+          if (!p?.name) continue;
+          const pNorm = normalizeName(p.name);
+          if (!pNorm || existingProgNorms.has(pNorm)) continue;
+
+          const progId = detUuid(`program:${school.name}:${p.name}`);
+          if (payload.programs.some((x) => x.id === progId)) continue;
+
+          const validDegree = [
+            'MiM', 'MS Finance', 'MS Analytics', 'MS Marketing', 'MBA', 'Deferred MBA', 'PGDM', 'Other',
+          ].includes(p.degree_type)
+            ? p.degree_type
+            : 'Other';
+
+          payload.programs.push({
+            id: progId,
+            school_id: school.id,
+            name: p.name.trim(),
+            degree_type: validDegree,
+            duration_months: typeof p.duration_months === 'number' ? p.duration_months : null,
+            intake: p.intake || '2027',
+            accepts_freshers: p.accepts_freshers !== false,
+            max_work_exp_years: typeof p.max_work_exp_years === 'number' ? p.max_work_exp_years : null,
+            tests_accepted: Array.isArray(p.tests_accepted) ? p.tests_accepted : ['GMAT', 'GRE'],
+            test_waiver_possible: Boolean(p.test_waiver_possible),
+            tuition: typeof p.tuition === 'number' ? p.tuition : null,
+            currency: p.currency || (school.region === 'India' ? 'INR' : 'USD'),
+            application_fee: typeof p.application_fee === 'number' ? p.application_fee : null,
+            official_url: p.official_url || p._fallbackUrl || school.website,
+            notes: p.notes || null,
+          });
+          existingProgNorms.add(pNorm);
+
+          const dList = Array.isArray(p.deadlines) && p.deadlines.length > 0
+            ? p.deadlines
+            : [{ round_label: '2027 Intake (Verify)', deadline_at: null, timezone: school.region === 'India' ? 'Asia/Kolkata' : 'UTC', is_rolling: false, confidence: 'unverified' }];
+
+          dList.forEach((d, idx) => {
+            const iso = isValidIso(d.deadline_at) ? d.deadline_at : null;
+            const conf = iso && ['verified', 'tracker'].includes(d.confidence) ? d.confidence : 'unverified';
+            payload.deadlines.push({
+              id: detUuid(`deadline:${school.name}:${p.name}:${idx}:${d.round_label || idx}`),
+              program_id: progId,
+              round_label: d.round_label || `Round ${idx + 1}`,
+              deadline_at: iso,
+              timezone: d.timezone || (school.region === 'India' ? 'Asia/Kolkata' : 'UTC'),
+              is_rolling: Boolean(d.is_rolling),
+              confidence: conf,
+              source_url: d.source_url || p.official_url || p._fallbackUrl || school.website,
+              last_verified_at: conf === 'unverified' ? null : TODAY,
+            });
+          });
+
+          changelog.unshift({
+            timestamp: NOW_ISO,
+            type: 'discovered',
+            school_name: school.name,
+            summary: `Added missing program ${p.name.trim()} (${validDegree}) at ${school.name}.`,
+            source_url: p.official_url || school.website,
+          });
+          changesCount += 1;
+          console.log(`  ✅ Added missing program: ${school.name} — ${p.name.trim()}`);
+        }
+      } catch (err) {
+        console.warn(`  ⚠️ Program audit skipped for ${school.name}: ${err.message}`);
       }
       await sleep(1200);
     }

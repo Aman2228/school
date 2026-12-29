@@ -1,9 +1,13 @@
-name: Live Web Sync & Auto-Discovery
+name: Live Web Sync, Program Audit & Digest
 
 on:
   schedule:
-    # Runs 4x daily (2:00 AM, 8:00 AM, 2:00 PM, 8:00 PM IST)
-    - cron: "30 2,8,14,20 * * *"
+    # Runs 4x daily:
+    # 1:45 AM IST (20:15 UTC) -> Deep overnight research + portal/DB sync (no email)
+    # 7:45 AM IST (02:15 UTC) -> Deep research + portal/DB sync -> Email ALL (Aman + Sana) ~8 AM IST
+    # 1:45 PM IST (08:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~2 PM IST
+    # 7:45 PM IST (14:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~8 PM IST
+    - cron: "15 2,8,14,20 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -15,6 +19,15 @@ on:
           - verify-and-discover
           - verify-only
           - discover-only
+      send_email:
+        description: "Send digest email right after research finishes?"
+        required: true
+        default: "primary"
+        type: choice
+        options:
+          - primary
+          - all
+          - none
       target_query:
         description: "Optional: specific school/program to search & add from web (e.g. 'Duke Fuqua MMS')"
         required: false
@@ -40,12 +53,13 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run Live Free-Tier Web Search Sync (India + Abroad)
+      - name: Run Deep Live Web Research (India + Abroad Schools & Programs)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SYNC_MODE: ${{ github.event.inputs.mode || 'verify-and-discover' }}
           TARGET_QUERY: ${{ github.event.inputs.target_query || '' }}
-          MAX_VERIFY: "16"
+          MAX_VERIFY: "24"
+          MAX_PROGRAM_AUDIT: "4"
           SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_OWNER_ID: ${{ secrets.SUPABASE_OWNER_ID }}
@@ -65,6 +79,39 @@ jobs:
             git push
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
+
+      - name: Trigger Fresh Email Digest (Right After Research)
+        if: always() && secrets.CRON_SECRET != '' && secrets.NEXT_PUBLIC_SUPABASE_URL != ''
+        env:
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_EMAIL: ${{ github.event.inputs.send_email }}
+          UTC_HOUR: ""
+        run: |
+          MODE="none"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            MODE="$INPUT_EMAIL"
+          else
+            HR=$(date -u +%H)
+            # 02 UTC (~7:45-8:15 AM IST) -> all recipients; 08 & 14 UTC (~2 PM & 8 PM IST) -> primary (Aman) only; 20 UTC (2 AM IST) -> none
+            if [ "$HR" = "02" ] || [ "$HR" = "03" ]; then
+              MODE="all"
+            elif [ "$HR" = "08" ] || [ "$HR" = "09" ] || [ "$HR" = "14" ] || [ "$HR" = "15" ]; then
+              MODE="primary"
+            else
+              MODE="none"
+            fi
+          fi
+          echo "Digest email mode for this run: $MODE"
+          if [ "$MODE" = "none" ]; then
+            exit 0
+          fi
+          curl -sS -X POST "${SUPABASE_URL}/functions/v1/daily-digest" \
+            -H "Content-Type: application/json" \
+            -H "x-cron-secret: ${CRON_SECRET}" \
+            -d "{\"mode\":\"${MODE}\"}"
+          echo ""
 
       - name: Install dependencies (if data changed)
         if: steps.git_commit.outputs.changed == 'true'

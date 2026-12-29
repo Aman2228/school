@@ -76,8 +76,12 @@ Deno.serve(async (req: Request) => {
   }
 
   let bodyRecipients: string[] = [];
+  let mode = 'all';
   try {
     const body = await req.json();
+    if (typeof body?.mode === 'string') {
+      mode = body.mode.trim().toLowerCase();
+    }
     if (Array.isArray(body?.recipients)) {
       bodyRecipients = body.recipients
         .filter((e: unknown): e is string => typeof e === 'string')
@@ -118,6 +122,8 @@ Deno.serve(async (req: Request) => {
   let recipients: string[];
   if (bodyRecipients.length > 0) {
     recipients = Array.from(new Set(bodyRecipients));
+  } else if (mode === 'primary') {
+    recipients = envEmails.length > 0 ? [envEmails[0]] : [];
   } else {
     const recipientSet = new Set<string>(envEmails);
     for (const s of allSettings ?? []) {
