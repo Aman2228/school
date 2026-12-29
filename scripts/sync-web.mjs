@@ -127,9 +127,24 @@ async function callFreeAi(prompt, searchQuery, officialUrl = null) {
     searchQuery ? fetchLiveWebContext(searchQuery) : Promise.resolve({ text: '', urls: [] }),
     officialUrl ? fetchOfficialPageText(officialUrl) : Promise.resolve(''),
   ]);
+  // Also fetch the top admissions subpage returned by live search if different from officialUrl
+  let secondaryPageUrl = null;
+  let secondaryText = '';
+  if (webCtx.urls.length > 0) {
+    const candidateUrl = webCtx.urls.find(
+      (u) => u !== officialUrl && /\.(edu|ac\.in|edu\.in|edu\.sg|ac\.uk|fr|ch|de|es|it|nl|ca|org|com)/i.test(u)
+    );
+    if (candidateUrl) {
+      secondaryPageUrl = candidateUrl;
+      secondaryText = await fetchOfficialPageText(candidateUrl);
+    }
+  }
   const parts = [];
   if (officialText) {
     parts.push(`OFFICIAL SCHOOL PAGE (${officialUrl}, fetched ${TODAY}):\n${officialText}`);
+  }
+  if (secondaryText) {
+    parts.push(`SECONDARY ADMISSIONS PAGE (${secondaryPageUrl}, fetched ${TODAY}):\n${secondaryText}`);
   }
   if (webCtx.text) {
     parts.push(`LIVE WEB SEARCH SNIPPETS (fetched ${TODAY}):\nURLs: ${webCtx.urls.join(', ')}\nText: ${webCtx.text}`);
@@ -180,7 +195,13 @@ async function callFreeAi(prompt, searchQuery, officialUrl = null) {
 function isValidIso(dt) {
   if (!dt || typeof dt !== 'string') return false;
   const parsed = new Date(dt);
-  return !Number.isNaN(parsed.getTime()) && dt.length >= 10;
+  if (Number.isNaN(parsed.getTime()) || dt.length < 10) return false;
+  const yr = parsed.getUTCFullYear();
+  return yr >= 2025 && yr <= 2029;
+}
+
+function getHostname(u) {
+  try { return new URL(u).hostname.replace(/^www\./i, '').toLowerCase(); } catch { return ''; }
 }
 
 function normalizeName(name) {
@@ -229,9 +250,13 @@ Return ONLY valid JSON:
     .filter((d) => d && typeof d.round_label === 'string' && d.round_label.trim().length > 0)
     .map((d, idx) => {
       const iso = isValidIso(d.deadline_at) ? d.deadline_at : null;
-      const conf =
-        iso && ['verified', 'tracker'].includes(d.confidence) ? d.confidence : 'unverified';
       const src = d.source_url || groundedUrls[0] || program.official_url || school.website || null;
+      const officialHost = getHostname(program.official_url || school.website);
+      const srcHost = getHostname(src);
+      let conf = iso && ['verified', 'tracker'].includes(d.confidence) ? d.confidence : 'unverified';
+      if (conf === 'verified' && officialHost && srcHost && !srcHost.endsWith(officialHost) && !officialHost.endsWith(srcHost)) {
+        conf = 'tracker';
+      }
       return {
         id: detUuid(`deadline:${school.name}:${program.name}:${idx}:${d.round_label}`),
         program_id: program.id,
@@ -289,11 +314,24 @@ Identify up to 3 HIGH-CREDIBILITY Abroad business schools (include ALL relevant 
 CRITICAL: Do NOT repeat any school already listed. NEVER invent a deadline date — use deadline_at: null and confidence: "unverified" unless confirmed in snippets.
 Return ONLY valid JSON with key "discoveries" (array of 1 to 3 objects matching { school: { name, country, city, website, region: "Abroad", global_tier, credibility_score, ranking_summary, accreditations }, programs: [{ name, degree_type, duration_months, intake, accepts_freshers, max_work_exp_years, tests_accepted, test_waiver_possible, tuition, currency, application_fee, official_url, notes, deadlines: [{ round_label, deadline_at, timezone, is_rolling, confidence, source_url }] }] }).`;
 
+  const slot = Math.floor(new Date().getUTCHours() / 2);
+  const indiaQueries = [
+    'IIM MBA PGP PGP-YL PGP-BA admissions 2026 2027 deadlines India',
+    'IIT MBA SJMSOM DMS VGSoM DoMS admissions 2026 2027 deadlines India',
+    'XLRI SPJIMR MDI IIFT FMS JBIMS TISS admissions 2026 2027 deadlines',
+    'NMIMS SIBM SCMHRD MICA IMT IMI XIMB TAPMI GIM Great Lakes admissions 2026 2027 deadlines',
+  ];
+  const abroadQueries = [
+    'US top MBA Deferred MBA MiM MSBA MFin 2026 2027 application deadlines',
+    'UK LBS Oxford Cambridge LSE Imperial Warwick Manchester MiM MBA MFin 2026 2027 deadlines',
+    'Europe INSEAD HEC ESSEC ESCP Bocconi IE IESE ESADE St Gallen RSM MiM MBA 2026 2027 deadlines',
+    'Canada Asia Rotman Ivey Schulich McGill NUS NTU SMU HKUST HKU MBA MiM 2026 2027 deadlines',
+  ];
   const searchQ = targetQuery
     ? targetQuery
     : regionHint === 'India'
-      ? 'top Indian MBA PGDM B-school admissions 2026 2027 deadlines'
-      : 'top global MiM MBA MFin business school admissions 2026 2027 deadlines';
+      ? indiaQueries[slot % indiaQueries.length]
+      : abroadQueries[slot % abroadQueries.length];
 
   const { data, groundedUrls } = await callFreeAi(prompt, searchQ);
   if (!data || !Array.isArray(data.discoveries)) return [];
@@ -512,7 +550,18 @@ async function main() {
             }
           }
           for (const newD of result.deadlines) {
-            mergedMap.set(normalizeName(newD.round_label), newD);
+            const k = normalizeName(newD.round_label);
+            const prev = mergedMap.get(k);
+            if (prev?.deadline_at && newD.deadline_at && prev.deadline_at.slice(0, 10) !== newD.deadline_at.slice(0, 10)) {
+              changelog.unshift({
+                timestamp: NOW_ISO,
+                type: 'deadline_changed',
+                school_name: item.school.name,
+                summary: `DEADLINE CHANGED: ${item.school.name} (${item.p.name} · ${newD.round_label}) moved from ${prev.deadline_at.slice(0, 10)} to ${newD.deadline_at.slice(0, 10)}`,
+                source_url: newD.source_url || result.source_url,
+              });
+            }
+            mergedMap.set(k, newD);
           }
           const finalDeadlines = Array.from(mergedMap.values());
           payload.deadlines = payload.deadlines.filter((d) => d.program_id !== item.p.id);
@@ -786,6 +835,9 @@ async function main() {
   const recentDiscoveries = changelog
     .filter((c) => c.timestamp === NOW_ISO && c.type === 'discovered')
     .map((c) => c.summary);
+  const deadlineChanges = changelog
+    .filter((c) => c.timestamp === NOW_ISO && c.type === 'deadline_changed')
+    .map((c) => c.summary);
 
   const summaryPath = '/tmp/sync-summary.json';
   try {
@@ -800,6 +852,7 @@ async function main() {
           urgent_7d_count: urgent7d.length,
           urgent_7d: urgent7d.slice(0, 6),
           new_discoveries: recentDiscoveries.slice(0, 6),
+          deadline_changes: deadlineChanges.slice(0, 6),
         },
         null,
         2

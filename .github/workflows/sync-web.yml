@@ -2,12 +2,12 @@ name: Live Web Sync, Program Audit & Digest
 
 on:
   schedule:
-    # Runs 4x daily:
-    # 1:45 AM IST (20:15 UTC) -> Deep overnight research + portal/DB sync (no email)
-    # 7:45 AM IST (02:15 UTC) -> Deep research + portal/DB sync -> Email ALL (Aman + Sana) ~8 AM IST + Phone Push
-    # 1:45 PM IST (08:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~2 PM IST + Phone Push
-    # 7:45 PM IST (14:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~8 PM IST + Phone Push
-    - cron: "15 2,8,14,20 * * *"
+    # Runs every 2 hours (12x daily) for continuous deep India + Abroad verification & discovery:
+    # - Portal, Supabase & Google Calendar update every 2 hours around the clock
+    # - Email ALL (Aman + Sana) at ~8:00 AM IST (02:15 UTC)
+    # - Email Aman only at ~2:00 PM IST (08:15 UTC) and ~8:00 PM IST (14:15 UTC)
+    # - Instant ntfy phone push on deadline changes, new discoveries, or <=7d urgent deadlines
+    - cron: "15 */2 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -58,7 +58,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SYNC_MODE: ${{ github.event.inputs.mode || 'verify-and-discover' }}
           TARGET_QUERY: ${{ github.event.inputs.target_query || '' }}
-          MAX_VERIFY: "24"
+          MAX_VERIFY: "16"
           MAX_PROGRAM_AUDIT: "4"
           SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -95,34 +95,59 @@ jobs:
           const fs = require('node:fs');
           const topic = (process.env.NTFY_TOPIC || '').trim();
           if (!topic) process.exit(0);
-          let s = { changes_count: 0, total_schools: 0, total_programs: 0, urgent_7d_count: 0, urgent_7d: [], new_discoveries: [] };
+          let s = {
+            changes_count: 0,
+            total_schools: 0,
+            total_programs: 0,
+            urgent_7d_count: 0,
+            urgent_7d: [],
+            new_discoveries: [],
+            deadline_changes: [],
+          };
           try { s = JSON.parse(fs.readFileSync('/tmp/sync-summary.json', 'utf8')); } catch {}
-          const hr = new Date().getUTCHours();
-          const isNight = (hr === 20 || hr === 21) && process.env.EVENT_NAME !== 'workflow_dispatch';
-          if (isNight && s.urgent_7d_count === 0 && s.new_discoveries.length === 0) {
-            console.log('Quiet overnight sync with no urgent changes; skipping phone push.');
+          const utcHr = new Date().getUTCHours();
+          const isManual = process.env.EVENT_NAME === 'workflow_dispatch';
+          const isMainSlot = [2, 3, 8, 9, 14, 15].includes(utcHr); // ~8 AM, 2 PM, 8 PM IST
+          const isQuietNight = utcHr >= 18 && utcHr <= 23; // ~11:30 PM - 5:30 AM IST
+          const hasDeadlineChange = (s.deadline_changes || []).length > 0;
+          const hasDiscovery = (s.new_discoveries || []).length > 0;
+          const hasUrgent = s.urgent_7d_count > 0;
+
+          // Push if manual, deadline changed, main 3x/day slot, or (daytime + new discovery/urgent)
+          const shouldPush = isManual || hasDeadlineChange || isMainSlot || (!isQuietNight && (hasDiscovery || hasUrgent));
+          if (!shouldPush) {
+            console.log('Background 2h sync completed with no urgent changes; skipping phone push.');
             process.exit(0);
           }
+
           const lines = [];
+          if (hasDeadlineChange) {
+            lines.push('DEADLINE CHANGED:');
+            for (const c of s.deadline_changes) lines.push(`• ${c}`);
+          }
           if (s.urgent_7d.length > 0) {
             lines.push('URGENT (<=7 days):');
             for (const u of s.urgent_7d) lines.push(`• ${u}`);
           }
-          if (s.new_discoveries.length > 0) {
+          if (hasDiscovery) {
             lines.push('NEW DISCOVERIES:');
             for (const d of s.new_discoveries) lines.push(`• ${d}`);
           }
           lines.push(`Synced ${s.changes_count} updates | Tracking ${s.total_schools} schools, ${s.total_programs} programs.`);
-          const title = s.urgent_7d_count > 0
-            ? `Admissions Alert: ${s.urgent_7d_count} due in <=7d`
-            : `Admissions Sync Complete (${s.changes_count} updates)`;
-          const priority = (s.urgent_7d_count > 0 || s.new_discoveries.length > 0) ? 'high' : 'default';
+
+          const title = hasDeadlineChange
+            ? `URGENT: Deadline Changed (${s.deadline_changes.length})`
+            : s.urgent_7d_count > 0
+              ? `Admissions Alert: ${s.urgent_7d_count} due in <=7d`
+              : `Admissions Sync Complete (${s.changes_count} updates)`;
+
+          const priority = hasDeadlineChange ? 'urgent' : (hasUrgent || hasDiscovery ? 'high' : 'default');
           fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
             method: 'POST',
             headers: {
               'Title': title,
               'Priority': priority,
-              'Tags': s.urgent_7d_count > 0 ? 'rotating_light,mortar_board' : 'mortar_board,white_check_mark',
+              'Tags': hasDeadlineChange ? 'warning,rotating_light' : (hasUrgent ? 'rotating_light,mortar_board' : 'mortar_board,white_check_mark'),
               'Click': process.env.PORTAL_URL,
             },
             body: lines.join('\n'),
@@ -150,7 +175,7 @@ jobs:
             MODE="$INPUT_EMAIL"
           else
             HR=$(date -u +%H)
-            # 02 UTC (~7:45-8:15 AM IST) -> all recipients; 08 & 14 UTC (~2 PM & 8 PM IST) -> primary (Aman) only; 20 UTC (2 AM IST) -> none
+            # 02 UTC (~8 AM IST) -> all recipients; 08 & 14 UTC (~2 PM & 8 PM IST) -> primary (Aman) only; all other 2h runs -> silent DB/portal sync only
             if [ "$HR" = "02" ] || [ "$HR" = "03" ]; then
               MODE="all"
             elif [ "$HR" = "08" ] || [ "$HR" = "09" ] || [ "$HR" = "14" ] || [ "$HR" = "15" ]; then
