@@ -4,9 +4,9 @@ on:
   schedule:
     # Runs 4x daily:
     # 1:45 AM IST (20:15 UTC) -> Deep overnight research + portal/DB sync (no email)
-    # 7:45 AM IST (02:15 UTC) -> Deep research + portal/DB sync -> Email ALL (Aman + Sana) ~8 AM IST
-    # 1:45 PM IST (08:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~2 PM IST
-    # 7:45 PM IST (14:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~8 PM IST
+    # 7:45 AM IST (02:15 UTC) -> Deep research + portal/DB sync -> Email ALL (Aman + Sana) ~8 AM IST + Phone Push
+    # 1:45 PM IST (08:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~2 PM IST + Phone Push
+    # 7:45 PM IST (14:15 UTC) -> Deep research + portal/DB sync -> Email Aman only ~8 PM IST + Phone Push
     - cron: "15 2,8,14,20 * * *"
   workflow_dispatch:
     inputs:
@@ -80,6 +80,57 @@ jobs:
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
 
+      - name: Send Instant Phone Push Alert (ntfy)
+        if: always() && secrets.NTFY_TOPIC != ''
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          EVENT_NAME: ${{ github.event_name }}
+          PORTAL_URL: https://aman2228.github.io/school/
+        run: |
+          HR=$(date -u +%H)
+          # Skip silent overnight 2 AM IST push unless manually triggered or urgent deadlines exist
+          node - << 'EOF'
+          const fs = require('node:fs');
+          const topic = (process.env.NTFY_TOPIC || '').trim();
+          if (!topic) process.exit(0);
+          let s = { changes_count: 0, total_schools: 0, total_programs: 0, urgent_7d_count: 0, urgent_7d: [], new_discoveries: [] };
+          try { s = JSON.parse(fs.readFileSync('/tmp/sync-summary.json', 'utf8')); } catch {}
+          const hr = new Date().getUTCHours();
+          const isNight = (hr === 20 || hr === 21) && process.env.EVENT_NAME !== 'workflow_dispatch';
+          if (isNight && s.urgent_7d_count === 0 && s.new_discoveries.length === 0) {
+            console.log('Quiet overnight sync with no urgent changes; skipping phone push.');
+            process.exit(0);
+          }
+          const lines = [];
+          if (s.urgent_7d.length > 0) {
+            lines.push(`URGENT (<=7 days):`);
+            for (const u of s.urgent_7d) lines.push(`• ${u}`);
+          }
+          if (s.new_discoveries.length > 0) {
+            lines.push(`NEW DISCOVERIES:`);
+            for (const d of s.new_discoveries) lines.push(`• ${d}`);
+          }
+          lines.push(`Synced ${s.changes_count} updates | Tracking ${s.total_schools} schools, ${s.total_programs} programs.`);
+          const title = s.urgent_7d_count > 0
+            ? `Admissions Alert: ${s.urgent_7d_count} due in <=7d`
+            : `Admissions Sync Complete (${s.changes_count} updates)`;
+          const priority = (s.urgent_7d_count > 0 || s.new_discoveries.length > 0) ? 'high' : 'default';
+          fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+            method: 'POST',
+            headers: {
+              'Title': title,
+              'Priority': priority,
+              'Tags': s.urgent_7d_count > 0 ? 'rotating_light,mortar_board' : 'mortar_board,white_check_mark',
+              'Click': process.env.PORTAL_URL,
+            },
+            body: lines.join('\n'),
+          }).then(async (r) => {
+            console.log('ntfy push status:', r.status);
+          }).catch((err) => {
+            console.warn('ntfy push failed:', err.message);
+          });
+          EOF
+
       - name: Trigger Fresh Email Digest (Right After Research)
         if: always() && secrets.CRON_SECRET != '' && secrets.NEXT_PUBLIC_SUPABASE_URL != ''
         env:
@@ -87,7 +138,6 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_EMAIL: ${{ github.event.inputs.send_email }}
-          UTC_HOUR: ""
         run: |
           MODE="none"
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then

@@ -94,11 +94,47 @@ async function fetchLiveWebContext(query) {
   }
 }
 
-async function callFreeAi(prompt, searchQuery) {
-  const webCtx = searchQuery ? await fetchLiveWebContext(searchQuery) : { text: '', urls: [] };
-  const webBlock = webCtx.text
-    ? `\n\nLIVE WEB SEARCH SNIPPETS (fetched ${TODAY}):\nURLs: ${webCtx.urls.join(', ')}\nText: ${webCtx.text}\n`
-    : '';
+
+async function fetchOfficialPageText(url) {
+  if (!url || !/^https?:\/\//i.test(url)) return '';
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 6500);
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      redirect: 'follow',
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdmissionsTracker/2.0)' },
+    });
+    clearTimeout(t);
+    if (!res.ok) return '';
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('text/html') && !ct.includes('text/plain')) return '';
+    const html = await res.text();
+    return html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 3500);
+  } catch {
+    return '';
+  }
+}
+
+async function callFreeAi(prompt, searchQuery, officialUrl = null) {
+  const [webCtx, officialText] = await Promise.all([
+    searchQuery ? fetchLiveWebContext(searchQuery) : Promise.resolve({ text: '', urls: [] }),
+    officialUrl ? fetchOfficialPageText(officialUrl) : Promise.resolve(''),
+  ]);
+  const parts = [];
+  if (officialText) {
+    parts.push(`OFFICIAL SCHOOL PAGE (${officialUrl}, fetched ${TODAY}):\n${officialText}`);
+  }
+  if (webCtx.text) {
+    parts.push(`LIVE WEB SEARCH SNIPPETS (fetched ${TODAY}):\nURLs: ${webCtx.urls.join(', ')}\nText: ${webCtx.text}`);
+  }
+  const webBlock = parts.length ? `\n\n${parts.join('\n\n')}\n` : '';
 
   const models = [
     'gemini-3.1-flash-lite',
@@ -186,7 +222,7 @@ Return ONLY valid JSON:
   ]
 }`;
 
-  const { data, groundedUrls } = await callFreeAi(prompt, `${school.name} ${program.name}`);
+  const { data, groundedUrls } = await callFreeAi(prompt, `${school.name} ${program.name}`, program.official_url || school.website);
   if (!data || !Array.isArray(data.deadlines)) return null;
 
   const validDeadlines = data.deadlines
@@ -464,8 +500,23 @@ async function main() {
           item.p.tests_accepted = result.tests_accepted;
           item.p.notes = result.notes;
 
+          const existingForProg = payload.deadlines.filter((d) => d.program_id === item.p.id);
+          const mergedMap = new Map();
+          for (const oldD of existingForProg) {
+            const isFutureVerified =
+              oldD.deadline_at &&
+              new Date(oldD.deadline_at).getTime() > Date.now() &&
+              oldD.confidence === 'verified';
+            if (isFutureVerified) {
+              mergedMap.set(normalizeName(oldD.round_label), oldD);
+            }
+          }
+          for (const newD of result.deadlines) {
+            mergedMap.set(normalizeName(newD.round_label), newD);
+          }
+          const finalDeadlines = Array.from(mergedMap.values());
           payload.deadlines = payload.deadlines.filter((d) => d.program_id !== item.p.id);
-          payload.deadlines.push(...result.deadlines);
+          payload.deadlines.push(...finalDeadlines);
 
           const openCount = result.deadlines.filter(
             (d) => d.deadline_at && new Date(d.deadline_at).getTime() > Date.now()
@@ -718,8 +769,49 @@ async function main() {
   fs.writeFileSync(LIVE_DATA_PATH, JSON.stringify(payload, null, 2), 'utf8');
   await syncAllToSupabase(payload);
 
+  const nowTs = Date.now();
+  const in7dTs = nowTs + 7 * 24 * 60 * 60 * 1000;
+  const progLookup = new Map(payload.programs.map((p) => [p.id, p]));
+  const schLookup = new Map(payload.schools.map((s) => [s.id, s]));
+  const urgent7d = payload.deadlines
+    .filter((d) => d.deadline_at && new Date(d.deadline_at).getTime() >= nowTs && new Date(d.deadline_at).getTime() <= in7dTs)
+    .sort((a, b) => new Date(a.deadline_at).getTime() - new Date(b.deadline_at).getTime())
+    .map((d) => {
+      const p = progLookup.get(d.program_id);
+      const s = p ? schLookup.get(p.school_id) : null;
+      const days = Math.max(0, Math.ceil((new Date(d.deadline_at).getTime() - nowTs) / (24 * 60 * 60 * 1000)));
+      return `${s?.name || 'School'} (${p?.name || 'Program'} · ${d.round_label}) — ${days}d left`;
+    });
+
+  const recentDiscoveries = changelog
+    .filter((c) => c.timestamp === NOW_ISO && c.type === 'discovered')
+    .map((c) => c.summary);
+
+  const summaryPath = '/tmp/sync-summary.json';
+  try {
+    fs.writeFileSync(
+      summaryPath,
+      JSON.stringify(
+        {
+          synced_at: NOW_ISO,
+          changes_count: changesCount,
+          total_schools: payload.schools.length,
+          total_programs: payload.programs.length,
+          urgent_7d_count: urgent7d.length,
+          urgent_7d: urgent7d.slice(0, 6),
+          new_discoveries: recentDiscoveries.slice(0, 6),
+        },
+        null,
+        2
+      ),
+      'utf8'
+    );
+  } catch {
+    // ignore if /tmp is unavailable on local Windows runs
+  }
+
   console.log(
-    `✅ Sync complete! Updated ${changesCount} items. Catalog now has ${payload.schools.length} schools and ${payload.programs.length} programs.`
+    `✅ Sync complete! Updated ${changesCount} items. Catalog now has ${payload.schools.length} schools and ${payload.programs.length} programs. Urgent <=7d: ${urgent7d.length}.`
   );
 }
 
