@@ -1,15 +1,140 @@
 {
   "sync_meta": {
-    "last_synced_at": "2026-12-29T16:58:18.544Z",
+    "last_synced_at": "2026-12-29T23:30:10.350Z",
     "sync_source": "github-actions-web",
-    "total_schools": 73,
-    "total_programs": 136,
+    "total_schools": 79,
+    "total_programs": 153,
     "newly_discovered_school_ids": [
       "fc6a7a15-ad05-59a9-8cea-373aa17c69e9",
       "9f63e3df-80ac-5a48-a9bb-888097715571",
-      "7680c1bb-0896-505c-b726-84a01ceed2a5"
+      "7680c1bb-0896-505c-b726-84a01ceed2a5",
+      "fe3c914c-61ad-55c3-8be3-b79e64879b35",
+      "9ae3082e-1f7a-5d60-ac03-20a5d614be69",
+      "bcf986c8-ccff-52a1-8725-f9120cddd9c2",
+      "333d07c8-8f22-5b18-b286-c2b1b8f01190",
+      "7fa80035-905e-5ffb-afe9-6f0208a55453",
+      "b255ba84-7069-5dd6-a722-dbf92ffd4913"
     ],
     "changelog": [
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "INSEAD",
+        "summary": "Added missing program Global Executive MBA (GEMBA) (Other) at INSEAD.",
+        "source_url": "https://www.insead.edu/master-programmes/gemba"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "INSEAD",
+        "summary": "Added missing program MBA (MBA) at INSEAD.",
+        "source_url": "https://www.insead.edu/master-programmes/mba"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "University of St. Gallen (HSG)",
+        "summary": "Added missing program Master in Finance (MiF) (Other) at University of St. Gallen (HSG).",
+        "source_url": "https://www.unisg.ch/en/study/programs/master-finance/"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "University of St. Gallen (HSG)",
+        "summary": "Added missing program Full-time MBA (MBA) at University of St. Gallen (HSG).",
+        "source_url": "https://www.unisg.ch/en/study/programs/mba/"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "FMS Delhi (Faculty of Management Studies)",
+        "summary": "Added missing program MBA Executive (Health Care Administration) (MBA) at FMS Delhi (Faculty of Management Studies).",
+        "source_url": "https://www.fms.edu"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "FMS Delhi (Faculty of Management Studies)",
+        "summary": "Added missing program MBA Executive (MBA) at FMS Delhi (Faculty of Management Studies).",
+        "source_url": "https://www.fms.edu"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "Indian School of Business (ISB)",
+        "summary": "Added missing program Post Graduate Programme in Management for Business Analytics (PGP-BA) (MBA) at Indian School of Business (ISB).",
+        "source_url": "https://www.isb.edu/en/study-isb/pgp-ba.html"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "Indian School of Business (ISB)",
+        "summary": "Added missing program Post Graduate Programme in Management (PGP) (MBA) at Indian School of Business (ISB).",
+        "source_url": "https://www.isb.edu/en/study-isb/pgp.html"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "University of Toronto — Rotman School of Management",
+        "summary": "Auto-discovered University of Toronto — Rotman School of Management (Canada, Tier 1) with 2 program(s).",
+        "source_url": "https://www.rotman.utoronto.ca"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "HKUST Business School",
+        "summary": "Auto-discovered HKUST Business School (Hong Kong, Tier 1) with 2 program(s).",
+        "source_url": "https://bm.hkust.edu.hk"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "ESADE Business School",
+        "summary": "Auto-discovered ESADE Business School (Spain, Tier 1) with 2 program(s).",
+        "source_url": "https://www.esade.edu"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "Sydenham Institute of Management Studies, Research and Entrepreneurship Education (SIMSREE)",
+        "summary": "Auto-discovered Sydenham Institute of Management Studies, Research and Entrepreneurship Education (SIMSREE) (India, Tier 2) with 1 program(s).",
+        "source_url": "https://simsree.edu.in/"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "Department of Commerce (DSE), University of Delhi",
+        "summary": "Auto-discovered Department of Commerce (DSE), University of Delhi (India, Tier 2) with 1 program(s).",
+        "source_url": "https://commercedu.com/"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "discovered",
+        "school_name": "Department of Financial Studies (DFS), University of Delhi",
+        "summary": "Auto-discovered Department of Financial Studies (DFS), University of Delhi (India, Tier 2) with 1 program(s).",
+        "source_url": "https://mfc.edu/"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
+      },
+      {
+        "timestamp": "2026-12-29T23:30:10.350Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
+      },
       {
         "timestamp": "2026-12-29T16:58:18.544Z",
         "type": "discovered",
@@ -1318,6 +1443,56 @@
       "is_new_discovery": false
     },
     {
+      "id": "9ae3082e-1f7a-5d60-ac03-20a5d614be69",
+      "name": "Department of Commerce (DSE), University of Delhi",
+      "country": "India",
+      "city": "New Delhi",
+      "website": "https://commercedu.com/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Premier institution for MBA (International Business) and MBA (Human Resource Development).",
+      "accreditations": [
+        "UGC"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "fe3c914c-61ad-55c3-8be3-b79e64879b35",
+      "name": "Department of Financial Studies (DFS), University of Delhi",
+      "country": "India",
+      "city": "New Delhi",
+      "website": "https://mfc.edu/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among the top specialized finance programs in India.",
+      "accreditations": [
+        "UGC"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "333d07c8-8f22-5b18-b286-c2b1b8f01190",
+      "name": "ESADE Business School",
+      "country": "Spain",
+      "city": "Barcelona",
+      "website": "https://www.esade.edu",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked in the top 10-15 European business schools by FT and QS.",
+      "accreditations": [
+        "EQUIS",
+        "AACSB",
+        "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "7680c1bb-0896-505c-b726-84a01ceed2a5",
       "name": "FORE School of Management, New Delhi",
       "country": "India",
@@ -1352,6 +1527,23 @@
       "is_new_discovery": true
     },
     {
+      "id": "7fa80035-905e-5ffb-afe9-6f0208a55453",
+      "name": "HKUST Business School",
+      "country": "Hong Kong",
+      "city": "Hong Kong",
+      "website": "https://bm.hkust.edu.hk",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Top-tier business school in Asia, consistently ranked in FT Global MBA rankings.",
+      "accreditations": [
+        "EQUIS",
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "9f63e3df-80ac-5a48-a9bb-888097715571",
       "name": "Institute of Rural Management Anand (IRMA)",
       "country": "India",
@@ -1364,6 +1556,38 @@
       "ranking_summary": "Premier institution for rural management in India.",
       "accreditations": [
         "NBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "bcf986c8-ccff-52a1-8725-f9120cddd9c2",
+      "name": "Sydenham Institute of Management Studies, Research and Entrepreneurship Education (SIMSREE)",
+      "country": "India",
+      "city": "Mumbai",
+      "website": "https://simsree.edu.in/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Known for high ROI and strong placement records in the Mumbai financial hub.",
+      "accreditations": [
+        "AICTE"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "b255ba84-7069-5dd6-a722-dbf92ffd4913",
+      "name": "University of Toronto — Rotman School of Management",
+      "country": "Canada",
+      "city": "Toronto",
+      "website": "https://www.rotman.utoronto.ca",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Canada's leading business school, highly regarded for finance and consulting placements.",
+      "accreditations": [
+        "AACSB"
       ],
       "is_new_discovery": true
     }
@@ -1623,7 +1847,7 @@
       "currency": "EUR",
       "application_fee": 180,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "notes": "Tuition fees and specific 2027 intake deadlines are not publicly disclosed on the current landing page; applicants are advised to download the brochure for detailed financial and timeline information."
+      "notes": "The MSc in Marketing & Creativity operates on a rolling admissions basis throughout the year until the cohort is full."
     },
     {
       "id": "c6d062fa-2886-509f-945c-3ed2946aaee2",
@@ -4122,6 +4346,350 @@
       "application_fee": null,
       "official_url": "https://www.gsb.stanford.edu/programs/sloan-fellows",
       "notes": "Full-time executive program for mid-career professionals."
+    },
+    {
+      "id": "9c61c43b-1846-5686-98c2-99cadb9bbb2e",
+      "school_id": "fe3c914c-61ad-55c3-8be3-b79e64879b35",
+      "name": "MBA (Finance)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 60,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 30000,
+      "currency": "INR",
+      "application_fee": 2000,
+      "official_url": "https://mfc.edu/",
+      "notes": "Highly selective program under the University of Delhi system."
+    },
+    {
+      "id": "1320ef1a-c367-512a-a11a-49bd696995d6",
+      "school_id": "9ae3082e-1f7a-5d60-ac03-20a5d614be69",
+      "name": "MBA (International Business)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 145,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 30000,
+      "currency": "INR",
+      "application_fee": 2000,
+      "official_url": "https://commercedu.com/",
+      "notes": "Part of the Delhi School of Economics ecosystem."
+    },
+    {
+      "id": "779f3443-e5f0-5b59-a6dd-e1d91ab734e6",
+      "school_id": "bcf986c8-ccff-52a1-8725-f9120cddd9c2",
+      "name": "MMS (Master of Management Studies)",
+      "degree_type": "Other",
+      "duration_months": 24,
+      "intake": 160,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "MAH-MBA/MMS-CET",
+        "CAT",
+        "CMAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 150000,
+      "currency": "INR",
+      "application_fee": 1500,
+      "official_url": "https://simsree.edu.in/",
+      "notes": "State-run institute under the University of Mumbai."
+    },
+    {
+      "id": "3258a7d5-4971-56ee-a9b6-c0fba057c03b",
+      "school_id": "333d07c8-8f22-5b18-b286-c2b1b8f01190",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 18,
+      "intake": "September",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "ESADE Admission Test"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 82000,
+      "currency": "EUR",
+      "application_fee": 135,
+      "official_url": "https://www.esade.edu/en/programmes/mba/full-time-mba",
+      "notes": "Highly flexible curriculum with international exchange options."
+    },
+    {
+      "id": "4740bc94-afff-506a-b37b-6a216ac3d962",
+      "school_id": "333d07c8-8f22-5b18-b286-c2b1b8f01190",
+      "name": "MSc in Management",
+      "degree_type": "MiM",
+      "duration_months": 10,
+      "intake": "September",
+      "accepts_freshers": true,
+      "max_work_exp_years": 2,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "ESADE Admission Test"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 36500,
+      "currency": "EUR",
+      "application_fee": 135,
+      "official_url": "https://www.esade.edu/en/programmes/masters/msc-management",
+      "notes": "Ranked among the top MiM programs globally."
+    },
+    {
+      "id": "a547d0bb-0419-5f21-9d47-0fe5a67a2914",
+      "school_id": "7fa80035-905e-5ffb-afe9-6f0208a55453",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 16,
+      "intake": "August",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 630000,
+      "currency": "HKD",
+      "application_fee": 1000,
+      "official_url": "https://mba.hkust.edu.hk",
+      "notes": "Strong focus on Asian business and global leadership."
+    },
+    {
+      "id": "b0860048-4ba9-500e-be0a-cd98ffaaac30",
+      "school_id": "7fa80035-905e-5ffb-afe9-6f0208a55453",
+      "name": "MSc in Business Analytics",
+      "degree_type": "Other",
+      "duration_months": 12,
+      "intake": "August",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 350000,
+      "currency": "HKD",
+      "application_fee": 500,
+      "official_url": "https://msba.hkust.edu.hk",
+      "notes": "Highly quantitative program."
+    },
+    {
+      "id": "1d1ad81f-06df-5b67-a1de-56f3ca694829",
+      "school_id": "b255ba84-7069-5dd6-a722-dbf92ffd4913",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 20,
+      "intake": "September",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 105000,
+      "currency": "CAD",
+      "application_fee": 195,
+      "official_url": "https://www.rotman.utoronto.ca/Degrees/MastersPrograms/MBAPrograms/FullTimeMBA",
+      "notes": "Includes a mandatory summer internship."
+    },
+    {
+      "id": "783a08dc-e265-5ea5-96d4-3a056f27206f",
+      "school_id": "b255ba84-7069-5dd6-a722-dbf92ffd4913",
+      "name": "Master of Financial Economics",
+      "degree_type": "Other",
+      "duration_months": 20,
+      "intake": "September",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 85000,
+      "currency": "CAD",
+      "application_fee": 195,
+      "official_url": "https://mfe.utoronto.ca",
+      "notes": "Joint program between Rotman and the Department of Economics."
+    },
+    {
+      "id": "fb73e6a8-9183-5088-bbb4-679f2d3de91b",
+      "school_id": "8185ef1b-d8af-5926-9a26-cb21cb3180ad",
+      "name": "Post Graduate Programme in Management (PGP)",
+      "degree_type": "MBA",
+      "duration_months": 12,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.isb.edu/en/study-isb/pgp.html",
+      "notes": "ISB's flagship one-year full-time management program for experienced professionals."
+    },
+    {
+      "id": "271bd36a-a677-5ac1-95e0-cce9dbc76b02",
+      "school_id": "8185ef1b-d8af-5926-9a26-cb21cb3180ad",
+      "name": "Post Graduate Programme in Management for Business Analytics (PGP-BA)",
+      "degree_type": "MBA",
+      "duration_months": 12,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.isb.edu/en/study-isb/pgp-ba.html",
+      "notes": "Specialized one-year program focusing on business analytics and data-driven decision making."
+    },
+    {
+      "id": "ae119af5-78c7-5f80-b237-95c698ee8762",
+      "school_id": "9cdab73c-52a9-5f57-b415-907c8ec5bd88",
+      "name": "MBA Executive",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "Executive Assessment",
+        "FMS Entrance Test"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.fms.edu",
+      "notes": "Part-time program designed for working professionals."
+    },
+    {
+      "id": "06ef865f-60d9-5690-9123-a5f620854f31",
+      "school_id": "9cdab73c-52a9-5f57-b415-907c8ec5bd88",
+      "name": "MBA Executive (Health Care Administration)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "Executive Assessment",
+        "FMS Entrance Test"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.fms.edu",
+      "notes": "Specialized part-time program for healthcare professionals."
+    },
+    {
+      "id": "a1a495f0-8a9f-5c16-9ea2-c0651589fe90",
+      "school_id": "c798734a-a57f-5584-a4fd-4606796fca41",
+      "name": "Full-time MBA",
+      "degree_type": "MBA",
+      "duration_months": 12,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "HSG Admissions Test"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 68000,
+      "currency": "CHF",
+      "application_fee": 200,
+      "official_url": "https://www.unisg.ch/en/study/programs/mba/",
+      "notes": "The HSG MBA is a flagship one-year program requiring a minimum of 3 years of professional experience."
+    },
+    {
+      "id": "2347dbd8-c4df-59f2-b1f4-7ac3c31b235f",
+      "school_id": "c798734a-a57f-5584-a4fd-4606796fca41",
+      "name": "Master in Finance (MiF)",
+      "degree_type": "Other",
+      "duration_months": 18,
+      "intake": "2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "CFA Level 1"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "CHF",
+      "application_fee": null,
+      "official_url": "https://www.unisg.ch/en/study/programs/master-finance/",
+      "notes": "Highly ranked specialized master's program in finance."
+    },
+    {
+      "id": "466134c4-987a-5fc8-a64e-10ade19decc2",
+      "school_id": "f236e657-84fb-54b3-928c-67c2ba8bdb61",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 10,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "EUR",
+      "application_fee": null,
+      "official_url": "https://www.insead.edu/master-programmes/mba",
+      "notes": "INSEAD's flagship 10-month full-time MBA program."
+    },
+    {
+      "id": "20ea468c-60d7-5698-918f-6c35943d80cf",
+      "school_id": "f236e657-84fb-54b3-928c-67c2ba8bdb61",
+      "name": "Global Executive MBA (GEMBA)",
+      "degree_type": "Other",
+      "duration_months": 17,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "INSEAD Assessment"
+      ],
+      "test_waiver_possible": true,
+      "tuition": null,
+      "currency": "EUR",
+      "application_fee": null,
+      "official_url": "https://www.insead.edu/master-programmes/gemba",
+      "notes": "Modular executive program for experienced professionals."
     }
   ],
   "deadlines": [
@@ -6502,6 +7070,149 @@
       "last_verified_at": "2026-12-29"
     },
     {
+      "id": "62257466-5d7a-542a-8353-e1b44c837aa6",
+      "program_id": "293a2b34-ea38-5fa4-99b0-4befb7268805",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "Europe/London",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.imperial.ac.uk/business-school/masters/management/",
+      "last_verified_at": null
+    },
+    {
+      "id": "1f2df618-3c03-530b-91cb-82a5ae19ad0b",
+      "program_id": "a89533c7-c630-5777-8f4e-515ca06c8b3f",
+      "round_label": "Rolling Admissions",
+      "deadline_at": null,
+      "timezone": "Europe/London",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.imperial.ac.uk/business-school/masters/finance/",
+      "last_verified_at": null
+    },
+    {
+      "id": "ec9da6dc-570e-581d-a604-8ea3722c566e",
+      "program_id": "896f84d4-b8b4-59d0-abbe-9ad747b41d68",
+      "round_label": "Cycle 1",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.greatlakes.edu.in/chennai/admissions/pgpm",
+      "last_verified_at": null
+    },
+    {
+      "id": "dfac27ed-0059-5529-bf4b-6ee2a9ee57ce",
+      "program_id": "899644da-5806-5e0b-9357-0ab297d9c87f",
+      "round_label": "General",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.irma.ac.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "41d9645d-a245-5ee8-8e70-ef28221af902",
+      "program_id": "6335ce8c-a2d2-5aed-b71c-b77b8e5ae98e",
+      "round_label": "General",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.fsm.ac.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "644d2295-3b30-5322-9355-6636c6b47035",
+      "program_id": "af9f0eb0-277f-5603-828f-a9f1d362987a",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iima.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "552d2dbe-e208-5617-a55a-6b02bcc15068",
+      "program_id": "6f8246fd-6705-5b0c-8cb7-eb926b71af27",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iima.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "457bba22-434a-56fb-8a05-226a7ed98425",
+      "program_id": "0088f689-1293-5f4e-a8aa-bff1b693ff36",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimcal.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "da7f7512-4c95-5c08-bf9c-b53b8995a71a",
+      "program_id": "2e870741-b821-59e9-8462-4fd599796256",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimcal.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "b9ee8af1-e689-5180-91d6-1481414f1bc5",
+      "program_id": "32f3293c-52c7-5afd-850e-92c6c0c625f1",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.hbs.edu/mba",
+      "last_verified_at": null
+    },
+    {
+      "id": "83e876b8-9602-54a2-8549-1058c845f57d",
+      "program_id": "3a005e32-f83f-5aae-b1f5-e63699a7fa78",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.hbs.edu/ms-mba-biotech",
+      "last_verified_at": null
+    },
+    {
+      "id": "29f3da7e-0bbb-541c-acec-ee67669249c6",
+      "program_id": "596d35f9-977c-558a-a92c-c45133165cce",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.gsb.stanford.edu/programs/mba/admission",
+      "last_verified_at": null
+    },
+    {
+      "id": "d7f6cb19-01ab-519c-9d50-f1d034de15b2",
+      "program_id": "5ecd803e-12ac-5f87-bbe4-9006af44d0ad",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.gsb.stanford.edu/programs/sloan-fellows/admission",
+      "last_verified_at": null
+    },
+    {
       "id": "ddb44abe-9997-5ef5-a223-fd10e43a07cb",
       "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
       "round_label": "Session 1",
@@ -6667,146 +7378,190 @@
       "last_verified_at": null
     },
     {
-      "id": "62257466-5d7a-542a-8353-e1b44c837aa6",
-      "program_id": "293a2b34-ea38-5fa4-99b0-4befb7268805",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "Europe/London",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://www.imperial.ac.uk/business-school/masters/management/",
-      "last_verified_at": null
-    },
-    {
-      "id": "1f2df618-3c03-530b-91cb-82a5ae19ad0b",
-      "program_id": "a89533c7-c630-5777-8f4e-515ca06c8b3f",
-      "round_label": "Rolling Admissions",
-      "deadline_at": null,
-      "timezone": "Europe/London",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://www.imperial.ac.uk/business-school/masters/finance/",
-      "last_verified_at": null
-    },
-    {
-      "id": "ec9da6dc-570e-581d-a604-8ea3722c566e",
-      "program_id": "896f84d4-b8b4-59d0-abbe-9ad747b41d68",
-      "round_label": "Cycle 1",
-      "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://www.greatlakes.edu.in/chennai/admissions/pgpm",
-      "last_verified_at": null
-    },
-    {
-      "id": "dfac27ed-0059-5529-bf4b-6ee2a9ee57ce",
-      "program_id": "899644da-5806-5e0b-9357-0ab297d9c87f",
+      "id": "a2fee668-8724-5821-b368-cc66c4581d9f",
+      "program_id": "9c61c43b-1846-5686-98c2-99cadb9bbb2e",
       "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.irma.ac.in/",
+      "source_url": "https://mfc.edu/",
       "last_verified_at": null
     },
     {
-      "id": "41d9645d-a245-5ee8-8e70-ef28221af902",
-      "program_id": "6335ce8c-a2d2-5aed-b71c-b77b8e5ae98e",
+      "id": "a6d086d6-dbbe-5f63-b5f0-da5554778cd3",
+      "program_id": "1320ef1a-c367-512a-a11a-49bd696995d6",
       "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.fsm.ac.in/",
+      "source_url": "https://commercedu.com/",
       "last_verified_at": null
     },
     {
-      "id": "644d2295-3b30-5322-9355-6636c6b47035",
-      "program_id": "af9f0eb0-277f-5603-828f-a9f1d362987a",
+      "id": "22b31092-58fc-554d-8baf-a7b434c707b8",
+      "program_id": "779f3443-e5f0-5b59-a6dd-e1d91ab734e6",
+      "round_label": "General",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://simsree.edu.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "c0da171a-bd3b-569f-beee-9fd95d5af445",
+      "program_id": "3258a7d5-4971-56ee-a9b6-c0fba057c03b",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "CET",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.esade.edu",
+      "last_verified_at": null
+    },
+    {
+      "id": "ca0e8333-386a-59f8-b388-8061889963ba",
+      "program_id": "4740bc94-afff-506a-b37b-6a216ac3d962",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "CET",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.esade.edu",
+      "last_verified_at": null
+    },
+    {
+      "id": "3f70afc4-86d1-54b1-b50c-d13cd0c1e9b7",
+      "program_id": "a547d0bb-0419-5f21-9d47-0fe5a67a2914",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "HKT",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://mba.hkust.edu.hk",
+      "last_verified_at": null
+    },
+    {
+      "id": "7250bd71-9144-5990-beb8-19d4f8a2a5a4",
+      "program_id": "b0860048-4ba9-500e-be0a-cd98ffaaac30",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "HKT",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://msba.hkust.edu.hk",
+      "last_verified_at": null
+    },
+    {
+      "id": "a98c2057-80a0-5698-9308-213a45805a24",
+      "program_id": "1d1ad81f-06df-5b67-a1de-56f3ca694829",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "EST",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.rotman.utoronto.ca",
+      "last_verified_at": null
+    },
+    {
+      "id": "8ca032fa-397f-5d97-92f4-6f98c003540f",
+      "program_id": "783a08dc-e265-5ea5-96d4-3a056f27206f",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "EST",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://mfe.utoronto.ca",
+      "last_verified_at": null
+    },
+    {
+      "id": "b3dae3c0-1c8b-571b-9ad9-0070d1856111",
+      "program_id": "fb73e6a8-9183-5088-bbb4-679f2d3de91b",
       "round_label": "Round 1",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iima.ac.in",
+      "source_url": "https://www.isb.edu/en/study-isb/pgp.html",
       "last_verified_at": null
     },
     {
-      "id": "552d2dbe-e208-5617-a55a-6b02bcc15068",
-      "program_id": "6f8246fd-6705-5b0c-8cb7-eb926b71af27",
+      "id": "d9a8193c-57f5-5a07-b85f-54dc35dcc50b",
+      "program_id": "271bd36a-a677-5ac1-95e0-cce9dbc76b02",
       "round_label": "Round 1",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iima.ac.in",
+      "source_url": "https://www.isb.edu/en/study-isb/pgp-ba.html",
       "last_verified_at": null
     },
     {
-      "id": "457bba22-434a-56fb-8a05-226a7ed98425",
-      "program_id": "0088f689-1293-5f4e-a8aa-bff1b693ff36",
-      "round_label": "Round 1",
+      "id": "6bc7640f-03bb-5064-bc4d-5116fb43e5eb",
+      "program_id": "ae119af5-78c7-5f80-b237-95c698ee8762",
+      "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimcal.ac.in",
+      "source_url": "https://www.fms.edu",
       "last_verified_at": null
     },
     {
-      "id": "da7f7512-4c95-5c08-bf9c-b53b8995a71a",
-      "program_id": "2e870741-b821-59e9-8462-4fd599796256",
-      "round_label": "Round 1",
+      "id": "2015f6c0-09f8-5b95-8ce9-9b786a170002",
+      "program_id": "06ef865f-60d9-5690-9123-a5f620854f31",
+      "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimcal.ac.in",
+      "source_url": "https://www.fms.edu",
       "last_verified_at": null
     },
     {
-      "id": "b9ee8af1-e689-5180-91d6-1481414f1bc5",
-      "program_id": "32f3293c-52c7-5afd-850e-92c6c0c625f1",
+      "id": "ef29b512-8209-5db7-9e61-b25b3157c312",
+      "program_id": "a1a495f0-8a9f-5c16-9ea2-c0651589fe90",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.unisg.ch/en/study/programs/mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "f9ee8c06-f8d4-5bcb-8050-c24322b5309e",
+      "program_id": "2347dbd8-c4df-59f2-b1f4-7ac3c31b235f",
+      "round_label": "Standard",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.unisg.ch/en/study/programs/master-finance/",
+      "last_verified_at": null
+    },
+    {
+      "id": "b5dc23bd-252b-5fc6-8c60-dc427cccd54a",
+      "program_id": "466134c4-987a-5fc8-a64e-10ade19decc2",
       "round_label": "Round 1",
       "deadline_at": null,
       "timezone": "UTC",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.hbs.edu/mba",
+      "source_url": "https://www.insead.edu/master-programmes/mba",
       "last_verified_at": null
     },
     {
-      "id": "83e876b8-9602-54a2-8549-1058c845f57d",
-      "program_id": "3a005e32-f83f-5aae-b1f5-e63699a7fa78",
+      "id": "ab24365d-7e84-51e6-857d-0f4e18e9d53c",
+      "program_id": "20ea468c-60d7-5698-918f-6c35943d80cf",
       "round_label": "Round 1",
       "deadline_at": null,
       "timezone": "UTC",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.hbs.edu/ms-mba-biotech",
-      "last_verified_at": null
-    },
-    {
-      "id": "29f3da7e-0bbb-541c-acec-ee67669249c6",
-      "program_id": "596d35f9-977c-558a-a92c-c45133165cce",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.gsb.stanford.edu/programs/mba/admission",
-      "last_verified_at": null
-    },
-    {
-      "id": "d7f6cb19-01ab-519c-9d50-f1d034de15b2",
-      "program_id": "5ecd803e-12ac-5f87-bbe4-9006af44d0ad",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.gsb.stanford.edu/programs/sloan-fellows/admission",
+      "source_url": "https://www.insead.edu/master-programmes/gemba",
       "last_verified_at": null
     }
   ]
