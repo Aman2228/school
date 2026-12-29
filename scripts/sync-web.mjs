@@ -1,35 +1,29 @@
 #!/usr/bin/env node
 /**
  * Live Web Sync & Autonomous Discovery Engine (Zero external npm dependencies)
- * Uses Google's Gemini 2.5 Flash API with live Google Search Grounding
- * to verify admissions deadlines & autonomously discover top Indian and abroad B-schools.
- *
- * Required env:
- *   GEMINI_API_KEY - Free API key from https://aistudio.google.com/apikey
- * Optional env:
- *   SYNC_MODE      - 'verify-and-discover' | 'verify-only' | 'discover-only'
- *   TARGET_QUERY   - Optional specific school/program to search & add immediately
- *   MAX_VERIFY     - Max programs to verify per run (default: 8)
+ * Uses free DuckDuckGo Lite live web search + free-tier Gemini/Gemma models
+ * to continuously verify Indian & Abroad B-school deadlines, discover missing
+ * schools, update public/live-data.json, AND upsert directly to Supabase.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 const SYNC_MODE = process.env.SYNC_MODE || 'verify-and-discover';
 const TARGET_QUERY = (process.env.TARGET_QUERY || '').trim();
-const MAX_VERIFY = Number(process.env.MAX_VERIFY || 8);
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MAX_VERIFY = Number(process.env.MAX_VERIFY || 16);
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+const SUPABASE_OWNER_ID = (process.env.SUPABASE_OWNER_ID || '00000000-0000-0000-0000-000000000001').trim();
 
 const LIVE_DATA_PATH = path.resolve(process.cwd(), 'public/live-data.json');
 const TODAY = new Date().toISOString().slice(0, 10);
 const NOW_ISO = new Date().toISOString();
 
 if (!GEMINI_API_KEY) {
-  console.error(
-    '❌ GEMINI_API_KEY is not set. Get a free key at https://aistudio.google.com/apikey and add it under Repo Settings → Secrets → Actions.'
-  );
+  console.error('❌ GEMINI_API_KEY is not set in GitHub Actions secrets.');
   process.exit(1);
 }
 
@@ -68,36 +62,82 @@ function extractJson(rawText) {
   }
 }
 
-async function callGeminiWithSearch(prompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-  const body = {
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    tools: [{ google_search: {} }],
-    generationConfig: {
-      temperature: 0.1,
-    },
-  };
-
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API HTTP ${res.status}: ${errText.slice(0, 300)}`);
+async function fetchLiveWebContext(query) {
+  try {
+    const q = encodeURIComponent(`${query} admissions deadlines 2026 2027 tuition official`);
+    const res = await fetch(`https://lite.duckduckgo.com/lite/?q=${q}`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdmissionsTracker/2.0)' },
+    });
+    if (!res.ok) return { text: '', urls: [] };
+    const html = await res.text();
+    const urls = [];
+    for (const m of html.matchAll(/uddg=([^&"']+)/g)) {
+      try {
+        const decoded = decodeURIComponent(m[1]);
+        if (decoded.startsWith('http') && !urls.includes(decoded)) urls.push(decoded);
+      } catch {
+        // ignore malformed URL
+      }
+      if (urls.length >= 6) break;
+    }
+    const stripped = html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 4500);
+    return { text: stripped, urls };
+  } catch {
+    return { text: '', urls: [] };
   }
+}
 
-  const json = await res.json();
-  const candidate = json.candidates?.[0];
-  const text = (candidate?.content?.parts || []).map((p) => p.text || '').join('\n');
-  const groundingChunks = candidate?.groundingMetadata?.groundingChunks || [];
-  const groundedUrls = groundingChunks
-    .map((c) => c?.web?.uri)
-    .filter((u) => typeof u === 'string' && u.startsWith('http'));
+async function callFreeAi(prompt, searchQuery) {
+  const webCtx = searchQuery ? await fetchLiveWebContext(searchQuery) : { text: '', urls: [] };
+  const webBlock = webCtx.text
+    ? `\n\nLIVE WEB SEARCH SNIPPETS (fetched ${TODAY}):\nURLs: ${webCtx.urls.join(', ')}\nText: ${webCtx.text}\n`
+    : '';
 
-  return { text, data: extractJson(text), groundedUrls };
+  const models = [
+    'gemini-3.1-flash-lite',
+    'gemini-3.5-flash-lite',
+    'gemini-3.8-flash',
+    'gemma-4-31b-it',
+  ];
+
+  let lastErr = 'All free AI models failed';
+  for (const model of models) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': GEMINI_API_KEY,
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt + webBlock }] }],
+            generationConfig: { temperature: 0.1 },
+          }),
+        }
+      );
+
+      if (res.ok) {
+        const json = await res.json();
+        const candidate = json.candidates?.[0];
+        const text = (candidate?.content?.parts || []).map((p) => p.text || '').join('\n');
+        return { text, data: extractJson(text), groundedUrls: webCtx.urls, model };
+      }
+
+      const errTxt = (await res.text()).slice(0, 180).replace(/\s+/g, ' ');
+      lastErr = `${model} HTTP ${res.status}: ${errTxt}`;
+    } catch (err) {
+      lastErr = `${model}: ${err.message}`;
+    }
+  }
+  throw new Error(lastErr);
 }
 
 function isValidIso(dt) {
@@ -115,37 +155,37 @@ function normalizeName(name) {
 
 async function verifyProgram(school, program, existingDeadlines) {
   const prompt = `You are a strict admissions data verifier. Today is ${TODAY}.
-Search the live web for the OFFICIAL 2026-2027 application deadlines (for 2027 intake) for:
+Using the live web search snippets below, verify the OFFICIAL 2026-2027 application deadlines (for 2027 intake) for:
 School: ${school.name} (${school.city || ''}, ${school.country})
 Program: ${program.name} (${program.degree_type})
 Official URL hint: ${program.official_url || school.website || 'find official page'}
 
 CRITICAL RULES:
-1. NEVER invent or guess a deadline date. If a 2027 intake deadline is not confirmed on an official or authoritative page, return deadline_at: null and confidence: "unverified".
+1. NEVER invent or guess a deadline date. If a 2027 intake deadline is not confirmed in the snippets, return deadline_at: null and confidence: "unverified".
 2. Use ISO 8601 format with timezone offset for deadline_at (e.g. "2027-02-17T23:59:00+01:00" or "2027-01-25T23:59:00+05:30").
-3. Set confidence to "verified" ONLY if confirmed directly on the official school domain, or "tracker" if from a reputable admissions tracker.
+3. Set confidence to "verified" ONLY if confirmed on the official school domain, or "tracker" if from a reputable admissions tracker.
 
-Return ONLY valid JSON matching this exact structure (no markdown commentary):
+Return ONLY valid JSON:
 {
   "official_url": "https://...",
   "tuition": 50000,
   "currency": "EUR",
   "application_fee": 150,
   "tests_accepted": ["GMAT", "GRE"],
-  "notes_update": "short 1-sentence factual note incl. scholarships, waivers & scholarship cutoffs or null",
+  "notes_update": "short 1-sentence factual note incl. scholarships/waivers or null",
   "deadlines": [
     {
       "round_label": "Round 1",
-      "deadline_at": "2027-01-15T23:59:00+01:00",
-      "timezone": "Europe/Paris",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
       "is_rolling": false,
-      "confidence": "verified",
+      "confidence": "unverified",
       "source_url": "https://..."
     }
   ]
 }`;
 
-  const { data, groundedUrls } = await callGeminiWithSearch(prompt);
+  const { data, groundedUrls } = await callFreeAi(prompt, `${school.name} ${program.name}`);
   if (!data || !Array.isArray(data.deadlines)) return null;
 
   const validDeadlines = data.deadlines
@@ -160,7 +200,7 @@ Return ONLY valid JSON matching this exact structure (no markdown commentary):
         program_id: program.id,
         round_label: d.round_label.trim(),
         deadline_at: iso,
-        timezone: d.timezone || existingDeadlines[0]?.timezone || 'Asia/Kolkata',
+        timezone: d.timezone || existingDeadlines[0]?.timezone || (school.region === 'India' ? 'Asia/Kolkata' : 'UTC'),
         is_rolling: Boolean(d.is_rolling),
         confidence: conf,
         source_url: src,
@@ -168,7 +208,6 @@ Return ONLY valid JSON matching this exact structure (no markdown commentary):
       };
     });
 
-  // Only replace if we actually got verified/tracker info
   const hasRealInfo = validDeadlines.some((d) => d.deadline_at !== null || d.is_rolling);
   if (!hasRealInfo) return null;
 
@@ -184,80 +223,123 @@ Return ONLY valid JSON matching this exact structure (no markdown commentary):
       Array.isArray(data.tests_accepted) && data.tests_accepted.length > 0
         ? data.tests_accepted
         : program.tests_accepted,
+    notes: data.notes_update || program.notes,
     deadlines: validDeadlines,
     source_url: validDeadlines[0]?.source_url || groundedUrls[0] || null,
   };
 }
 
-async function discoverSchools(existingSchoolNames, targetQuery) {
+async function discoverSchools(existingSchoolNames, targetQuery, regionHint) {
   const existingList = existingSchoolNames.join(', ');
   const prompt = targetQuery
     ? `You are an elite global B-school admissions researcher. Today is ${TODAY}.
-Search the live web for this specific school/program requested by the user: "${targetQuery}".
-Extract accurate, verified 2026-2027 admissions details, global/Indian credibility ranking (1-100), tier ("S-Tier", "Tier 1", "Tier 2", or "Tier 3"), accreditations, and official URLs.
-NEVER invent a deadline date — if exact 2027 dates aren't confirmed on the web, set deadline_at: null and confidence: "unverified".
-
-Return ONLY valid JSON:
-{
-  "discoveries": [
-    {
-      "school": {
-        "name": "Full Official School Name",
-        "country": "Country",
-        "city": "City",
-        "website": "https://...",
-        "region": "India or Abroad",
-        "global_tier": "S-Tier | Tier 1 | Tier 2 | Tier 3",
-        "credibility_score": 88,
-        "ranking_summary": "Short real ranking citation e.g. FT Top 25 MiM · AACSB",
-        "accreditations": ["AACSB", "EQUIS"]
-      },
-      "programs": [
-        {
-          "name": "Program Name",
-          "degree_type": "MiM | MS Finance | MS Analytics | MS Marketing | MBA | Deferred MBA | PGDM | Other",
-          "duration_months": 12,
-          "intake": "Sep 2027",
-          "accepts_freshers": true,
-          "max_work_exp_years": null,
-          "tests_accepted": ["GMAT", "GRE"],
-          "test_waiver_possible": false,
-          "tuition": 45000,
-          "currency": "USD",
-          "application_fee": 100,
-          "official_url": "https://...",
-          "notes": "Key eligibility, essays, or ROI notes.",
-          "deadlines": [
-            {
-              "round_label": "Round 1",
-              "deadline_at": null,
-              "timezone": "America/New_York",
-              "is_rolling": false,
-              "confidence": "unverified",
-              "source_url": "https://..."
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}`
-    : `You are an elite global B-school admissions researcher. Today is ${TODAY}.
+Search and extract verified 2026-2027 admissions details for: "${targetQuery}".
+NEVER invent a deadline date — set deadline_at: null and confidence: "unverified" if not confirmed in the snippets.
+Return ONLY valid JSON with key "discoveries" (array of 1 object: { school, programs: [{ ..., deadlines }] }).`
+    : regionHint === 'India'
+      ? `You are an expert Indian MBA/PGDM admissions researcher. Today is ${TODAY}.
 We already track these ${existingSchoolNames.length} schools:
 ${existingList}
 
-Search the live web and identify up to 2 HIGH-CREDIBILITY, fresher-friendly business schools (prefer 1 top Abroad school like Duke Fuqua MMS, Cornell Dyson, Warwick WBS, EDHEC, emlyon, HKUST, HKU, St. Gallen MBF, ETH Zurich MTEC, or Rotman AND 1 top Indian B-school like IIM Udaipur, IIM Trichy, IIM Ranchi, IIT Kharagpur VGSoM, IIT Madras DoMS, or Great Lakes) that are NOT in our list above.
+Identify up to 2 HIGH-CREDIBILITY Indian B-schools (IIMs, IIT management schools, XLRI, SPJIMR, MDI, IIFT, JBIMS, NMIMS, SIBM, SCMHRD, TISS, MICA, IMT Ghaziabad, IMI Delhi, XIMB, TAPMI, Great Lakes, FORE, GIM, IRMA, IIM Bodh Gaya, IIM Sirmaur, IIM Jammu, IIM Sambalpur, IIM Amritsar, IIM Vizag, IIM Nagpur, DSE, DFS, DBE, Sydenham SIMSREE, KJ Somaiya, Welingkar, etc.) that are NOT in our list above.
+CRITICAL: Do NOT repeat any school already listed. NEVER invent a deadline date — use deadline_at: null and confidence: "unverified" unless confirmed in snippets.
+Return ONLY valid JSON with key "discoveries" (array of 1 to 2 objects matching { school: { name, country: "India", city, website, region: "India", global_tier, credibility_score, ranking_summary, accreditations }, programs: [{ name, degree_type, duration_months, intake, accepts_freshers, max_work_exp_years, tests_accepted, test_waiver_possible, tuition, currency: "INR", application_fee, official_url, notes, deadlines: [{ round_label, deadline_at, timezone: "Asia/Kolkata", is_rolling, confidence, source_url }] }] }).`
+      : `You are an elite global B-school admissions researcher. Today is ${TODAY}.
+We already track these ${existingSchoolNames.length} schools:
+${existingList}
 
-CRITICAL RULES:
-- Do NOT repeat any school already in the list above.
-- NEVER invent a deadline date. Use deadline_at: null and confidence: "unverified" if not confirmed online.
-- Include honest credibility_score (65-96), global_tier, ranking_summary, and accreditations.
+Identify up to 2 HIGH-CREDIBILITY Abroad business schools (MiM, MFin, MSBA, MBA, Deferred MBA — e.g. US T25, UK Russell Group/LSE/Imperial/Warwick/Manchester/Edinburgh, Europe HEC/ESSEC/ESCP/EDHEC/emlyon/IE/ESADE/Bocconi/RSM/Mannheim/WHU/SSE/St. Gallen/ETH/WU Vienna, Canada Rotman/Ivey/Schulich/McGill, Asia NUS/NTU/SMU/HKUST/HKU/CUHK/ISB) that are NOT in our list above.
+CRITICAL: Do NOT repeat any school already listed. NEVER invent a deadline date — use deadline_at: null and confidence: "unverified" unless confirmed in snippets.
+Return ONLY valid JSON with key "discoveries" (array of 1 to 2 objects matching { school: { name, country, city, website, region: "Abroad", global_tier, credibility_score, ranking_summary, accreditations }, programs: [{ name, degree_type, duration_months, intake, accepts_freshers, max_work_exp_years, tests_accepted, test_waiver_possible, tuition, currency, application_fee, official_url, notes, deadlines: [{ round_label, deadline_at, timezone, is_rolling, confidence, source_url }] }] }).`;
 
-Return ONLY valid JSON with key "discoveries" (array of 1 to 2 objects matching the schema: school + programs + deadlines).`;
+  const searchQ = targetQuery
+    ? targetQuery
+    : regionHint === 'India'
+      ? 'top Indian MBA PGDM B-school admissions 2026 2027 deadlines'
+      : 'top global MiM MBA MFin business school admissions 2026 2027 deadlines';
 
-  const { data, groundedUrls } = await callGeminiWithSearch(prompt);
+  const { data, groundedUrls } = await callFreeAi(prompt, searchQ);
   if (!data || !Array.isArray(data.discoveries)) return [];
   return data.discoveries.map((d) => ({ ...d, _fallbackUrl: groundedUrls[0] || null }));
+}
+
+async function upsertToSupabase(table, rows) {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || rows.length === 0) return;
+  const chunkSize = 50;
+  for (let i = 0; i < rows.length; i += chunkSize) {
+    const chunk = rows.slice(i, i + chunkSize);
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify(chunk),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      console.warn(`  ⚠️ Supabase upsert ${table} HTTP ${res.status}: ${txt.slice(0, 180)}`);
+    }
+  }
+}
+
+async function syncAllToSupabase(payload) {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    console.log('ℹ️ SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set; skipping DB upsert.');
+    return;
+  }
+  console.log('☁️ Syncing updated catalog to Supabase...');
+  const schools = payload.schools.map((s) => ({
+    id: s.id,
+    owner: SUPABASE_OWNER_ID,
+    name: s.name,
+    country: s.country,
+    city: s.city ?? null,
+    website: s.website ?? null,
+    logo_url: s.logo_url ?? null,
+    region: s.region ?? (String(s.country || '').toLowerCase() === 'india' ? 'India' : 'Abroad'),
+    global_tier: s.global_tier ?? 'Tier 1',
+    credibility_score: s.credibility_score ?? 80,
+    ranking_summary: s.ranking_summary ?? null,
+    accreditations: s.accreditations ?? [],
+  }));
+  const programs = payload.programs.map((p) => ({
+    id: p.id,
+    owner: SUPABASE_OWNER_ID,
+    school_id: p.school_id,
+    name: p.name,
+    degree_type: p.degree_type ?? 'Other',
+    duration_months: p.duration_months ?? null,
+    intake: p.intake ?? null,
+    accepts_freshers: p.accepts_freshers !== false,
+    max_work_exp_years: p.max_work_exp_years ?? null,
+    tests_accepted: p.tests_accepted ?? [],
+    test_waiver_possible: Boolean(p.test_waiver_possible),
+    tuition: p.tuition ?? null,
+    currency: p.currency ?? null,
+    application_fee: p.application_fee ?? null,
+    official_url: p.official_url ?? null,
+    notes: p.notes ?? null,
+  }));
+  const deadlines = payload.deadlines.map((d) => ({
+    id: d.id,
+    owner: SUPABASE_OWNER_ID,
+    program_id: d.program_id,
+    round_label: d.round_label,
+    deadline_at: d.deadline_at ?? null,
+    timezone: d.timezone ?? 'Asia/Kolkata',
+    is_rolling: Boolean(d.is_rolling),
+    confidence: d.confidence ?? 'unverified',
+    source_url: d.source_url ?? null,
+    last_verified_at: d.last_verified_at ?? null,
+  }));
+
+  await upsertToSupabase('schools', schools);
+  await upsertToSupabase('programs', programs);
+  await upsertToSupabase('deadlines', deadlines);
+  console.log(`☁️ Supabase synced: ${schools.length} schools, ${programs.length} programs, ${deadlines.length} deadlines.`);
 }
 
 async function main() {
@@ -277,7 +359,7 @@ async function main() {
 
   let changesCount = 0;
 
-  // PASS 1: Verify stale or unverified deadlines
+  // PASS 1: Verify priority Indian + Abroad programs evenly
   if (!TARGET_QUERY && (SYNC_MODE === 'verify-and-discover' || SYNC_MODE === 'verify-only')) {
     const deadlinesByProg = new Map();
     for (const d of payload.deadlines) {
@@ -286,28 +368,38 @@ async function main() {
       deadlinesByProg.set(d.program_id, list);
     }
 
-    // Prioritize programs with unverified/null deadlines, then oldest last_verified_at
-    const candidates = payload.programs
+    const nowMs = Date.now();
+    const allCandidates = payload.programs
       .map((p) => {
         const dls = deadlinesByProg.get(p.id) || [];
         const hasUnverified = dls.some((d) => d.confidence === 'unverified' || !d.deadline_at);
+        const dueSoon = dls.some((d) => {
+          if (!d.deadline_at) return false;
+          const diff = new Date(d.deadline_at).getTime() - nowMs;
+          return diff >= 0 && diff <= 14 * 24 * 60 * 60 * 1000;
+        });
         const oldestVerified = dls.reduce((min, d) => {
           const ts = d.last_verified_at ? new Date(d.last_verified_at).getTime() : 0;
           return Math.min(min, ts);
         }, Number.MAX_SAFE_INTEGER);
         const school = schoolMap.get(p.school_id);
         const score = school?.credibility_score || 70;
-        return { p, school, dls, hasUnverified, oldestVerified, score };
+        return { p, school, dls, hasUnverified, dueSoon, oldestVerified, score };
       })
       .filter((x) => Boolean(x.school))
       .sort((a, b) => {
+        if (a.dueSoon !== b.dueSoon) return a.dueSoon ? -1 : 1;
         if (a.hasUnverified !== b.hasUnverified) return a.hasUnverified ? -1 : 1;
-        if (a.score !== b.score) return b.score - a.score;
-        return a.oldestVerified - b.oldestVerified;
-      })
-      .slice(0, MAX_VERIFY);
+        if (a.oldestVerified !== b.oldestVerified) return a.oldestVerified - b.oldestVerified;
+        return b.score - a.score;
+      });
 
-    console.log(`🔍 Pass 1: Verifying ${candidates.length} priority programs against live web...`);
+    const half = Math.max(1, Math.floor(MAX_VERIFY / 2));
+    const indiaCands = allCandidates.filter((x) => x.school.region === 'India' || x.school.country === 'India').slice(0, half);
+    const abroadCands = allCandidates.filter((x) => x.school.region !== 'India' && x.school.country !== 'India').slice(0, MAX_VERIFY - indiaCands.length);
+    const candidates = [...indiaCands, ...abroadCands];
+
+    console.log(`🔍 Pass 1: Verifying ${candidates.length} priority programs (${indiaCands.length} India + ${abroadCands.length} Abroad)...`);
 
     for (const item of candidates) {
       try {
@@ -319,8 +411,8 @@ async function main() {
           item.p.currency = result.currency;
           item.p.application_fee = result.application_fee;
           item.p.tests_accepted = result.tests_accepted;
+          item.p.notes = result.notes;
 
-          // Replace deadlines for this program
           payload.deadlines = payload.deadlines.filter((d) => d.program_id !== item.p.id);
           payload.deadlines.push(...result.deadlines);
 
@@ -344,128 +436,125 @@ async function main() {
     }
   }
 
-  // PASS 2: Autonomous discovery (or targeted query)
+  // PASS 2: Autonomous discovery for BOTH India & Abroad
   if (TARGET_QUERY || SYNC_MODE === 'verify-and-discover' || SYNC_MODE === 'discover-only') {
-    console.log(
-      TARGET_QUERY
-        ? `🌐 Pass 2: Searching web for requested school "${TARGET_QUERY}"...`
-        : '🌐 Pass 2: Autonomously discovering missing high-credibility Indian & abroad schools...'
-    );
-    try {
-      const discoveries = await discoverSchools(
-        payload.schools.map((s) => s.name),
+    const passes = TARGET_QUERY ? [null] : ['India', 'Abroad'];
+    for (const regionHint of passes) {
+      console.log(
         TARGET_QUERY
+          ? `🌐 Pass 2: Searching web for "${TARGET_QUERY}"...`
+          : `🌐 Pass 2 (${regionHint}): Discovering missing high-credibility ${regionHint} schools...`
       );
+      try {
+        const discoveries = await discoverSchools(
+          payload.schools.map((s) => s.name),
+          TARGET_QUERY,
+          regionHint
+        );
 
-      for (const item of discoveries) {
-        const s = item?.school;
-        if (!s?.name || !s?.country) continue;
-        const norm = normalizeName(s.name);
-        if (normalizedSchoolNames.has(norm)) {
-          console.log(`  ↷ Skipping duplicate: ${s.name}`);
-          continue;
-        }
+        for (const item of discoveries) {
+          const s = item?.school;
+          if (!s?.name || !s?.country) continue;
+          const norm = normalizeName(s.name);
+          if (normalizedSchoolNames.has(norm)) {
+            console.log(`  ↷ Skipping duplicate: ${s.name}`);
+            continue;
+          }
 
-        const schoolId = detUuid(`school:${s.name}`);
-        const newSchool = {
-          id: schoolId,
-          name: s.name.trim(),
-          country: s.country.trim(),
-          city: s.city || null,
-          website: s.website || item._fallbackUrl || null,
-          logo_url: null,
-          region: s.country.trim().toLowerCase() === 'india' ? 'India' : 'Abroad',
-          global_tier: ['S-Tier', 'Tier 1', 'Tier 2', 'Tier 3'].includes(s.global_tier)
-            ? s.global_tier
-            : 'Tier 1',
-          credibility_score:
-            typeof s.credibility_score === 'number'
-              ? Math.max(50, Math.min(100, Math.round(s.credibility_score)))
-              : 82,
-          ranking_summary: s.ranking_summary || 'Discovered via live web sync',
-          accreditations: Array.isArray(s.accreditations) ? s.accreditations : [],
-          is_new_discovery: true,
-        };
+          const schoolId = detUuid(`school:${s.name}`);
+          const newSchool = {
+            id: schoolId,
+            name: s.name.trim(),
+            country: s.country.trim(),
+            city: s.city || null,
+            website: s.website || item._fallbackUrl || null,
+            logo_url: null,
+            region: s.country.trim().toLowerCase() === 'india' ? 'India' : 'Abroad',
+            global_tier: ['S-Tier', 'Tier 1', 'Tier 2', 'Tier 3'].includes(s.global_tier)
+              ? s.global_tier
+              : 'Tier 1',
+            credibility_score:
+              typeof s.credibility_score === 'number'
+                ? Math.max(50, Math.min(100, Math.round(s.credibility_score)))
+                : 82,
+            ranking_summary: s.ranking_summary || 'Discovered via live web sync',
+            accreditations: Array.isArray(s.accreditations) ? s.accreditations : [],
+            is_new_discovery: true,
+          };
 
-        payload.schools.push(newSchool);
-        normalizedSchoolNames.add(norm);
-        newlyDiscoveredIds.add(schoolId);
+          payload.schools.push(newSchool);
+          normalizedSchoolNames.add(norm);
+          newlyDiscoveredIds.add(schoolId);
 
-        let addedProgs = 0;
-        for (const p of item.programs || []) {
-          if (!p?.name) continue;
-          const progId = detUuid(`program:${newSchool.name}:${p.name}`);
-          const validDegree = [
-            'MiM',
-            'MS Finance',
-            'MS Analytics',
-            'MS Marketing',
-            'MBA',
-            'Deferred MBA',
-            'PGDM',
-            'Other',
-          ].includes(p.degree_type)
-            ? p.degree_type
-            : 'Other';
+          let addedProgs = 0;
+          for (const p of item.programs || []) {
+            if (!p?.name) continue;
+            const progId = detUuid(`program:${newSchool.name}:${p.name}`);
+            const validDegree = [
+              'MiM', 'MS Finance', 'MS Analytics', 'MS Marketing', 'MBA', 'Deferred MBA', 'PGDM', 'Other',
+            ].includes(p.degree_type)
+              ? p.degree_type
+              : 'Other';
 
-          payload.programs.push({
-            id: progId,
-            school_id: schoolId,
-            name: p.name.trim(),
-            degree_type: validDegree,
-            duration_months: typeof p.duration_months === 'number' ? p.duration_months : null,
-            intake: p.intake || '2027',
-            accepts_freshers: p.accepts_freshers !== false,
-            max_work_exp_years: typeof p.max_work_exp_years === 'number' ? p.max_work_exp_years : null,
-            tests_accepted: Array.isArray(p.tests_accepted) ? p.tests_accepted : ['GMAT', 'GRE'],
-            test_waiver_possible: Boolean(p.test_waiver_possible),
-            tuition: typeof p.tuition === 'number' ? p.tuition : null,
-            currency: p.currency || null,
-            application_fee: typeof p.application_fee === 'number' ? p.application_fee : null,
-            official_url: p.official_url || newSchool.website,
-            notes: p.notes || null,
-          });
-
-          const dList = Array.isArray(p.deadlines) && p.deadlines.length > 0
-            ? p.deadlines
-            : [{ round_label: '2027 Intake (Verify)', deadline_at: null, timezone: 'Asia/Kolkata', is_rolling: false, confidence: 'unverified' }];
-
-          dList.forEach((d, idx) => {
-            const iso = isValidIso(d.deadline_at) ? d.deadline_at : null;
-            const conf = iso && ['verified', 'tracker'].includes(d.confidence) ? d.confidence : 'unverified';
-            payload.deadlines.push({
-              id: detUuid(`deadline:${newSchool.name}:${p.name}:${idx}:${d.round_label || idx}`),
-              program_id: progId,
-              round_label: d.round_label || `Round ${idx + 1}`,
-              deadline_at: iso,
-              timezone: d.timezone || (newSchool.region === 'India' ? 'Asia/Kolkata' : 'UTC'),
-              is_rolling: Boolean(d.is_rolling),
-              confidence: conf,
-              source_url: d.source_url || p.official_url || newSchool.website,
-              last_verified_at: conf === 'unverified' ? null : TODAY,
+            payload.programs.push({
+              id: progId,
+              school_id: schoolId,
+              name: p.name.trim(),
+              degree_type: validDegree,
+              duration_months: typeof p.duration_months === 'number' ? p.duration_months : null,
+              intake: p.intake || '2027',
+              accepts_freshers: p.accepts_freshers !== false,
+              max_work_exp_years: typeof p.max_work_exp_years === 'number' ? p.max_work_exp_years : null,
+              tests_accepted: Array.isArray(p.tests_accepted) ? p.tests_accepted : ['GMAT', 'GRE'],
+              test_waiver_possible: Boolean(p.test_waiver_possible),
+              tuition: typeof p.tuition === 'number' ? p.tuition : null,
+              currency: p.currency || null,
+              application_fee: typeof p.application_fee === 'number' ? p.application_fee : null,
+              official_url: p.official_url || newSchool.website,
+              notes: p.notes || null,
             });
-          });
-          addedProgs += 1;
-        }
 
-        if (addedProgs > 0) {
-          changelog.unshift({
-            timestamp: NOW_ISO,
-            type: 'discovered',
-            school_name: newSchool.name,
-            summary: `Auto-discovered ${newSchool.name} (${newSchool.country}, ${newSchool.global_tier}, Score ${newSchool.credibility_score}/100) with ${addedProgs} program(s).`,
-            source_url: newSchool.website,
-          });
-          changesCount += 1;
-          console.log(`  ✅ Discovered & added: ${newSchool.name} (${addedProgs} programs)`);
+            const dList = Array.isArray(p.deadlines) && p.deadlines.length > 0
+              ? p.deadlines
+              : [{ round_label: '2027 Intake (Verify)', deadline_at: null, timezone: 'Asia/Kolkata', is_rolling: false, confidence: 'unverified' }];
+
+            dList.forEach((d, idx) => {
+              const iso = isValidIso(d.deadline_at) ? d.deadline_at : null;
+              const conf = iso && ['verified', 'tracker'].includes(d.confidence) ? d.confidence : 'unverified';
+              payload.deadlines.push({
+                id: detUuid(`deadline:${newSchool.name}:${p.name}:${idx}:${d.round_label || idx}`),
+                program_id: progId,
+                round_label: d.round_label || `Round ${idx + 1}`,
+                deadline_at: iso,
+                timezone: d.timezone || (newSchool.region === 'India' ? 'Asia/Kolkata' : 'UTC'),
+                is_rolling: Boolean(d.is_rolling),
+                confidence: conf,
+                source_url: d.source_url || p.official_url || newSchool.website,
+                last_verified_at: conf === 'unverified' ? null : TODAY,
+              });
+            });
+            addedProgs += 1;
+          }
+
+          if (addedProgs > 0) {
+            changelog.unshift({
+              timestamp: NOW_ISO,
+              type: 'discovered',
+              school_name: newSchool.name,
+              summary: `Auto-discovered ${newSchool.name} (${newSchool.country}, ${newSchool.global_tier}) with ${addedProgs} program(s).`,
+              source_url: newSchool.website,
+            });
+            changesCount += 1;
+            console.log(`  ✅ Discovered & added: ${newSchool.name} (${addedProgs} programs)`);
+          }
         }
+      } catch (err) {
+        console.warn(`⚠️ Discovery pass (${regionHint || 'target'}) failed: ${err.message}`);
       }
-    } catch (err) {
-      console.warn(`⚠️ Discovery pass failed: ${err.message}`);
+      await sleep(1200);
     }
   }
 
-  // Re-sort schools by credibility score desc
   payload.schools.sort(
     (a, b) => (b.credibility_score || 0) - (a.credibility_score || 0) || a.name.localeCompare(b.name)
   );
@@ -480,6 +569,8 @@ async function main() {
   };
 
   fs.writeFileSync(LIVE_DATA_PATH, JSON.stringify(payload, null, 2), 'utf8');
+  await syncAllToSupabase(payload);
+
   console.log(
     `✅ Sync complete! Updated ${changesCount} items. Catalog now has ${payload.schools.length} schools and ${payload.programs.length} programs.`
   );

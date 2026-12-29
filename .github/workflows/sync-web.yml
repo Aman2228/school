@@ -2,8 +2,8 @@ name: Live Web Sync & Auto-Discovery
 
 on:
   schedule:
-    # Runs every day at 2:00 AM IST (20:30 UTC)
-    - cron: "30 20 * * *"
+    # Runs 4x daily (2:00 AM, 8:00 AM, 2:00 PM, 8:00 PM IST)
+    - cron: "30 2,8,14,20 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -40,12 +40,12 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run Live Gemini Web Search Sync
+      - name: Run Live Free-Tier Web Search Sync (India + Abroad)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SYNC_MODE: ${{ github.event.inputs.mode || 'verify-and-discover' }}
           TARGET_QUERY: ${{ github.event.inputs.target_query || '' }}
-          MAX_VERIFY: "8"
+          MAX_VERIFY: "16"
           SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_OWNER_ID: ${{ secrets.SUPABASE_OWNER_ID }}
