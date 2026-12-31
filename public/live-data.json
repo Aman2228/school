@@ -1,14 +1,10 @@
 {
   "sync_meta": {
-    "last_synced_at": "2026-12-31T12:14:13.566Z",
+    "last_synced_at": "2026-12-31T19:51:39.027Z",
     "sync_source": "github-actions-web",
-    "total_schools": 103,
-    "total_programs": 208,
+    "total_schools": 107,
+    "total_programs": 217,
     "newly_discovered_school_ids": [
-      "fe3c914c-61ad-55c3-8be3-b79e64879b35",
-      "9ae3082e-1f7a-5d60-ac03-20a5d614be69",
-      "bcf986c8-ccff-52a1-8725-f9120cddd9c2",
-      "333d07c8-8f22-5b18-b286-c2b1b8f01190",
       "7fa80035-905e-5ffb-afe9-6f0208a55453",
       "b255ba84-7069-5dd6-a722-dbf92ffd4913",
       "33b5de00-a38d-53e6-83b9-d5573d215af0",
@@ -34,9 +30,90 @@
       "65bc1f07-69b0-5a63-b2ce-93ac3fe5dea8",
       "890b2718-782a-5e26-b651-8b40d2e6cb89",
       "c4d3f882-a57a-562f-adfa-e00d8a7e239b",
-      "f4a0da5d-a426-524e-be2c-83ab96d2b55a"
+      "f4a0da5d-a426-524e-be2c-83ab96d2b55a",
+      "7b841fb0-d952-56ae-8b16-264d57b3e178",
+      "68f8008d-f1d8-5477-8759-a6c9d82ea188",
+      "7ce96751-445a-50b4-b96b-4aa340824639",
+      "1807c1e6-364d-5298-9253-d76e886920bd"
     ],
     "changelog": [
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "UVA Darden School of Business",
+        "summary": "Added missing program Master of Science in Business Analytics (MSBA) (Other) at UVA Darden School of Business.",
+        "source_url": "https://www.darden.virginia.edu/ms-business-analytics"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "UVA Darden School of Business",
+        "summary": "Added missing program Full-Time MBA (MBA) at UVA Darden School of Business.",
+        "source_url": "https://www.darden.virginia.edu/mba/full-time"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "IIM Shillong",
+        "summary": "Added missing program PGP for Working Executives (PGPWE) (Other) at IIM Shillong.",
+        "source_url": "https://www.iimshillong.ac.in/programmes/pgpwe"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "IIM Shillong",
+        "summary": "Added missing program PGP in Human Resource Management (PGP-HRM) (MBA) at IIM Shillong.",
+        "source_url": "https://www.iimshillong.ac.in/programmes/pgp-hrm"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "Schulich School of Business, York University",
+        "summary": "Auto-discovered Schulich School of Business, York University (Canada, Tier 1) with 1 program(s).",
+        "source_url": "https://schulich.yorku.ca/"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "emlyon business school",
+        "summary": "Auto-discovered emlyon business school (France, Tier 1) with 1 program(s).",
+        "source_url": "https://em-lyon.com/"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "University of Edinburgh Business School",
+        "summary": "Auto-discovered University of Edinburgh Business School (United Kingdom, Tier 2) with 2 program(s).",
+        "source_url": "https://www.business-school.ed.ac.uk/"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "discovered",
+        "school_name": "Department of Business Economics (DBE), University of Delhi",
+        "summary": "Auto-discovered Department of Business Economics (DBE), University of Delhi (India, Tier 2) with 1 program(s).",
+        "source_url": "https://www.dbe-du.org"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
+      },
+      {
+        "timestamp": "2026-12-31T19:51:39.027Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
+      },
       {
         "timestamp": "2026-12-31T12:14:13.566Z",
         "type": "discovered",
@@ -239,83 +316,6 @@
         "school_name": "JBIMS Mumbai",
         "summary": "Added missing program M.Sc. Finance (Other) at JBIMS Mumbai.",
         "source_url": "https://jbims.edu"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "discovered",
-        "school_name": "The Chinese University of Hong Kong (CUHK) Business School",
-        "summary": "Auto-discovered The Chinese University of Hong Kong (CUHK) Business School (Hong Kong, Tier 1) with 1 program(s).",
-        "source_url": "https://www.bschool.cuhk.edu.hk/"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "discovered",
-        "school_name": "ETH Zurich — Department of Management, Technology, and Economics (D-MTEC)",
-        "summary": "Auto-discovered ETH Zurich — Department of Management, Technology, and Economics (D-MTEC) (Switzerland, Tier 1) with 1 program(s).",
-        "source_url": "https://mtec.ethz.ch/"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "discovered",
-        "school_name": "McGill University — Desautels Faculty of Management",
-        "summary": "Auto-discovered McGill University — Desautels Faculty of Management (Canada, Tier 1) with 2 program(s).",
-        "source_url": "https://www.mcgill.ca/desautels/"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "discovered",
-        "school_name": "IIM Bodh Gaya",
-        "summary": "Auto-discovered IIM Bodh Gaya (India, Tier 2) with 1 program(s).",
-        "source_url": "https://iimbg.ac.in"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "discovered",
-        "school_name": "WeSchool (Welingkar Institute of Management Development and Research)",
-        "summary": "Auto-discovered WeSchool (Welingkar Institute of Management Development and Research) (India, Tier 2) with 1 program(s).",
-        "source_url": "https://www.welingkar.org"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "discovered",
-        "school_name": "K. J. Somaiya Institute of Management",
-        "summary": "Auto-discovered K. J. Somaiya Institute of Management (India, Tier 2) with 1 program(s).",
-        "source_url": "https://simsr.somaiya.edu"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
-      },
-      {
-        "timestamp": "2026-12-30T20:46:16.476Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "University of Cambridge — Judge Business School",
-        "summary": "Added missing program Master of Finance (MFin) (Other) at University of Cambridge — Judge Business School.",
-        "source_url": "https://www.jbs.cam.ac.uk/programmes/mfin/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "University of Cambridge — Judge Business School",
-        "summary": "Added missing program Cambridge MBA (MBA) at University of Cambridge — Judge Business School.",
-        "source_url": "https://www.jbs.cam.ac.uk/programmes/mba/"
       }
     ]
   },
@@ -1542,6 +1542,23 @@
       "is_new_discovery": false
     },
     {
+      "id": "7b841fb0-d952-56ae-8b16-264d57b3e178",
+      "name": "Department of Business Economics (DBE), University of Delhi",
+      "country": "India",
+      "city": "New Delhi",
+      "website": "https://www.dbe-du.org",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Highly reputed specialized business economics department under the University of Delhi.",
+      "accreditations": [
+        "UGC",
+        "AIU"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "9ae3082e-1f7a-5d60-ac03-20a5d614be69",
       "name": "Department of Commerce (DSE), University of Delhi",
       "country": "India",
@@ -1588,6 +1605,24 @@
         "AACSB",
         "EQUIS",
         "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "7ce96751-445a-50b4-b96b-4aa340824639",
+      "name": "emlyon business school",
+      "country": "France",
+      "city": "Lyon",
+      "website": "https://em-lyon.com/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Top-tier French Grande École; consistently ranked in FT European Business School rankings.",
+      "accreditations": [
+        "AACSB",
+        "AMBA",
+        "EQUIS"
       ],
       "is_new_discovery": true
     },
@@ -1858,6 +1893,23 @@
       "is_new_discovery": true
     },
     {
+      "id": "1807c1e6-364d-5298-9253-d76e886920bd",
+      "name": "Schulich School of Business, York University",
+      "country": "Canada",
+      "city": "Toronto",
+      "website": "https://schulich.yorku.ca/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked as one of Canada's top business schools; strong global reputation.",
+      "accreditations": [
+        "AACSB",
+        "EQUIS"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "bcf986c8-ccff-52a1-8725-f9120cddd9c2",
       "name": "Sydenham Institute of Management Studies, Research and Entrepreneurship Education (SIMSREE)",
       "country": "India",
@@ -1938,6 +1990,24 @@
       "ranking_summary": "Consistently ranked in the top 15-20 US MBA programs by Bloomberg Businessweek, Forbes, and US News.",
       "accreditations": [
         "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "68f8008d-f1d8-5477-8759-a6c9d82ea188",
+      "name": "University of Edinburgh Business School",
+      "country": "United Kingdom",
+      "city": "Edinburgh",
+      "website": "https://www.business-school.ed.ac.uk/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among the top UK business schools; Triple Crown accredited (AACSB, AMBA, EQUIS).",
+      "accreditations": [
+        "AACSB",
+        "AMBA",
+        "EQUIS"
       ],
       "is_new_discovery": true
     },
@@ -2281,7 +2351,7 @@
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "notes": "Tuition and application fees are based on standard ESCP Specialized Master pricing; specific 2027 intake deadlines are not currently published on the official portal."
+      "notes": "Tuition and application fees are based on standard ESCP Specialized Master rates; specific 2027 intake deadlines are not currently published on the official portal."
     },
     {
       "id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
@@ -2295,14 +2365,14 @@
       "tests_accepted": [
         "GMAT",
         "GRE",
-        "ESCP Admissions Test"
+        "TAGE-MAGE"
       ],
       "test_waiver_possible": true,
       "tuition": 26500,
       "currency": "EUR",
       "application_fee": 180,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "notes": "Tuition fees and specific 2027 intake deadlines are not publicly disclosed on the current landing page; applicants are advised to download the brochure for detailed financial and timeline information."
+      "notes": "The application fee for ESCP MSc programmes is typically 180 EUR; specific 2027 intake deadlines are not currently published on the official landing page."
     },
     {
       "id": "c6d062fa-2886-509f-945c-3ed2946aaee2",
@@ -6244,6 +6314,188 @@
       "application_fee": 60,
       "official_url": "https://www.alliancembs.manchester.ac.uk/study/masters/business-analytics/",
       "notes": "Strong focus on data-driven decision making."
+    },
+    {
+      "id": "2cc7affe-27e3-56b1-9723-9fed86d3ea48",
+      "school_id": "7b841fb0-d952-56ae-8b16-264d57b3e178",
+      "name": "MBA (Business Economics)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 93,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 250000,
+      "currency": "INR",
+      "application_fee": 2000,
+      "official_url": "https://www.dbe-du.org",
+      "notes": "Flagship program offered by the Department of Business Economics, University of Delhi."
+    },
+    {
+      "id": "1ba4f946-2ad1-5340-bb8f-3ea8ea230c6f",
+      "school_id": "68f8008d-f1d8-5477-8759-a6c9d82ea188",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 12,
+      "intake": "September",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 43500,
+      "currency": "GBP",
+      "application_fee": 0,
+      "official_url": "https://www.business-school.ed.ac.uk/mba",
+      "notes": "Requires minimum 3 years of work experience."
+    },
+    {
+      "id": "4930298f-4e57-5d50-bbe8-ff17bdb3eecc",
+      "school_id": "68f8008d-f1d8-5477-8759-a6c9d82ea188",
+      "name": "MSc in Management",
+      "degree_type": "MiM",
+      "duration_months": 12,
+      "intake": "September",
+      "accepts_freshers": true,
+      "max_work_exp_years": 2,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 28500,
+      "currency": "GBP",
+      "application_fee": 0,
+      "official_url": "https://www.business-school.ed.ac.uk/msc/management",
+      "notes": "Pre-experience master's program."
+    },
+    {
+      "id": "30425f74-62c3-5811-89fd-7c87768ae79e",
+      "school_id": "7ce96751-445a-50b4-b96b-4aa340824639",
+      "name": "Master in Management (Grande École)",
+      "degree_type": "MiM",
+      "duration_months": 24,
+      "intake": "September",
+      "accepts_freshers": true,
+      "max_work_exp_years": 3,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "TAGE MAGE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 42000,
+      "currency": "EUR",
+      "application_fee": 120,
+      "official_url": "https://em-lyon.com/en/master-management-grande-ecole",
+      "notes": "Flagship program with high international mobility."
+    },
+    {
+      "id": "e13c1886-8a3a-5580-82fa-777007b96ede",
+      "school_id": "1807c1e6-364d-5298-9253-d76e886920bd",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 16,
+      "intake": "September, January",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 88000,
+      "currency": "CAD",
+      "application_fee": 200,
+      "official_url": "https://schulich.yorku.ca/programs/mba/",
+      "notes": "Flexible program with various specializations."
+    },
+    {
+      "id": "17f00dc1-22e2-57b4-aa79-08238de2e985",
+      "school_id": "da51603b-9468-5690-b8b3-760eadc1c6b5",
+      "name": "PGP in Human Resource Management (PGP-HRM)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.iimshillong.ac.in/programmes/pgp-hrm",
+      "notes": "Specialized flagship program focused on Human Resource Management."
+    },
+    {
+      "id": "cc57dd11-cd36-52f9-a40b-5cee1276de4e",
+      "school_id": "da51603b-9468-5690-b8b3-760eadc1c6b5",
+      "name": "PGP for Working Executives (PGPWE)",
+      "degree_type": "Other",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT",
+        "GMAT",
+        "GRE",
+        "IIM-Shillong Entrance Test"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.iimshillong.ac.in/programmes/pgpwe",
+      "notes": "Executive program designed for working professionals with a minimum work experience requirement."
+    },
+    {
+      "id": "ff38cbd9-836e-559a-b186-b02722248f99",
+      "school_id": "dceeccf4-4e37-52dc-a405-c4151a024cea",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 21,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "EA"
+      ],
+      "test_waiver_possible": true,
+      "tuition": null,
+      "currency": "USD",
+      "application_fee": null,
+      "official_url": "https://www.darden.virginia.edu/mba/full-time",
+      "notes": "Darden's flagship two-year residential MBA program."
+    },
+    {
+      "id": "a55c4cc1-56ef-5df5-978d-ad76b2776a7e",
+      "school_id": "dceeccf4-4e37-52dc-a405-c4151a024cea",
+      "name": "Master of Science in Business Analytics (MSBA)",
+      "degree_type": "Other",
+      "duration_months": 12,
+      "intake": "2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": null,
+      "currency": "USD",
+      "application_fee": null,
+      "official_url": "https://www.darden.virginia.edu/ms-business-analytics",
+      "notes": "Joint program offered by Darden and the McIntire School of Commerce."
     }
   ],
   "deadlines": [
@@ -9493,6 +9745,72 @@
       "last_verified_at": null
     },
     {
+      "id": "f1559b41-3eb5-5eed-a0ff-60168f20b253",
+      "program_id": "b2ce8499-3b28-57ac-843a-f6df69ef8c31",
+      "round_label": "2027 Intake (Verify)",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimsirmaur.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "a6a10d71-7841-5450-be2a-f21c709cf410",
+      "program_id": "0aefcdd4-8d7c-57d9-a445-cc45cf3a5b45",
+      "round_label": "2027 Intake (Verify)",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimsambalpur.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "7b25dea0-25bc-59e0-b734-86f6c5214a75",
+      "program_id": "1d202cf0-4578-567e-bbe9-952725aadbb6",
+      "round_label": "2027 Intake (Verify)",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimamritsar.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "0a55f478-1382-554d-9370-551e8bd31db4",
+      "program_id": "eec11f79-3c50-54f2-9b55-7ca458e37746",
+      "round_label": "Standard",
+      "deadline_at": null,
+      "timezone": "CET",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.mgt.tum.de/",
+      "last_verified_at": null
+    },
+    {
+      "id": "86d41eb0-e6f4-5cb2-9e9c-539a6663bde6",
+      "program_id": "af36fbff-26c5-5614-8ea3-c21cc69b99fa",
+      "round_label": "Standard",
+      "deadline_at": null,
+      "timezone": "CET",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://abs.uva.nl/",
+      "last_verified_at": null
+    },
+    {
+      "id": "19ab6ad1-06c6-5d3a-a7d8-e9b6024202b1",
+      "program_id": "73c0d56c-426d-573a-8ca1-b2b2be5f69b4",
+      "round_label": "Standard",
+      "deadline_at": null,
+      "timezone": "GMT",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.alliancembs.manchester.ac.uk/",
+      "last_verified_at": null
+    },
+    {
       "id": "ddb44abe-9997-5ef5-a223-fd10e43a07cb",
       "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
       "round_label": "Session 1",
@@ -9647,9 +9965,9 @@
       "last_verified_at": "2026-12-13"
     },
     {
-      "id": "77604b1d-2652-5c46-b2e5-affa6b3d8498",
+      "id": "5e113301-bcee-59ed-9440-3336e1843763",
       "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
-      "round_label": "Rolling Admissions",
+      "round_label": "Round 1",
       "deadline_at": null,
       "timezone": "Europe/Paris",
       "is_rolling": true,
@@ -9658,69 +9976,102 @@
       "last_verified_at": null
     },
     {
-      "id": "f1559b41-3eb5-5eed-a0ff-60168f20b253",
-      "program_id": "b2ce8499-3b28-57ac-843a-f6df69ef8c31",
-      "round_label": "2027 Intake (Verify)",
+      "id": "9300be5f-61f9-58be-a2a6-c12ed7faaddd",
+      "program_id": "2cc7affe-27e3-56b1-9723-9fed86d3ea48",
+      "round_label": "Standard",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimsirmaur.ac.in",
+      "source_url": "https://www.dbe-du.org",
       "last_verified_at": null
     },
     {
-      "id": "a6a10d71-7841-5450-be2a-f21c709cf410",
-      "program_id": "0aefcdd4-8d7c-57d9-a445-cc45cf3a5b45",
-      "round_label": "2027 Intake (Verify)",
+      "id": "9498b9a7-1920-58f9-a28c-8108a3c38bd9",
+      "program_id": "1ba4f946-2ad1-5340-bb8f-3ea8ea230c6f",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.business-school.ed.ac.uk/mba",
+      "last_verified_at": null
+    },
+    {
+      "id": "72eb13e4-808a-5956-92dd-ab247095696c",
+      "program_id": "4930298f-4e57-5d50-bbe8-ff17bdb3eecc",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.business-school.ed.ac.uk/msc/management",
+      "last_verified_at": null
+    },
+    {
+      "id": "5845b316-ec0b-5594-a305-908fc28ac464",
+      "program_id": "30425f74-62c3-5811-89fd-7c87768ae79e",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://em-lyon.com/en/master-management-grande-ecole",
+      "last_verified_at": null
+    },
+    {
+      "id": "4bf66214-942d-5dc9-88a0-d26e285d7a98",
+      "program_id": "e13c1886-8a3a-5580-82fa-777007b96ede",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://schulich.yorku.ca/admissions/admissions-requirements/mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "738f172e-b3c2-5283-9dcf-09cf331ca37c",
+      "program_id": "17f00dc1-22e2-57b4-aa79-08238de2e985",
+      "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimsambalpur.ac.in",
+      "source_url": "https://www.iimshillong.ac.in",
       "last_verified_at": null
     },
     {
-      "id": "7b25dea0-25bc-59e0-b734-86f6c5214a75",
-      "program_id": "1d202cf0-4578-567e-bbe9-952725aadbb6",
-      "round_label": "2027 Intake (Verify)",
+      "id": "55fe0e9d-9d7d-5891-b63e-f109788c03d2",
+      "program_id": "cc57dd11-cd36-52f9-a40b-5cee1276de4e",
+      "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimamritsar.ac.in",
+      "source_url": "https://www.iimshillong.ac.in",
       "last_verified_at": null
     },
     {
-      "id": "0a55f478-1382-554d-9370-551e8bd31db4",
-      "program_id": "eec11f79-3c50-54f2-9b55-7ca458e37746",
-      "round_label": "Standard",
+      "id": "0a3398a2-59f7-535b-a06a-1217d4904e5e",
+      "program_id": "ff38cbd9-836e-559a-b186-b02722248f99",
+      "round_label": "Round 1",
       "deadline_at": null,
-      "timezone": "CET",
-      "is_rolling": true,
+      "timezone": "UTC",
+      "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.mgt.tum.de/",
+      "source_url": "https://www.darden.virginia.edu/mba/full-time",
       "last_verified_at": null
     },
     {
-      "id": "86d41eb0-e6f4-5cb2-9e9c-539a6663bde6",
-      "program_id": "af36fbff-26c5-5614-8ea3-c21cc69b99fa",
-      "round_label": "Standard",
+      "id": "559a35c0-8d23-5b20-adcd-9b4be1e3b14a",
+      "program_id": "a55c4cc1-56ef-5df5-978d-ad76b2776a7e",
+      "round_label": "Round 1",
       "deadline_at": null,
-      "timezone": "CET",
-      "is_rolling": true,
+      "timezone": "UTC",
+      "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://abs.uva.nl/",
-      "last_verified_at": null
-    },
-    {
-      "id": "19ab6ad1-06c6-5d3a-a7d8-e9b6024202b1",
-      "program_id": "73c0d56c-426d-573a-8ca1-b2b2be5f69b4",
-      "round_label": "Standard",
-      "deadline_at": null,
-      "timezone": "GMT",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://www.alliancembs.manchester.ac.uk/",
+      "source_url": "https://www.darden.virginia.edu/ms-business-analytics",
       "last_verified_at": null
     }
   ]
