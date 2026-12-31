@@ -1,13 +1,10 @@
 {
   "sync_meta": {
-    "last_synced_at": "2026-12-31T02:36:10.054Z",
+    "last_synced_at": "2026-12-31T12:14:13.566Z",
     "sync_source": "github-actions-web",
-    "total_schools": 97,
-    "total_programs": 202,
+    "total_schools": 103,
+    "total_programs": 208,
     "newly_discovered_school_ids": [
-      "fc6a7a15-ad05-59a9-8cea-373aa17c69e9",
-      "9f63e3df-80ac-5a48-a9bb-888097715571",
-      "7680c1bb-0896-505c-b726-84a01ceed2a5",
       "fe3c914c-61ad-55c3-8be3-b79e64879b35",
       "9ae3082e-1f7a-5d60-ac03-20a5d614be69",
       "bcf986c8-ccff-52a1-8725-f9120cddd9c2",
@@ -31,9 +28,78 @@
       "2b924ee0-e1c5-5e35-887f-380a9483a317",
       "3403db6a-d786-5ed6-9cea-401a75afe92f",
       "d67c0559-5dab-58d1-b5da-96d4feca2461",
-      "34687c1c-ff31-5626-a19b-2f83e73b7fbb"
+      "34687c1c-ff31-5626-a19b-2f83e73b7fbb",
+      "66bc2c21-ec86-588b-ae24-68626ebf0ca2",
+      "0203fff0-7e02-5fd2-877d-a15b024ff14f",
+      "65bc1f07-69b0-5a63-b2ce-93ac3fe5dea8",
+      "890b2718-782a-5e26-b651-8b40d2e6cb89",
+      "c4d3f882-a57a-562f-adfa-e00d8a7e239b",
+      "f4a0da5d-a426-524e-be2c-83ab96d2b55a"
     ],
     "changelog": [
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "discovered",
+        "school_name": "University of Manchester (Alliance Manchester Business School)",
+        "summary": "Auto-discovered University of Manchester (Alliance Manchester Business School) (United Kingdom, Tier 1) with 1 program(s).",
+        "source_url": "https://www.alliancembs.manchester.ac.uk/"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "discovered",
+        "school_name": "University of Amsterdam (Amsterdam Business School)",
+        "summary": "Auto-discovered University of Amsterdam (Amsterdam Business School) (Netherlands, Tier 1) with 1 program(s).",
+        "source_url": "https://abs.uva.nl/"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "discovered",
+        "school_name": "TUM School of Management",
+        "summary": "Auto-discovered TUM School of Management (Germany, Tier 1) with 1 program(s).",
+        "source_url": "https://www.mgt.tum.de/"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "discovered",
+        "school_name": "IIM Amritsar",
+        "summary": "Auto-discovered IIM Amritsar (India, Tier 2) with 1 program(s).",
+        "source_url": "https://www.iimamritsar.ac.in"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "discovered",
+        "school_name": "IIM Sambalpur",
+        "summary": "Auto-discovered IIM Sambalpur (India, Tier 2) with 1 program(s).",
+        "source_url": "https://www.iimsambalpur.ac.in"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "discovered",
+        "school_name": "IIM Sirmaur",
+        "summary": "Auto-discovered IIM Sirmaur (India, Tier 2) with 1 program(s).",
+        "source_url": "https://www.iimsirmaur.ac.in"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
+      },
+      {
+        "timestamp": "2026-12-31T12:14:13.566Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
+      },
       {
         "timestamp": "2026-12-31T02:36:10.054Z",
         "type": "discovered",
@@ -250,69 +316,6 @@
         "school_name": "University of Cambridge — Judge Business School",
         "summary": "Added missing program Cambridge MBA (MBA) at University of Cambridge — Judge Business School.",
         "source_url": "https://www.jbs.cam.ac.uk/programmes/mba/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "University of Oxford — Saïd Business School",
-        "summary": "Added missing program MSc in Financial Strategy (Other) at University of Oxford — Saïd Business School.",
-        "source_url": "https://www.sbs.ox.ac.uk/programmes/msc-financial-strategy"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "University of Oxford — Saïd Business School",
-        "summary": "Added missing program Oxford MBA (MBA) at University of Oxford — Saïd Business School.",
-        "source_url": "https://www.sbs.ox.ac.uk/programmes/oxford-mba"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "IIM Indore",
-        "summary": "Added missing program EPGP (Executive Post Graduate Programme in Management) (Other) at IIM Indore.",
-        "source_url": "https://www.iimidr.ac.in/academic-programmes/epgp/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "IIM Indore",
-        "summary": "Added missing program PGP-HRM (Post Graduate Programme in Human Resource Management) (MBA) at IIM Indore.",
-        "source_url": "https://www.iimidr.ac.in/academic-programmes/pgp-hrm/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "IIT Delhi — DMS (Dept. of Management Studies)",
-        "summary": "Added missing program PhD in Management (Other) at IIT Delhi — DMS (Dept. of Management Studies).",
-        "source_url": "https://dms.iitd.ac.in/phd-programme/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "IIT Delhi — DMS (Dept. of Management Studies)",
-        "summary": "Added missing program Executive MBA (MBA) at IIT Delhi — DMS (Dept. of Management Studies).",
-        "source_url": "https://dms.iitd.ac.in/executive-mba/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "WU Vienna University of Economics and Business",
-        "summary": "Auto-discovered WU Vienna University of Economics and Business (Austria, Tier 1) with 1 program(s).",
-        "source_url": "https://www.wu.ac.at/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "Western University - Ivey Business School",
-        "summary": "Auto-discovered Western University - Ivey Business School (Canada, Tier 1) with 1 program(s).",
-        "source_url": "https://www.ivey.uwo.ca/"
-      },
-      {
-        "timestamp": "2026-12-30T14:11:04.068Z",
-        "type": "discovered",
-        "school_name": "University of Chicago (Booth) - Wait, Booth is already listed. Let's pivot to Cornell University - Johnson Graduate School of Management",
-        "summary": "Auto-discovered University of Chicago (Booth) - Wait, Booth is already listed. Let's pivot to Cornell University - Johnson Graduate School of Management (USA, Tier 1) with 1 program(s).",
-        "source_url": "https://www.johnson.cornell.edu/"
       }
     ]
   },
@@ -1675,6 +1678,22 @@
       "is_new_discovery": true
     },
     {
+      "id": "65bc1f07-69b0-5a63-b2ce-93ac3fe5dea8",
+      "name": "IIM Amritsar",
+      "country": "India",
+      "city": "Amritsar",
+      "website": "https://www.iimamritsar.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Established IIM with strong placement records.",
+      "accreditations": [
+        "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "34687c1c-ff31-5626-a19b-2f83e73b7fbb",
       "name": "IIM Jammu",
       "country": "India",
@@ -1734,6 +1753,38 @@
       "global_tier": "Tier 2",
       "credibility_score": 50,
       "ranking_summary": "Consistently ranked among top 25-30 B-schools in India by NIRF.",
+      "accreditations": [
+        "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "0203fff0-7e02-5fd2-877d-a15b024ff14f",
+      "name": "IIM Sambalpur",
+      "country": "India",
+      "city": "Sambalpur",
+      "website": "https://www.iimsambalpur.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Notable newer IIM known for inclusive and progressive curriculum.",
+      "accreditations": [
+        "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "66bc2c21-ec86-588b-ae24-68626ebf0ca2",
+      "name": "IIM Sirmaur",
+      "country": "India",
+      "city": "Sirmaur",
+      "website": "https://www.iimsirmaur.ac.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Among the newer generation IIMs, establishing strong corporate linkages.",
       "accreditations": [
         "AMBA"
       ],
@@ -1840,6 +1891,41 @@
       "is_new_discovery": true
     },
     {
+      "id": "890b2718-782a-5e26-b651-8b40d2e6cb89",
+      "name": "TUM School of Management",
+      "country": "Germany",
+      "city": "Munich",
+      "website": "https://www.mgt.tum.de/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among the top management schools in Germany and Europe, particularly strong in Management & Technology.",
+      "accreditations": [
+        "EQUIS",
+        "AACSB",
+        "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "c4d3f882-a57a-562f-adfa-e00d8a7e239b",
+      "name": "University of Amsterdam (Amsterdam Business School)",
+      "country": "Netherlands",
+      "city": "Amsterdam",
+      "website": "https://abs.uva.nl/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Top-tier research university with highly regarded specialized Master's programs in Finance and Business Analytics.",
+      "accreditations": [
+        "EQUIS",
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "1737b01b-211b-5809-a6ac-e58052f9b383",
       "name": "University of Chicago (Booth) - Wait, Booth is already listed. Let's pivot to Cornell University - Johnson Graduate School of Management",
       "country": "USA",
@@ -1869,6 +1955,24 @@
       "accreditations": [
         "AACSB",
         "EQUIS"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "f4a0da5d-a426-524e-be2c-83ab96d2b55a",
+      "name": "University of Manchester (Alliance Manchester Business School)",
+      "country": "United Kingdom",
+      "city": "Manchester",
+      "website": "https://www.alliancembs.manchester.ac.uk/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Triple-accredited school, part of the prestigious Russell Group, known for the 'Manchester Method' of learning.",
+      "accreditations": [
+        "EQUIS",
+        "AACSB",
+        "AMBA"
       ],
       "is_new_discovery": true
     },
@@ -2196,9 +2300,9 @@
       "test_waiver_possible": true,
       "tuition": 26500,
       "currency": "EUR",
-      "application_fee": 130,
+      "application_fee": 180,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "notes": "Tuition fee reflects the standard MSc programme rate; scholarships are available based on academic merit and financial need."
+      "notes": "Tuition fees and specific 2027 intake deadlines are not publicly disclosed on the current landing page; applicants are advised to download the brochure for detailed financial and timeline information."
     },
     {
       "id": "c6d062fa-2886-509f-945c-3ed2946aaee2",
@@ -6022,6 +6126,124 @@
       "application_fee": null,
       "official_url": "https://michiganross.umich.edu/graduate/master-of-management",
       "notes": "Pre-experience master's program for recent graduates."
+    },
+    {
+      "id": "b2ce8499-3b28-57ac-843a-f6df69ef8c31",
+      "school_id": "66bc2c21-ec86-588b-ae24-68626ebf0ca2",
+      "name": "Master of Business Administration (MBA)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "July/August",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.iimsirmaur.ac.in",
+      "notes": null
+    },
+    {
+      "id": "0aefcdd4-8d7c-57d9-a445-cc45cf3a5b45",
+      "school_id": "0203fff0-7e02-5fd2-877d-a15b024ff14f",
+      "name": "Master of Business Administration (MBA)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "July/August",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.iimsambalpur.ac.in",
+      "notes": null
+    },
+    {
+      "id": "1d202cf0-4578-567e-bbe9-952725aadbb6",
+      "school_id": "65bc1f07-69b0-5a63-b2ce-93ac3fe5dea8",
+      "name": "Master of Business Administration (MBA)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "July/August",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.iimamritsar.ac.in",
+      "notes": null
+    },
+    {
+      "id": "eec11f79-3c50-54f2-9b55-7ca458e37746",
+      "school_id": "890b2718-782a-5e26-b651-8b40d2e6cb89",
+      "name": "Master in Management (MiM)",
+      "degree_type": "MiM",
+      "duration_months": 24,
+      "intake": "Winter/Summer",
+      "accepts_freshers": true,
+      "max_work_exp_years": 2,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "TUM-internal test"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 0,
+      "currency": "EUR",
+      "application_fee": 0,
+      "official_url": "https://www.mgt.tum.de/programs/master-management",
+      "notes": "Public university; semester fees apply instead of tuition."
+    },
+    {
+      "id": "af36fbff-26c5-5614-8ea3-c21cc69b99fa",
+      "school_id": "c4d3f882-a57a-562f-adfa-e00d8a7e239b",
+      "name": "MSc in Finance",
+      "degree_type": "Other",
+      "duration_months": 12,
+      "intake": "September",
+      "accepts_freshers": true,
+      "max_work_exp_years": 3,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 22000,
+      "currency": "EUR",
+      "application_fee": 100,
+      "official_url": "https://abs.uva.nl/programmes/msc-finance",
+      "notes": "Highly quantitative program with strong industry links in Amsterdam."
+    },
+    {
+      "id": "73c0d56c-426d-573a-8ca1-b2b2be5f69b4",
+      "school_id": "f4a0da5d-a426-524e-be2c-83ab96d2b55a",
+      "name": "MSc Business Analytics",
+      "degree_type": "Other",
+      "duration_months": 12,
+      "intake": "September",
+      "accepts_freshers": true,
+      "max_work_exp_years": 2,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 32000,
+      "currency": "GBP",
+      "application_fee": 60,
+      "official_url": "https://www.alliancembs.manchester.ac.uk/study/masters/business-analytics/",
+      "notes": "Strong focus on data-driven decision making."
     }
   ],
   "deadlines": [
@@ -9150,6 +9372,127 @@
       "last_verified_at": null
     },
     {
+      "id": "6ebc3664-6c9f-5a2e-9b43-9a1ace79e093",
+      "program_id": "33fc7f30-429c-5210-ac6a-9e0a93e8cd55",
+      "round_label": "Application Deadline",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimnagpur.ac.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "9f3fb024-b9b7-5556-8710-cd30ad84214c",
+      "program_id": "8b7f8e4b-8293-5fc4-b1fb-0c2a407d65c4",
+      "round_label": "Application Deadline",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimv.ac.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "eded8405-f711-52fd-bcf9-69027d37c812",
+      "program_id": "1198fc34-f926-5f6e-8e3d-26298e62b327",
+      "round_label": "Application Deadline",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimj.ac.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "70ca752f-b246-5b02-bb2e-3dd833076cec",
+      "program_id": "0023ae7c-eda1-50ad-9560-04f0116e3e6d",
+      "round_label": "General",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.som.iitb.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "1177b73d-f507-5885-a695-fb2e5e7f852d",
+      "program_id": "50578908-9aa2-5dcc-adab-9f3af2eb1906",
+      "round_label": "General",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.som.iitb.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "ca29bd70-5de2-59c5-bf95-6149807d237a",
+      "program_id": "b7f26aca-494f-5a92-a6c6-8e522236bd14",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://tiss.edu",
+      "last_verified_at": null
+    },
+    {
+      "id": "7705d9e4-6cea-547e-9cfa-676b840b2bab",
+      "program_id": "e75b4a51-67a1-5cf1-8fe0-d237f6d1668c",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://tiss.edu",
+      "last_verified_at": null
+    },
+    {
+      "id": "9c1650bf-7d8c-5ea0-8236-fc38042ff1a8",
+      "program_id": "ee8f9ae1-f6f3-539a-b805-0248f595acb3",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://som.yale.edu/programs/mba",
+      "last_verified_at": null
+    },
+    {
+      "id": "6e23f641-52de-54c0-8de2-268039d3a183",
+      "program_id": "a0a80709-7824-5728-915d-988baef2bb7f",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://som.yale.edu/programs/mms-systemic-risk",
+      "last_verified_at": null
+    },
+    {
+      "id": "e6ea12f7-53c8-5d59-aa88-385e17dc054e",
+      "program_id": "bd9d0922-5f04-5103-a0d5-0a9923eb4671",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://michiganross.umich.edu/graduate/full-time-mba",
+      "last_verified_at": null
+    },
+    {
+      "id": "377b4b8a-806b-51e9-886c-0cfacc896589",
+      "program_id": "e34cbac6-ec3f-5fab-b0df-3c644bec4956",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://michiganross.umich.edu/graduate/master-of-management",
+      "last_verified_at": null
+    },
+    {
       "id": "ddb44abe-9997-5ef5-a223-fd10e43a07cb",
       "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
       "round_label": "Session 1",
@@ -9315,124 +9658,69 @@
       "last_verified_at": null
     },
     {
-      "id": "6ebc3664-6c9f-5a2e-9b43-9a1ace79e093",
-      "program_id": "33fc7f30-429c-5210-ac6a-9e0a93e8cd55",
-      "round_label": "Application Deadline",
+      "id": "f1559b41-3eb5-5eed-a0ff-60168f20b253",
+      "program_id": "b2ce8499-3b28-57ac-843a-f6df69ef8c31",
+      "round_label": "2027 Intake (Verify)",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimnagpur.ac.in/",
+      "source_url": "https://www.iimsirmaur.ac.in",
       "last_verified_at": null
     },
     {
-      "id": "9f3fb024-b9b7-5556-8710-cd30ad84214c",
-      "program_id": "8b7f8e4b-8293-5fc4-b1fb-0c2a407d65c4",
-      "round_label": "Application Deadline",
+      "id": "a6a10d71-7841-5450-be2a-f21c709cf410",
+      "program_id": "0aefcdd4-8d7c-57d9-a445-cc45cf3a5b45",
+      "round_label": "2027 Intake (Verify)",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimv.ac.in/",
+      "source_url": "https://www.iimsambalpur.ac.in",
       "last_verified_at": null
     },
     {
-      "id": "eded8405-f711-52fd-bcf9-69027d37c812",
-      "program_id": "1198fc34-f926-5f6e-8e3d-26298e62b327",
-      "round_label": "Application Deadline",
+      "id": "7b25dea0-25bc-59e0-b734-86f6c5214a75",
+      "program_id": "1d202cf0-4578-567e-bbe9-952725aadbb6",
+      "round_label": "2027 Intake (Verify)",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimj.ac.in/",
+      "source_url": "https://www.iimamritsar.ac.in",
       "last_verified_at": null
     },
     {
-      "id": "70ca752f-b246-5b02-bb2e-3dd833076cec",
-      "program_id": "0023ae7c-eda1-50ad-9560-04f0116e3e6d",
-      "round_label": "General",
+      "id": "0a55f478-1382-554d-9370-551e8bd31db4",
+      "program_id": "eec11f79-3c50-54f2-9b55-7ca458e37746",
+      "round_label": "Standard",
       "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
+      "timezone": "CET",
+      "is_rolling": true,
       "confidence": "unverified",
-      "source_url": "https://www.som.iitb.ac.in",
+      "source_url": "https://www.mgt.tum.de/",
       "last_verified_at": null
     },
     {
-      "id": "1177b73d-f507-5885-a695-fb2e5e7f852d",
-      "program_id": "50578908-9aa2-5dcc-adab-9f3af2eb1906",
-      "round_label": "General",
+      "id": "86d41eb0-e6f4-5cb2-9e9c-539a6663bde6",
+      "program_id": "af36fbff-26c5-5614-8ea3-c21cc69b99fa",
+      "round_label": "Standard",
       "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
+      "timezone": "CET",
+      "is_rolling": true,
       "confidence": "unverified",
-      "source_url": "https://www.som.iitb.ac.in",
+      "source_url": "https://abs.uva.nl/",
       "last_verified_at": null
     },
     {
-      "id": "ca29bd70-5de2-59c5-bf95-6149807d237a",
-      "program_id": "b7f26aca-494f-5a92-a6c6-8e522236bd14",
-      "round_label": "General Admission",
+      "id": "19ab6ad1-06c6-5d3a-a7d8-e9b6024202b1",
+      "program_id": "73c0d56c-426d-573a-8ca1-b2b2be5f69b4",
+      "round_label": "Standard",
       "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
+      "timezone": "GMT",
+      "is_rolling": true,
       "confidence": "unverified",
-      "source_url": "https://tiss.edu",
-      "last_verified_at": null
-    },
-    {
-      "id": "7705d9e4-6cea-547e-9cfa-676b840b2bab",
-      "program_id": "e75b4a51-67a1-5cf1-8fe0-d237f6d1668c",
-      "round_label": "General Admission",
-      "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://tiss.edu",
-      "last_verified_at": null
-    },
-    {
-      "id": "9c1650bf-7d8c-5ea0-8236-fc38042ff1a8",
-      "program_id": "ee8f9ae1-f6f3-539a-b805-0248f595acb3",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://som.yale.edu/programs/mba",
-      "last_verified_at": null
-    },
-    {
-      "id": "6e23f641-52de-54c0-8de2-268039d3a183",
-      "program_id": "a0a80709-7824-5728-915d-988baef2bb7f",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://som.yale.edu/programs/mms-systemic-risk",
-      "last_verified_at": null
-    },
-    {
-      "id": "e6ea12f7-53c8-5d59-aa88-385e17dc054e",
-      "program_id": "bd9d0922-5f04-5103-a0d5-0a9923eb4671",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://michiganross.umich.edu/graduate/full-time-mba",
-      "last_verified_at": null
-    },
-    {
-      "id": "377b4b8a-806b-51e9-886c-0cfacc896589",
-      "program_id": "e34cbac6-ec3f-5fab-b0df-3c644bec4956",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://michiganross.umich.edu/graduate/master-of-management",
+      "source_url": "https://www.alliancembs.manchester.ac.uk/",
       "last_verified_at": null
     }
   ]
