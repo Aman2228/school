@@ -1,16 +1,10 @@
 {
   "sync_meta": {
-    "last_synced_at": "2027-01-01T01:22:30.662Z",
+    "last_synced_at": "2027-01-01T09:41:08.197Z",
     "sync_source": "github-actions-web",
-    "total_schools": 113,
-    "total_programs": 230,
+    "total_schools": 119,
+    "total_programs": 242,
     "newly_discovered_school_ids": [
-      "c1d0eaa4-d22b-5b7f-909c-d62318990555",
-      "923a4399-87af-5f01-99df-e11be673fa29",
-      "1737b01b-211b-5809-a6ac-e58052f9b383",
-      "9454e3d5-dd2b-5172-a9ea-2ca30470ccc6",
-      "0906e3af-988e-5c45-befd-7cc0a3c632fc",
-      "c090fffe-3f9d-5774-9179-3e065f865ae7",
       "7f3a93f2-a67d-5dca-875e-35ba489f11a6",
       "1d4a04fa-2835-5577-bebb-8398ba00a980",
       "c7a2fca9-5c03-5489-b93b-6ca32ab7fcf4",
@@ -34,9 +28,106 @@
       "baac0d7a-d41c-5076-8988-e404fd91b7f4",
       "8e8ff44f-b8e7-5458-8703-a0784a830650",
       "f684787a-0f7a-5cb5-97bf-d54381f75200",
-      "684286cd-89f1-531c-962d-cfdcacc605ca"
+      "684286cd-89f1-531c-962d-cfdcacc605ca",
+      "2a65dce0-0ec3-59ae-8fd8-80e5b2723475",
+      "039f5ecd-995b-5a25-b492-e28f905679d9",
+      "db42e829-9793-5444-8ad4-c6589a584061",
+      "564335b7-4d6a-59e1-bd0e-468421a355b9",
+      "4ef69acd-67c0-5552-843b-830a47642876",
+      "6deb269f-b192-5dc3-bde8-5e153614f641"
     ],
     "changelog": [
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "WHU – Otto Beisheim School of Management",
+        "summary": "Added missing program Master in Finance (MSc) (Other) at WHU – Otto Beisheim School of Management.",
+        "source_url": "https://www.whu.edu/programs/master-programs/master-in-finance/"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "WHU – Otto Beisheim School of Management",
+        "summary": "Added missing program Full-Time MBA (MBA) at WHU – Otto Beisheim School of Management.",
+        "source_url": "https://www.whu.edu/programs/mba-program/full-time-mba/"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "Stockholm School of Economics (SSE)",
+        "summary": "Added missing program MSc in Finance (Other) at Stockholm School of Economics (SSE).",
+        "source_url": "https://www.hhs.se/en/education/msc/mfin/"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "Stockholm School of Economics (SSE)",
+        "summary": "Added missing program SSE MBA Executive Format (MBA) at Stockholm School of Economics (SSE).",
+        "source_url": "https://www.hhs.se/en/education/mba/sse-mba/"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "University of California, Los Angeles (UCLA) — Anderson School of Management",
+        "summary": "Auto-discovered University of California, Los Angeles (UCLA) — Anderson School of Management (United States, Tier 1) with 2 program(s).",
+        "source_url": "https://www.anderson.ucla.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "Carnegie Mellon University — Tepper School of Business",
+        "summary": "Auto-discovered Carnegie Mellon University — Tepper School of Business (United States, Tier 1) with 2 program(s).",
+        "source_url": "https://www.cmu.edu/tepper/"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "Columbia Business School (Deferred MBA - 2007+ setup separate from regular MBA)",
+        "summary": "Auto-discovered Columbia Business School (Deferred MBA - 2007+ setup separate from regular MBA) (United States, Tier 1) with 1 program(s).",
+        "source_url": "https://www8.gsb.columbia.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "Department of Management Sciences, PUMBA (Pune University)",
+        "summary": "Auto-discovered Department of Management Sciences, PUMBA (Pune University) (India, Tier 2) with 1 program(s).",
+        "source_url": "https://www.pumba.in"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "IFMR Graduate School of Business (Krea University)",
+        "summary": "Auto-discovered IFMR Graduate School of Business (Krea University) (India, Tier 2) with 1 program(s).",
+        "source_url": "https://ifmr.krea.edu.in"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "discovered",
+        "school_name": "Loyola Institute of Business Administration (LIBA)",
+        "summary": "Auto-discovered Loyola Institute of Business Administration (LIBA) (India, Tier 2) with 1 program(s).",
+        "source_url": "https://liba.edu"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
+      },
+      {
+        "timestamp": "2027-01-01T09:41:08.197Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
+      },
       {
         "timestamp": "2027-01-01T01:22:30.662Z",
         "type": "discovered",
@@ -225,97 +316,6 @@
         "school_name": "University of Amsterdam (Amsterdam Business School)",
         "summary": "Auto-discovered University of Amsterdam (Amsterdam Business School) (Netherlands, Tier 1) with 1 program(s).",
         "source_url": "https://abs.uva.nl/"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "discovered",
-        "school_name": "TUM School of Management",
-        "summary": "Auto-discovered TUM School of Management (Germany, Tier 1) with 1 program(s).",
-        "source_url": "https://www.mgt.tum.de/"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "discovered",
-        "school_name": "IIM Amritsar",
-        "summary": "Auto-discovered IIM Amritsar (India, Tier 2) with 1 program(s).",
-        "source_url": "https://www.iimamritsar.ac.in"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "discovered",
-        "school_name": "IIM Sambalpur",
-        "summary": "Auto-discovered IIM Sambalpur (India, Tier 2) with 1 program(s).",
-        "source_url": "https://www.iimsambalpur.ac.in"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "discovered",
-        "school_name": "IIM Sirmaur",
-        "summary": "Auto-discovered IIM Sirmaur (India, Tier 2) with 1 program(s).",
-        "source_url": "https://www.iimsirmaur.ac.in"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
-      },
-      {
-        "timestamp": "2026-12-31T02:36:10.054Z",
-        "type": "discovered",
-        "school_name": "Michigan Ross School of Business",
-        "summary": "Added missing program Master of Management (MM) (MiM) at Michigan Ross School of Business.",
-        "source_url": "https://michiganross.umich.edu/graduate/master-of-management"
-      },
-      {
-        "timestamp": "2026-12-31T02:36:10.054Z",
-        "type": "discovered",
-        "school_name": "Michigan Ross School of Business",
-        "summary": "Added missing program Full-Time MBA (MBA) at Michigan Ross School of Business.",
-        "source_url": "https://michiganross.umich.edu/graduate/full-time-mba"
-      },
-      {
-        "timestamp": "2026-12-31T02:36:10.054Z",
-        "type": "discovered",
-        "school_name": "Yale School of Management (SOM)",
-        "summary": "Added missing program Master of Management Studies in Systemic Risk (Other) at Yale School of Management (SOM).",
-        "source_url": "https://som.yale.edu/programs/mms-systemic-risk"
-      },
-      {
-        "timestamp": "2026-12-31T02:36:10.054Z",
-        "type": "discovered",
-        "school_name": "Yale School of Management (SOM)",
-        "summary": "Added missing program Full-Time MBA (MBA) at Yale School of Management (SOM).",
-        "source_url": "https://som.yale.edu/programs/mba"
-      },
-      {
-        "timestamp": "2026-12-31T02:36:10.054Z",
-        "type": "discovered",
-        "school_name": "TISS Mumbai",
-        "summary": "Added missing program MA in Organization Development, Change and Leadership (Other) at TISS Mumbai.",
-        "source_url": "https://tiss.edu"
-      },
-      {
-        "timestamp": "2026-12-31T02:36:10.054Z",
-        "type": "discovered",
-        "school_name": "TISS Mumbai",
-        "summary": "Added missing program MA in Social Entrepreneurship (Other) at TISS Mumbai.",
-        "source_url": "https://tiss.edu"
       }
     ]
   },
@@ -1643,6 +1643,38 @@
       "is_new_discovery": false
     },
     {
+      "id": "4ef69acd-67c0-5552-843b-830a47642876",
+      "name": "Carnegie Mellon University — Tepper School of Business",
+      "country": "United States",
+      "city": "Pittsburgh",
+      "website": "https://www.cmu.edu/tepper/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Renowned for analytical rigour, technology integration, and top-tier MSBA and Full-Time MBA programs.",
+      "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "564335b7-4d6a-59e1-bd0e-468421a355b9",
+      "name": "Columbia Business School (Deferred MBA - 2007+ setup separate from regular MBA)",
+      "country": "United States",
+      "city": "New York",
+      "website": "https://www8.gsb.columbia.edu/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked in the global top 10 by US News, Financial Times, and Bloomberg Businessweek.",
+      "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "7b841fb0-d952-56ae-8b16-264d57b3e178",
       "name": "Department of Business Economics (DBE), University of Delhi",
       "country": "India",
@@ -1688,6 +1720,22 @@
       "ranking_summary": "Consistently ranked among the top specialized finance programs in India.",
       "accreditations": [
         "UGC"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "db42e829-9793-5444-8ad4-c6589a584061",
+      "name": "Department of Management Sciences, PUMBA (Pune University)",
+      "country": "India",
+      "city": "Pune",
+      "website": "https://www.pumba.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "One of the oldest and most prestigious university-affiliated management departments in India.",
+      "accreditations": [
+        "NAAC A+"
       ],
       "is_new_discovery": true
     },
@@ -1810,6 +1858,22 @@
       "accreditations": [
         "EQUIS",
         "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "039f5ecd-995b-5a25-b492-e28f905679d9",
+      "name": "IFMR Graduate School of Business (Krea University)",
+      "country": "India",
+      "city": "Sri City",
+      "website": "https://ifmr.krea.edu.in",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Highly regarded for its specialization in Finance and quantitative rigor.",
+      "accreditations": [
+        "SAQS"
       ],
       "is_new_discovery": true
     },
@@ -1976,6 +2040,23 @@
       "is_new_discovery": true
     },
     {
+      "id": "2a65dce0-0ec3-59ae-8fd8-80e5b2723475",
+      "name": "Loyola Institute of Business Administration (LIBA)",
+      "country": "India",
+      "city": "Chennai",
+      "website": "https://liba.edu",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among the top private B-schools in South India by NIRF and Outlook.",
+      "accreditations": [
+        "AACSB",
+        "SAQS"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "c7a2fca9-5c03-5489-b93b-6ca32ab7fcf4",
       "name": "McGill University — Desautels Faculty of Management",
       "country": "Canada",
@@ -2074,6 +2155,22 @@
       "ranking_summary": "Top-tier research university with highly regarded specialized Master's programs in Finance and Business Analytics.",
       "accreditations": [
         "EQUIS",
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "6deb269f-b192-5dc3-bde8-5e153614f641",
+      "name": "University of California, Los Angeles (UCLA) — Anderson School of Management",
+      "country": "United States",
+      "city": "Los Angeles",
+      "website": "https://www.anderson.ucla.edu/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Top-tier global business school with premier placements in tech, consulting, and entertainment in the Western US.",
+      "accreditations": [
         "AACSB"
       ],
       "is_new_discovery": true
@@ -2426,11 +2523,11 @@
         "TAGE MAGE"
       ],
       "test_waiver_possible": true,
-      "tuition": 28500,
+      "tuition": 28000,
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic merit and financial need."
+      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic excellence and financial need."
     },
     {
       "id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
@@ -2444,14 +2541,14 @@
       "tests_accepted": [
         "GMAT",
         "GRE",
-        "TAGE-MAGE"
+        "TAGE MAGE"
       ],
       "test_waiver_possible": true,
-      "tuition": 26500,
+      "tuition": 26000,
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "notes": "ESCP operates on a rolling admissions basis for this program, with applications reviewed as they are received until the cohort is full."
+      "notes": "Tuition and application fees are based on standard ESCP Specialized Master rates; specific scholarship opportunities are available via the ESCP Foundation."
     },
     {
       "id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
@@ -2472,7 +2569,7 @@
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic merit and financial need."
+      "notes": "Tuition fees are subject to annual review and scholarships are available based on academic merit and financial need."
     },
     {
       "id": "c6d062fa-2886-509f-945c-3ed2946aaee2",
@@ -6865,6 +6962,257 @@
       "application_fee": null,
       "official_url": "https://www.kellogg.northwestern.edu/programs/full-time-mba/one-year-mba.aspx",
       "notes": "Accelerated MBA program for students with a strong business academic background."
+    },
+    {
+      "id": "b2eddf50-2f46-5a45-9abd-e3ac6affd808",
+      "school_id": "2a65dce0-0ec3-59ae-8fd8-80e5b2723475",
+      "name": "PGDM (Post Graduate Diploma in Management)",
+      "degree_type": "PGDM",
+      "duration_months": 24,
+      "intake": 180,
+      "accepts_freshers": true,
+      "max_work_exp_years": 5,
+      "tests_accepted": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "GMAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1500000,
+      "currency": "INR",
+      "application_fee": 1500,
+      "official_url": "https://liba.edu/admissions/pgdm/",
+      "notes": "Focuses on ethics and values-based management."
+    },
+    {
+      "id": "93711b9d-39ce-5488-83b9-99a743338064",
+      "school_id": "039f5ecd-995b-5a25-b492-e28f905679d9",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 240,
+      "accepts_freshers": true,
+      "max_work_exp_years": 3,
+      "tests_accepted": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1450000,
+      "currency": "INR",
+      "application_fee": 1500,
+      "official_url": "https://ifmr.krea.edu.in/mba/",
+      "notes": "Strong emphasis on financial engineering and data analytics."
+    },
+    {
+      "id": "9673d88d-1ab9-5758-9387-ab827181b531",
+      "school_id": "db42e829-9793-5444-8ad4-c6589a584061",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 180,
+      "accepts_freshers": true,
+      "max_work_exp_years": 10,
+      "tests_accepted": [
+        "MAH-MBA-CET",
+        "CAT",
+        "CMAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 150000,
+      "currency": "INR",
+      "application_fee": 1000,
+      "official_url": "https://www.pumba.in/admissions/",
+      "notes": "Highly cost-effective program with strong industry connections in the Pune manufacturing and IT hub."
+    },
+    {
+      "id": "b097aa15-bd55-590f-a4f6-8632b7ef9685",
+      "school_id": "564335b7-4d6a-59e1-bd0e-468421a355b9",
+      "name": "Columbia Deferred MBA (CBS Matters / 2+2 equivalent)",
+      "degree_type": "Deferred MBA",
+      "duration_months": 24,
+      "intake": "Fall",
+      "accepts_freshers": true,
+      "max_work_exp_years": 0,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "Executive Assessment"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 80000,
+      "currency": "USD",
+      "application_fee": 250,
+      "official_url": "https://www8.gsb.columbia.edu/programs/mba/admissions/deferred-enrollment",
+      "notes": "Specifically targets graduating college seniors and master's students with no full-time work experience."
+    },
+    {
+      "id": "5576e02e-1829-5ffc-bba2-ef6d44eee0d1",
+      "school_id": "4ef69acd-67c0-5552-843b-830a47642876",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 21,
+      "intake": "Fall",
+      "accepts_freshers": false,
+      "max_work_exp_years": 10,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 78000,
+      "currency": "USD",
+      "application_fee": 200,
+      "official_url": "https://www.cmu.edu/tepper/programs/mba/admissions/index.html",
+      "notes": "Known as the Business School of the Future with a strong focus on data analytics and leadership."
+    },
+    {
+      "id": "160920c2-1ca3-51e7-9ac3-1a15d96af647",
+      "school_id": "4ef69acd-67c0-5552-843b-830a47642876",
+      "name": "Master of Science in Business Analytics (MSBA)",
+      "degree_type": "Other",
+      "duration_months": 9,
+      "intake": "Fall",
+      "accepts_freshers": true,
+      "max_work_exp_years": 5,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 75000,
+      "currency": "USD",
+      "application_fee": 100,
+      "official_url": "https://www.cmu.edu/tepper/programs/ms-business-analytics/index.html",
+      "notes": "Highly quantitative program leveraging CMU's technological strength."
+    },
+    {
+      "id": "a95817ea-9410-504c-a146-1212fc226e31",
+      "school_id": "6deb269f-b192-5dc3-bde8-5e153614f641",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 21,
+      "intake": "Fall",
+      "accepts_freshers": false,
+      "max_work_exp_years": 10,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "Executive Assessment"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 76000,
+      "currency": "USD",
+      "application_fee": 200,
+      "official_url": "https://www.anderson.ucla.edu/degrees/full-time-mba",
+      "notes": "Flagship MBA program with a collaborative student culture (Share Success)."
+    },
+    {
+      "id": "153c3b1f-1232-5d05-bea2-d9dddd2f6ae8",
+      "school_id": "6deb269f-b192-5dc3-bde8-5e153614f641",
+      "name": "Master of Quantitative Economics (MQE)",
+      "degree_type": "Other",
+      "duration_months": 15,
+      "intake": "Fall",
+      "accepts_freshers": true,
+      "max_work_exp_years": 3,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 68000,
+      "currency": "USD",
+      "application_fee": 150,
+      "official_url": "https://www.anderson.ucla.edu/degrees/master-of-quantitative-economics",
+      "notes": "Bridges economics, data science, and finance."
+    },
+    {
+      "id": "d5a754ae-d7b5-5162-bb12-4199af8b6cdb",
+      "school_id": "16e71a15-e314-5cbc-99e4-7d12ed1edc66",
+      "name": "SSE MBA Executive Format",
+      "degree_type": "MBA",
+      "duration_months": 18,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "SSE Admissions Test"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 1250000,
+      "currency": "SEK",
+      "application_fee": null,
+      "official_url": "https://www.hhs.se/en/education/mba/sse-mba/",
+      "notes": "Executive MBA program designed for professionals with at least 5 years of work experience."
+    },
+    {
+      "id": "fd49a629-3148-50d8-99bf-3990eec0b178",
+      "school_id": "16e71a15-e314-5cbc-99e4-7d12ed1edc66",
+      "name": "MSc in Finance",
+      "degree_type": "Other",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "SEK",
+      "application_fee": null,
+      "official_url": "https://www.hhs.se/en/education/msc/mfin/",
+      "notes": "Flagship specialized Master's program in Finance, consistently ranked highly by Financial Times."
+    },
+    {
+      "id": "f73c5531-a620-5308-9030-3dab513be7a8",
+      "school_id": "b8c5c4b9-1ab7-504c-a2e3-2f809ca75862",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 12,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "WHU Admissions Test"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 45000,
+      "currency": "EUR",
+      "application_fee": null,
+      "official_url": "https://www.whu.edu/programs/mba-program/full-time-mba/",
+      "notes": "Flagship 12-month MBA program requiring at least 2 years of work experience."
+    },
+    {
+      "id": "f85ee3fa-497b-5105-bdf1-659fb636c37b",
+      "school_id": "b8c5c4b9-1ab7-504c-a2e3-2f809ca75862",
+      "name": "Master in Finance (MSc)",
+      "degree_type": "Other",
+      "duration_months": 17,
+      "intake": "2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": 2,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "WHU Admissions Test"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "EUR",
+      "application_fee": null,
+      "official_url": "https://www.whu.edu/programs/master-programs/master-in-finance/",
+      "notes": "Specialized Master's program for finance-focused graduates."
     }
   ],
   "deadlines": [
@@ -10279,171 +10627,6 @@
       "last_verified_at": null
     },
     {
-      "id": "ddb44abe-9997-5ef5-a223-fd10e43a07cb",
-      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
-      "round_label": "Session 1",
-      "deadline_at": "2027-01-06T23:59:00+01:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "56e8e6b7-56ad-5e2c-aeba-5f890f2959c4",
-      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
-      "round_label": "Session 2",
-      "deadline_at": "2027-02-15T23:59:00+01:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "af42a5bf-d9f4-5cfe-92a0-1669a6357c10",
-      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
-      "round_label": "Session 3",
-      "deadline_at": "2027-03-30T23:59:00+02:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "b2f984dc-bfca-5baf-bea8-bcfafa07355e",
-      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
-      "round_label": "Session 4",
-      "deadline_at": "2027-06-02T23:59:00+02:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "8ce725d5-ed44-5fcc-bf82-ade35bf2f25d",
-      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
-      "round_label": "Rolling Admissions",
-      "deadline_at": null,
-      "timezone": "Europe/Paris",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "last_verified_at": null
-    },
-    {
-      "id": "dd7b91e0-35d0-5d27-b738-fdf2e79509b4",
-      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
-      "round_label": "Session 1",
-      "deadline_at": "2027-01-06T23:59:00+01:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "55ac1c94-0881-5bd5-8b15-97c769269e39",
-      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
-      "round_label": "Session 2",
-      "deadline_at": "2027-02-15T23:59:00+01:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "b292b46f-f51c-5aa9-b674-4758cab3b99a",
-      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
-      "round_label": "Session 3",
-      "deadline_at": "2027-03-30T23:59:00+02:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "0c5ebf14-d63b-5b44-9a2b-5024ad3d23a4",
-      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
-      "round_label": "Session 4",
-      "deadline_at": "2027-06-02T23:59:00+02:00",
-      "timezone": "Europe/Paris",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "d411a5ef-7f3b-5697-ad6a-ca0ac122ada1",
-      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
-      "round_label": "Rolling Admissions",
-      "deadline_at": null,
-      "timezone": "Europe/Paris",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "last_verified_at": null
-    },
-    {
-      "id": "24245d96-8746-58db-9a30-b32ec7964173",
-      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
-      "round_label": "Round 3",
-      "deadline_at": "2027-01-10T23:59:00+00:00",
-      "timezone": "Europe/London",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "e385e00b-f8f3-5351-b10d-92d355e4c0ef",
-      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
-      "round_label": "Round 4",
-      "deadline_at": "2027-03-07T23:59:00+00:00",
-      "timezone": "Europe/London",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "c819f23d-55a7-5707-83bb-f13fb9d31188",
-      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
-      "round_label": "Round 5",
-      "deadline_at": "2027-04-11T23:59:00+01:00",
-      "timezone": "Europe/London",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "bea7fc8c-3c5c-560b-9326-6fc51b02cf2f",
-      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
-      "round_label": "Round 6 (Final <240 ECTS)",
-      "deadline_at": "2027-05-09T23:59:00+01:00",
-      "timezone": "Europe/London",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "77604b1d-2652-5c46-b2e5-affa6b3d8498",
-      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
-      "round_label": "Rolling Admissions",
-      "deadline_at": null,
-      "timezone": "Europe/Paris",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "last_verified_at": null
-    },
-    {
       "id": "1c0d2333-ec5b-50c6-8f97-33586f527714",
       "program_id": "041d292b-1c1e-55e8-9702-a91c961e6036",
       "round_label": "General Admissions",
@@ -10584,6 +10767,303 @@
       "is_rolling": false,
       "confidence": "unverified",
       "source_url": "https://www.kellogg.northwestern.edu/programs/full-time-mba/one-year-mba.aspx",
+      "last_verified_at": null
+    },
+    {
+      "id": "ddb44abe-9997-5ef5-a223-fd10e43a07cb",
+      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
+      "round_label": "Session 1",
+      "deadline_at": "2027-01-06T23:59:00+01:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "56e8e6b7-56ad-5e2c-aeba-5f890f2959c4",
+      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
+      "round_label": "Session 2",
+      "deadline_at": "2027-02-15T23:59:00+01:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "af42a5bf-d9f4-5cfe-92a0-1669a6357c10",
+      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
+      "round_label": "Session 3",
+      "deadline_at": "2027-03-30T23:59:00+02:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "b2f984dc-bfca-5baf-bea8-bcfafa07355e",
+      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
+      "round_label": "Session 4",
+      "deadline_at": "2027-06-02T23:59:00+02:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "0fadcfda-99ef-5dd4-bf67-967afb5cfda0",
+      "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "Europe/Paris",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
+      "last_verified_at": null
+    },
+    {
+      "id": "dd7b91e0-35d0-5d27-b738-fdf2e79509b4",
+      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
+      "round_label": "Session 1",
+      "deadline_at": "2027-01-06T23:59:00+01:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "55ac1c94-0881-5bd5-8b15-97c769269e39",
+      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
+      "round_label": "Session 2",
+      "deadline_at": "2027-02-15T23:59:00+01:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "b292b46f-f51c-5aa9-b674-4758cab3b99a",
+      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
+      "round_label": "Session 3",
+      "deadline_at": "2027-03-30T23:59:00+02:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "0c5ebf14-d63b-5b44-9a2b-5024ad3d23a4",
+      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
+      "round_label": "Session 4",
+      "deadline_at": "2027-06-02T23:59:00+02:00",
+      "timezone": "Europe/Paris",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "d411a5ef-7f3b-5697-ad6a-ca0ac122ada1",
+      "program_id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
+      "round_label": "Rolling Admissions",
+      "deadline_at": null,
+      "timezone": "Europe/Paris",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+      "last_verified_at": null
+    },
+    {
+      "id": "24245d96-8746-58db-9a30-b32ec7964173",
+      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
+      "round_label": "Round 3",
+      "deadline_at": "2027-01-10T23:59:00+00:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "e385e00b-f8f3-5351-b10d-92d355e4c0ef",
+      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
+      "round_label": "Round 4",
+      "deadline_at": "2027-03-07T23:59:00+00:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "c819f23d-55a7-5707-83bb-f13fb9d31188",
+      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
+      "round_label": "Round 5",
+      "deadline_at": "2027-04-11T23:59:00+01:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "bea7fc8c-3c5c-560b-9326-6fc51b02cf2f",
+      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
+      "round_label": "Round 6 (Final <240 ECTS)",
+      "deadline_at": "2027-05-09T23:59:00+01:00",
+      "timezone": "Europe/London",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "77604b1d-2652-5c46-b2e5-affa6b3d8498",
+      "program_id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
+      "round_label": "Rolling Admissions",
+      "deadline_at": null,
+      "timezone": "Europe/Paris",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
+      "last_verified_at": null
+    },
+    {
+      "id": "9dc6bc22-672a-5d87-ac4b-26046d4275c5",
+      "program_id": "b2eddf50-2f46-5a45-9abd-e3ac6affd808",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://liba.edu",
+      "last_verified_at": null
+    },
+    {
+      "id": "44523006-18ee-5e37-8339-ca8fc57e932a",
+      "program_id": "93711b9d-39ce-5488-83b9-99a743338064",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://ifmr.krea.edu.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "6aacd8c7-5762-5cd6-b0f8-0b6d9969dce1",
+      "program_id": "9673d88d-1ab9-5758-9387-ab827181b531",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.pumba.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "4a9dad23-664c-502c-8d02-ddbae142ad65",
+      "program_id": "b097aa15-bd55-590f-a4f6-8632b7ef9685",
+      "round_label": "Standard Deadline",
+      "deadline_at": null,
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www8.gsb.columbia.edu/programs/mba/admissions/deferred-enrollment",
+      "last_verified_at": null
+    },
+    {
+      "id": "531ffc1f-f091-5413-b41d-3559c34e2514",
+      "program_id": "5576e02e-1829-5ffc-bba2-ef6d44eee0d1",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.cmu.edu/tepper/programs/mba/admissions/index.html",
+      "last_verified_at": null
+    },
+    {
+      "id": "86a2f5bb-4abf-5c11-898e-5d88d1119569",
+      "program_id": "160920c2-1ca3-51e7-9ac3-1a15d96af647",
+      "round_label": "Priority Deadline",
+      "deadline_at": null,
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.cmu.edu/tepper/programs/ms-business-analytics/index.html",
+      "last_verified_at": null
+    },
+    {
+      "id": "3eb16a1e-6379-5036-9c13-a6397d2c46a8",
+      "program_id": "a95817ea-9410-504c-a146-1212fc226e31",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "America/Los_Angeles",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.anderson.ucla.edu/degrees/full-time-mba/admissions",
+      "last_verified_at": null
+    },
+    {
+      "id": "91fc05e2-bea4-5ecb-9016-1f62b9fa5849",
+      "program_id": "153c3b1f-1232-5d05-bea2-d9dddd2f6ae8",
+      "round_label": "Standard Deadline",
+      "deadline_at": null,
+      "timezone": "America/Los_Angeles",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.anderson.ucla.edu/degrees/master-of-quantitative-economics",
+      "last_verified_at": null
+    },
+    {
+      "id": "6fb1d779-b02d-547c-bc9f-c3d95a8b8d8a",
+      "program_id": "d5a754ae-d7b5-5162-bb12-4199af8b6cdb",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.hhs.se/en/education/mba/sse-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "9b653777-118c-597a-9cd5-d69e15770a0f",
+      "program_id": "fd49a629-3148-50d8-99bf-3990eec0b178",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.hhs.se/en/education/msc/mfin/",
+      "last_verified_at": null
+    },
+    {
+      "id": "46de3d86-e3a0-528e-808f-2eb54d0acf14",
+      "program_id": "f73c5531-a620-5308-9030-3dab513be7a8",
+      "round_label": "Rolling Admissions",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.whu.edu/programs/mba-program/full-time-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "bb4bda7c-9f95-5596-83ee-8f2692c042c9",
+      "program_id": "f85ee3fa-497b-5105-bdf1-659fb636c37b",
+      "round_label": "Rolling Admissions",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.whu.edu/programs/master-programs/master-in-finance/",
       "last_verified_at": null
     }
   ]
