@@ -1,16 +1,10 @@
 {
   "sync_meta": {
-    "last_synced_at": "2027-01-01T09:41:08.197Z",
+    "last_synced_at": "2027-01-01T18:09:48.890Z",
     "sync_source": "github-actions-web",
-    "total_schools": 119,
-    "total_programs": 242,
+    "total_schools": 125,
+    "total_programs": 251,
     "newly_discovered_school_ids": [
-      "7f3a93f2-a67d-5dca-875e-35ba489f11a6",
-      "1d4a04fa-2835-5577-bebb-8398ba00a980",
-      "c7a2fca9-5c03-5489-b93b-6ca32ab7fcf4",
-      "4681f5ac-ed9b-5df7-8347-70cf3f337caa",
-      "2b924ee0-e1c5-5e35-887f-380a9483a317",
-      "3403db6a-d786-5ed6-9cea-401a75afe92f",
       "d67c0559-5dab-58d1-b5da-96d4feca2461",
       "34687c1c-ff31-5626-a19b-2f83e73b7fbb",
       "66bc2c21-ec86-588b-ae24-68626ebf0ca2",
@@ -34,9 +28,92 @@
       "db42e829-9793-5444-8ad4-c6589a584061",
       "564335b7-4d6a-59e1-bd0e-468421a355b9",
       "4ef69acd-67c0-5552-843b-830a47642876",
-      "6deb269f-b192-5dc3-bde8-5e153614f641"
+      "6deb269f-b192-5dc3-bde8-5e153614f641",
+      "233ace9e-b39d-569e-a1fa-0aec036fb418",
+      "08a7d426-a7cb-54b6-b5ba-61326ffaa775",
+      "aba7b13c-6507-585e-86b0-99f1ef281e0b",
+      "78bd57d5-f94f-5e39-83d6-105a5c2551fd",
+      "c5873160-70b1-5312-83db-1851ac223ede",
+      "93b1ee57-56b3-5bce-aa50-cb8985f24434"
     ],
     "changelog": [
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "University of Mannheim (Mannheim Business School)",
+        "summary": "Added missing program Mannheim Part-Time MBA (MBA) at University of Mannheim (Mannheim Business School).",
+        "source_url": "https://www.mannheim-business-school.com/en/programs/part-time-mba/"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "University of Mannheim (Mannheim Business School)",
+        "summary": "Added missing program Mannheim Full-Time MBA (MBA) at University of Mannheim (Mannheim Business School).",
+        "source_url": "https://www.mannheim-business-school.com/en/programs/full-time-mba/"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "University of Washington — Foster School of Business",
+        "summary": "Auto-discovered University of Washington — Foster School of Business (USA, Tier 1) with 1 program(s).",
+        "source_url": "https://foster.uw.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "Georgia Institute of Technology — Scheller College of Business",
+        "summary": "Auto-discovered Georgia Institute of Technology — Scheller College of Business (USA, Tier 1) with 1 program(s).",
+        "source_url": "https://www.scheller.gatech.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "University of Texas at Austin — McCombs School of Business",
+        "summary": "Auto-discovered University of Texas at Austin — McCombs School of Business (USA, Tier 1) with 2 program(s).",
+        "source_url": "https://www.mccombs.utexas.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "NMIMS School of Business Management (SBM), Bengaluru",
+        "summary": "Auto-discovered NMIMS School of Business Management (SBM), Bengaluru (India, Tier 2) with 1 program(s).",
+        "source_url": "https://sbm.nmims.edu/bengaluru"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "Indian Institute of Management (IIM) Rohtak",
+        "summary": "Auto-discovered Indian Institute of Management (IIM) Rohtak (India, Tier 2) with 1 program(s).",
+        "source_url": "https://www.iimrohtak.ac.in/"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "discovered",
+        "school_name": "Indian Institute of Management (IIM) Kashipur",
+        "summary": "Auto-discovered Indian Institute of Management (IIM) Kashipur (India, Tier 2) with 1 program(s).",
+        "source_url": "https://www.iimkashipur.ac.in/"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
+      },
+      {
+        "timestamp": "2027-01-01T18:09:48.890Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
+      },
       {
         "timestamp": "2027-01-01T09:41:08.197Z",
         "type": "discovered",
@@ -239,83 +316,6 @@
         "school_name": "UVA Darden School of Business",
         "summary": "Added missing program Full-Time MBA (MBA) at UVA Darden School of Business.",
         "source_url": "https://www.darden.virginia.edu/mba/full-time"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "IIM Shillong",
-        "summary": "Added missing program PGP for Working Executives (PGPWE) (Other) at IIM Shillong.",
-        "source_url": "https://www.iimshillong.ac.in/programmes/pgpwe"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "IIM Shillong",
-        "summary": "Added missing program PGP in Human Resource Management (PGP-HRM) (MBA) at IIM Shillong.",
-        "source_url": "https://www.iimshillong.ac.in/programmes/pgp-hrm"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "Schulich School of Business, York University",
-        "summary": "Auto-discovered Schulich School of Business, York University (Canada, Tier 1) with 1 program(s).",
-        "source_url": "https://schulich.yorku.ca/"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "emlyon business school",
-        "summary": "Auto-discovered emlyon business school (France, Tier 1) with 1 program(s).",
-        "source_url": "https://em-lyon.com/"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "University of Edinburgh Business School",
-        "summary": "Auto-discovered University of Edinburgh Business School (United Kingdom, Tier 2) with 2 program(s).",
-        "source_url": "https://www.business-school.ed.ac.uk/"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "Department of Business Economics (DBE), University of Delhi",
-        "summary": "Auto-discovered Department of Business Economics (DBE), University of Delhi (India, Tier 2) with 1 program(s).",
-        "source_url": "https://www.dbe-du.org"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "discovered",
-        "school_name": "University of Manchester (Alliance Manchester Business School)",
-        "summary": "Auto-discovered University of Manchester (Alliance Manchester Business School) (United Kingdom, Tier 1) with 1 program(s).",
-        "source_url": "https://www.alliancembs.manchester.ac.uk/"
-      },
-      {
-        "timestamp": "2026-12-31T12:14:13.566Z",
-        "type": "discovered",
-        "school_name": "University of Amsterdam (Amsterdam Business School)",
-        "summary": "Auto-discovered University of Amsterdam (Amsterdam Business School) (Netherlands, Tier 1) with 1 program(s).",
-        "source_url": "https://abs.uva.nl/"
       }
     ]
   },
@@ -1828,6 +1828,22 @@
       "is_new_discovery": true
     },
     {
+      "id": "c5873160-70b1-5312-83db-1851ac223ede",
+      "name": "Georgia Institute of Technology — Scheller College of Business",
+      "country": "USA",
+      "city": "Atlanta",
+      "website": "https://www.scheller.gatech.edu/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Top-tier reputation for technology-focused management and operations.",
+      "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "fc6a7a15-ad05-59a9-8cea-373aa17c69e9",
       "name": "Great Lakes Institute of Management, Chennai",
       "country": "India",
@@ -2024,6 +2040,39 @@
       "is_new_discovery": true
     },
     {
+      "id": "233ace9e-b39d-569e-a1fa-0aec036fb418",
+      "name": "Indian Institute of Management (IIM) Kashipur",
+      "country": "India",
+      "city": "Kashipur",
+      "website": "https://www.iimkashipur.ac.in/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among top 20-25 B-schools in India by NIRF.",
+      "accreditations": [
+        "AACSB",
+        "EQUIS"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "08a7d426-a7cb-54b6-b5ba-61326ffaa775",
+      "name": "Indian Institute of Management (IIM) Rohtak",
+      "country": "India",
+      "city": "Rohtak",
+      "website": "https://www.iimrohtak.ac.in/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Top 25 B-school in India; known for strong placement records.",
+      "accreditations": [
+        "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "9f63e3df-80ac-5a48-a9bb-888097715571",
       "name": "Institute of Rural Management Anand (IRMA)",
       "country": "India",
@@ -2071,6 +2120,22 @@
         "AACSB",
         "EQUIS",
         "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "aba7b13c-6507-585e-86b0-99f1ef281e0b",
+      "name": "NMIMS School of Business Management (SBM), Bengaluru",
+      "country": "India",
+      "city": "Bengaluru",
+      "website": "https://sbm.nmims.edu/bengaluru",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "A prominent campus of the NMIMS network, distinct from the Mumbai flagship.",
+      "accreditations": [
+        "AACSB"
       ],
       "is_new_discovery": true
     },
@@ -2245,6 +2310,22 @@
       "is_new_discovery": true
     },
     {
+      "id": "78bd57d5-f94f-5e39-83d6-105a5c2551fd",
+      "name": "University of Texas at Austin — McCombs School of Business",
+      "country": "USA",
+      "city": "Austin",
+      "website": "https://www.mccombs.utexas.edu/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among the top 20 US business schools by US News and Financial Times.",
+      "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "b255ba84-7069-5dd6-a722-dbf92ffd4913",
       "name": "University of Toronto — Rotman School of Management",
       "country": "Canada",
@@ -2275,6 +2356,22 @@
         "AACSB",
         "EQUIS",
         "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "93b1ee57-56b3-5bce-aa50-cb8985f24434",
+      "name": "University of Washington — Foster School of Business",
+      "country": "USA",
+      "city": "Seattle",
+      "website": "https://foster.uw.edu/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Strong regional powerhouse with deep ties to the Pacific Northwest tech corridor.",
+      "accreditations": [
+        "AACSB"
       ],
       "is_new_discovery": true
     },
@@ -2527,7 +2624,7 @@
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic excellence and financial need."
+      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic merit and financial need."
     },
     {
       "id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
@@ -2541,14 +2638,14 @@
       "tests_accepted": [
         "GMAT",
         "GRE",
-        "TAGE MAGE"
+        "TAGE-MAGE"
       ],
       "test_waiver_possible": true,
-      "tuition": 26000,
+      "tuition": 26500,
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "notes": "Tuition and application fees are based on standard ESCP Specialized Master rates; specific scholarship opportunities are available via the ESCP Foundation."
+      "notes": "ESCP operates on a rolling admissions basis for this program, with applications reviewed as they are received until the cohort is full."
     },
     {
       "id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
@@ -2569,7 +2666,7 @@
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "notes": "Tuition fees are subject to annual review and scholarships are available based on academic merit and financial need."
+      "notes": "Tuition fees are subject to annual review and scholarships are available based on academic excellence and financial need."
     },
     {
       "id": "c6d062fa-2886-509f-945c-3ed2946aaee2",
@@ -7213,6 +7310,185 @@
       "application_fee": null,
       "official_url": "https://www.whu.edu/programs/master-programs/master-in-finance/",
       "notes": "Specialized Master's program for finance-focused graduates."
+    },
+    {
+      "id": "fa9a82f3-9e17-5752-99fd-c0c04c9ace8e",
+      "school_id": "233ace9e-b39d-569e-a1fa-0aec036fb418",
+      "name": "MBA",
+      "degree_type": "Other",
+      "duration_months": 24,
+      "intake": 300,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1750000,
+      "currency": "INR",
+      "application_fee": 2500,
+      "official_url": "https://www.iimkashipur.ac.in/academics/mba",
+      "notes": "Flagship program for freshers and experienced candidates."
+    },
+    {
+      "id": "4143ab22-a39a-59a0-95bd-b227878331cf",
+      "school_id": "08a7d426-a7cb-54b6-b5ba-61326ffaa775",
+      "name": "PGP (MBA)",
+      "degree_type": "Other",
+      "duration_months": 24,
+      "intake": 250,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1790000,
+      "currency": "INR",
+      "application_fee": 2000,
+      "official_url": "https://www.iimrohtak.ac.in/programmes/pgp.html",
+      "notes": "Flagship MBA program."
+    },
+    {
+      "id": "738d3392-1494-5a9c-8f74-0faee1a9a186",
+      "school_id": "aba7b13c-6507-585e-86b0-99f1ef281e0b",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 240,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "NMAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1400000,
+      "currency": "INR",
+      "application_fee": 3000,
+      "official_url": "https://sbm.nmims.edu/bengaluru",
+      "notes": "Separate campus from NMIMS Mumbai."
+    },
+    {
+      "id": "7fa4397f-f295-5329-ac42-4a98ef61645d",
+      "school_id": "78bd57d5-f94f-5e39-83d6-105a5c2551fd",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 21,
+      "intake": "Fall",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 118000,
+      "currency": "USD",
+      "application_fee": 200,
+      "official_url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/",
+      "notes": "Tuition reflects total program cost for non-residents."
+    },
+    {
+      "id": "19b30049-fd82-5684-af92-c56bc04a6348",
+      "school_id": "78bd57d5-f94f-5e39-83d6-105a5c2551fd",
+      "name": "MS in Business Analytics (MSBA)",
+      "degree_type": "Other",
+      "duration_months": 10,
+      "intake": "Summer",
+      "accepts_freshers": true,
+      "max_work_exp_years": 3,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 50000,
+      "currency": "USD",
+      "application_fee": 95,
+      "official_url": "https://www.mccombs.utexas.edu/graduate/ms-programs/ms-business-analytics/",
+      "notes": "Highly quantitative program."
+    },
+    {
+      "id": "afb01ac9-7995-52e1-a239-801a815838be",
+      "school_id": "c5873160-70b1-5312-83db-1851ac223ede",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 22,
+      "intake": "Fall",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 82000,
+      "currency": "USD",
+      "application_fee": 150,
+      "official_url": "https://www.scheller.gatech.edu/degree-programs/mba/full-time-mba/index.html",
+      "notes": "Strong focus on technology and innovation."
+    },
+    {
+      "id": "5d9d464b-90a6-5a12-adb7-d57aea82e5e6",
+      "school_id": "93b1ee57-56b3-5bce-aa50-cb8985f24434",
+      "name": "Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 21,
+      "intake": "Fall",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 75000,
+      "currency": "USD",
+      "application_fee": 85,
+      "official_url": "https://foster.uw.edu/academics/degree-programs/full-time-mba/",
+      "notes": "Excellent placement in Amazon, Microsoft, and consulting."
+    },
+    {
+      "id": "44a55496-b0bb-5137-8735-ca63c5a4ee58",
+      "school_id": "2adde8a8-71f6-5d03-924c-de8312342b9e",
+      "name": "Mannheim Full-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 12,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "Mannheim Admissions Test"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 39500,
+      "currency": "EUR",
+      "application_fee": null,
+      "official_url": "https://www.mannheim-business-school.com/en/programs/full-time-mba/",
+      "notes": "Flagship 12-month MBA program requiring at least 3 years of professional experience."
+    },
+    {
+      "id": "0d765425-dd71-50bb-bd4d-ccb91a25a066",
+      "school_id": "2adde8a8-71f6-5d03-924c-de8312342b9e",
+      "name": "Mannheim Part-Time MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "Mannheim Admissions Test"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 45000,
+      "currency": "EUR",
+      "application_fee": null,
+      "official_url": "https://www.mannheim-business-school.com/en/programs/part-time-mba/",
+      "notes": "Modular MBA program designed for working professionals."
     }
   ],
   "deadlines": [
@@ -10770,6 +11046,138 @@
       "last_verified_at": null
     },
     {
+      "id": "9dc6bc22-672a-5d87-ac4b-26046d4275c5",
+      "program_id": "b2eddf50-2f46-5a45-9abd-e3ac6affd808",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://liba.edu",
+      "last_verified_at": null
+    },
+    {
+      "id": "44523006-18ee-5e37-8339-ca8fc57e932a",
+      "program_id": "93711b9d-39ce-5488-83b9-99a743338064",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://ifmr.krea.edu.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "6aacd8c7-5762-5cd6-b0f8-0b6d9969dce1",
+      "program_id": "9673d88d-1ab9-5758-9387-ab827181b531",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.pumba.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "4a9dad23-664c-502c-8d02-ddbae142ad65",
+      "program_id": "b097aa15-bd55-590f-a4f6-8632b7ef9685",
+      "round_label": "Standard Deadline",
+      "deadline_at": null,
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www8.gsb.columbia.edu/programs/mba/admissions/deferred-enrollment",
+      "last_verified_at": null
+    },
+    {
+      "id": "531ffc1f-f091-5413-b41d-3559c34e2514",
+      "program_id": "5576e02e-1829-5ffc-bba2-ef6d44eee0d1",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.cmu.edu/tepper/programs/mba/admissions/index.html",
+      "last_verified_at": null
+    },
+    {
+      "id": "86a2f5bb-4abf-5c11-898e-5d88d1119569",
+      "program_id": "160920c2-1ca3-51e7-9ac3-1a15d96af647",
+      "round_label": "Priority Deadline",
+      "deadline_at": null,
+      "timezone": "America/New_York",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.cmu.edu/tepper/programs/ms-business-analytics/index.html",
+      "last_verified_at": null
+    },
+    {
+      "id": "3eb16a1e-6379-5036-9c13-a6397d2c46a8",
+      "program_id": "a95817ea-9410-504c-a146-1212fc226e31",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "America/Los_Angeles",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.anderson.ucla.edu/degrees/full-time-mba/admissions",
+      "last_verified_at": null
+    },
+    {
+      "id": "91fc05e2-bea4-5ecb-9016-1f62b9fa5849",
+      "program_id": "153c3b1f-1232-5d05-bea2-d9dddd2f6ae8",
+      "round_label": "Standard Deadline",
+      "deadline_at": null,
+      "timezone": "America/Los_Angeles",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.anderson.ucla.edu/degrees/master-of-quantitative-economics",
+      "last_verified_at": null
+    },
+    {
+      "id": "6fb1d779-b02d-547c-bc9f-c3d95a8b8d8a",
+      "program_id": "d5a754ae-d7b5-5162-bb12-4199af8b6cdb",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.hhs.se/en/education/mba/sse-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "9b653777-118c-597a-9cd5-d69e15770a0f",
+      "program_id": "fd49a629-3148-50d8-99bf-3990eec0b178",
+      "round_label": "General Admission",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.hhs.se/en/education/msc/mfin/",
+      "last_verified_at": null
+    },
+    {
+      "id": "46de3d86-e3a0-528e-808f-2eb54d0acf14",
+      "program_id": "f73c5531-a620-5308-9030-3dab513be7a8",
+      "round_label": "Rolling Admissions",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.whu.edu/programs/mba-program/full-time-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "bb4bda7c-9f95-5596-83ee-8f2692c042c9",
+      "program_id": "f85ee3fa-497b-5105-bdf1-659fb636c37b",
+      "round_label": "Rolling Admissions",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.whu.edu/programs/master-programs/master-in-finance/",
+      "last_verified_at": null
+    },
+    {
       "id": "ddb44abe-9997-5ef5-a223-fd10e43a07cb",
       "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
       "round_label": "Session 1",
@@ -10935,135 +11343,102 @@
       "last_verified_at": null
     },
     {
-      "id": "9dc6bc22-672a-5d87-ac4b-26046d4275c5",
-      "program_id": "b2eddf50-2f46-5a45-9abd-e3ac6affd808",
-      "round_label": "General Admission",
+      "id": "05dba4d9-7d02-59b6-8fc5-928ff6524d69",
+      "program_id": "fa9a82f3-9e17-5752-99fd-c0c04c9ace8e",
+      "round_label": "Final",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://liba.edu",
+      "source_url": "https://www.iimkashipur.ac.in/",
       "last_verified_at": null
     },
     {
-      "id": "44523006-18ee-5e37-8339-ca8fc57e932a",
-      "program_id": "93711b9d-39ce-5488-83b9-99a743338064",
-      "round_label": "General Admission",
+      "id": "58a398b5-5738-5ff4-81d1-585d5812fbb6",
+      "program_id": "4143ab22-a39a-59a0-95bd-b227878331cf",
+      "round_label": "Final",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://ifmr.krea.edu.in",
+      "source_url": "https://www.iimrohtak.ac.in/",
       "last_verified_at": null
     },
     {
-      "id": "6aacd8c7-5762-5cd6-b0f8-0b6d9969dce1",
-      "program_id": "9673d88d-1ab9-5758-9387-ab827181b531",
-      "round_label": "General Admission",
+      "id": "d9b0dfab-3c6d-5314-bd04-6c9cca21bd04",
+      "program_id": "738d3392-1494-5a9c-8f74-0faee1a9a186",
+      "round_label": "Final",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
-      "is_rolling": false,
+      "is_rolling": true,
       "confidence": "unverified",
-      "source_url": "https://www.pumba.in",
+      "source_url": "https://nmat.nmims.edu/",
       "last_verified_at": null
     },
     {
-      "id": "4a9dad23-664c-502c-8d02-ddbae142ad65",
-      "program_id": "b097aa15-bd55-590f-a4f6-8632b7ef9685",
-      "round_label": "Standard Deadline",
-      "deadline_at": null,
-      "timezone": "America/New_York",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www8.gsb.columbia.edu/programs/mba/admissions/deferred-enrollment",
-      "last_verified_at": null
-    },
-    {
-      "id": "531ffc1f-f091-5413-b41d-3559c34e2514",
-      "program_id": "5576e02e-1829-5ffc-bba2-ef6d44eee0d1",
+      "id": "331aae91-7677-5234-be75-e2ef6e9f7e84",
+      "program_id": "7fa4397f-f295-5329-ac42-4a98ef61645d",
       "round_label": "Round 1",
       "deadline_at": null,
-      "timezone": "America/New_York",
+      "timezone": "CST",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.cmu.edu/tepper/programs/mba/admissions/index.html",
+      "source_url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/",
       "last_verified_at": null
     },
     {
-      "id": "86a2f5bb-4abf-5c11-898e-5d88d1119569",
-      "program_id": "160920c2-1ca3-51e7-9ac3-1a15d96af647",
-      "round_label": "Priority Deadline",
-      "deadline_at": null,
-      "timezone": "America/New_York",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.cmu.edu/tepper/programs/ms-business-analytics/index.html",
-      "last_verified_at": null
-    },
-    {
-      "id": "3eb16a1e-6379-5036-9c13-a6397d2c46a8",
-      "program_id": "a95817ea-9410-504c-a146-1212fc226e31",
+      "id": "97caa1e5-96c5-58fa-8af2-9197066af336",
+      "program_id": "19b30049-fd82-5684-af92-c56bc04a6348",
       "round_label": "Round 1",
       "deadline_at": null,
-      "timezone": "America/Los_Angeles",
+      "timezone": "CST",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.anderson.ucla.edu/degrees/full-time-mba/admissions",
+      "source_url": "https://www.mccombs.utexas.edu/graduate/ms-programs/ms-business-analytics/",
       "last_verified_at": null
     },
     {
-      "id": "91fc05e2-bea4-5ecb-9016-1f62b9fa5849",
-      "program_id": "153c3b1f-1232-5d05-bea2-d9dddd2f6ae8",
-      "round_label": "Standard Deadline",
+      "id": "6e05cc73-7508-566f-a999-e2fb9c5c7a64",
+      "program_id": "afb01ac9-7995-52e1-a239-801a815838be",
+      "round_label": "Round 1",
       "deadline_at": null,
-      "timezone": "America/Los_Angeles",
+      "timezone": "EST",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.anderson.ucla.edu/degrees/master-of-quantitative-economics",
+      "source_url": "https://www.scheller.gatech.edu/degree-programs/mba/full-time-mba/index.html",
       "last_verified_at": null
     },
     {
-      "id": "6fb1d779-b02d-547c-bc9f-c3d95a8b8d8a",
-      "program_id": "d5a754ae-d7b5-5162-bb12-4199af8b6cdb",
+      "id": "c04a095a-5805-5e40-bd5b-a9b0f5f7e79b",
+      "program_id": "5d9d464b-90a6-5a12-adb7-d57aea82e5e6",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "PST",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://foster.uw.edu/academics/degree-programs/full-time-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "4f481230-e009-57ca-914b-81b6ed329a10",
+      "program_id": "44a55496-b0bb-5137-8735-ca63c5a4ee58",
       "round_label": "Rolling",
       "deadline_at": null,
       "timezone": "UTC",
       "is_rolling": true,
       "confidence": "unverified",
-      "source_url": "https://www.hhs.se/en/education/mba/sse-mba/",
+      "source_url": "https://www.mannheim-business-school.com/en/programs/full-time-mba/",
       "last_verified_at": null
     },
     {
-      "id": "9b653777-118c-597a-9cd5-d69e15770a0f",
-      "program_id": "fd49a629-3148-50d8-99bf-3990eec0b178",
-      "round_label": "General Admission",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.hhs.se/en/education/msc/mfin/",
-      "last_verified_at": null
-    },
-    {
-      "id": "46de3d86-e3a0-528e-808f-2eb54d0acf14",
-      "program_id": "f73c5531-a620-5308-9030-3dab513be7a8",
-      "round_label": "Rolling Admissions",
+      "id": "d4903bb1-3fe8-5263-8aff-df77a4a1b36c",
+      "program_id": "0d765425-dd71-50bb-bd4d-ccb91a25a066",
+      "round_label": "Rolling",
       "deadline_at": null,
       "timezone": "UTC",
       "is_rolling": true,
       "confidence": "unverified",
-      "source_url": "https://www.whu.edu/programs/mba-program/full-time-mba/",
-      "last_verified_at": null
-    },
-    {
-      "id": "bb4bda7c-9f95-5596-83ee-8f2692c042c9",
-      "program_id": "f85ee3fa-497b-5105-bdf1-659fb636c37b",
-      "round_label": "Rolling Admissions",
-      "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": true,
-      "confidence": "unverified",
-      "source_url": "https://www.whu.edu/programs/master-programs/master-in-finance/",
+      "source_url": "https://www.mannheim-business-school.com/en/programs/part-time-mba/",
       "last_verified_at": null
     }
   ]
