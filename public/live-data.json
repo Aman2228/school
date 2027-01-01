@@ -1,16 +1,10 @@
 {
   "sync_meta": {
-    "last_synced_at": "2027-01-01T18:09:48.890Z",
+    "last_synced_at": "2027-01-01T23:31:27.308Z",
     "sync_source": "github-actions-web",
-    "total_schools": 125,
-    "total_programs": 251,
+    "total_schools": 131,
+    "total_programs": 259,
     "newly_discovered_school_ids": [
-      "d67c0559-5dab-58d1-b5da-96d4feca2461",
-      "34687c1c-ff31-5626-a19b-2f83e73b7fbb",
-      "66bc2c21-ec86-588b-ae24-68626ebf0ca2",
-      "0203fff0-7e02-5fd2-877d-a15b024ff14f",
-      "65bc1f07-69b0-5a63-b2ce-93ac3fe5dea8",
-      "890b2718-782a-5e26-b651-8b40d2e6cb89",
       "c4d3f882-a57a-562f-adfa-e00d8a7e239b",
       "f4a0da5d-a426-524e-be2c-83ab96d2b55a",
       "7b841fb0-d952-56ae-8b16-264d57b3e178",
@@ -34,9 +28,99 @@
       "aba7b13c-6507-585e-86b0-99f1ef281e0b",
       "78bd57d5-f94f-5e39-83d6-105a5c2551fd",
       "c5873160-70b1-5312-83db-1851ac223ede",
-      "93b1ee57-56b3-5bce-aa50-cb8985f24434"
+      "93b1ee57-56b3-5bce-aa50-cb8985f24434",
+      "5c60de85-0588-5a83-abde-d0388be0afca",
+      "06603e99-7c64-5346-a700-2dd63bb214d4",
+      "18b705ef-6926-50f7-b570-ef88305f4124",
+      "c04edc22-e559-540f-90bd-66f6dff8b03b",
+      "38fb6f34-61cd-5a95-9e17-89b2423817d4",
+      "867a54de-be7e-50ce-99b7-fd0b030c8be5"
     ],
     "changelog": [
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "IIM Tiruchirappalli (Trichy)",
+        "summary": "Added missing program Post Graduate Program in Business Management (PGPBM) - Executive (Other) at IIM Tiruchirappalli (Trichy).",
+        "source_url": "https://www.iimtrichy.ac.in"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "IIM Tiruchirappalli (Trichy)",
+        "summary": "Added missing program PGP in Human Resources Management (PGP-HRM) (MBA) at IIM Tiruchirappalli (Trichy).",
+        "source_url": "https://www.iimtrichy.ac.in"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "Tsinghua University — School of Economics and Management (SEM)",
+        "summary": "Auto-discovered Tsinghua University — School of Economics and Management (SEM) (China, Tier 1) with 1 program(s).",
+        "source_url": "https://www.sem.tsinghua.edu.cn/"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "University of California, Berkeley — School of Information (I School)",
+        "summary": "Auto-discovered University of California, Berkeley — School of Information (I School) (USA, Tier 1) with 1 program(s).",
+        "source_url": "https://www.ischool.berkeley.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "University of Chicago — Harris School of Public Policy",
+        "summary": "Auto-discovered University of Chicago — Harris School of Public Policy (USA, Tier 1) with 1 program(s).",
+        "source_url": "https://harris.uchicago.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "Vinod Gupta School of Management (VGSoM), IIT Kharagpur",
+        "summary": "Auto-discovered Vinod Gupta School of Management (VGSoM), IIT Kharagpur (India, Tier 1) with 1 program(s).",
+        "source_url": "https://som.iitkgp.ac.in/"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "Department of Industrial and Management Engineering (IME), IIT Kanpur",
+        "summary": "Auto-discovered Department of Industrial and Management Engineering (IME), IIT Kanpur (India, Tier 1) with 1 program(s).",
+        "source_url": "https://www.iitk.ac.in/ime/"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "discovered",
+        "school_name": "Department of Management Studies, NIT Trichy",
+        "summary": "Auto-discovered Department of Management Studies, NIT Trichy (India, Tier 2) with 1 program(s).",
+        "source_url": "https://doms.nitt.edu/"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "verified",
+        "school_name": "ESCP Business School",
+        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
+      },
+      {
+        "timestamp": "2027-01-01T23:31:27.308Z",
+        "type": "verified",
+        "school_name": "IMT Ghaziabad",
+        "summary": "Verified PGDM: 1 round(s) synced (0 upcoming).",
+        "source_url": "https://www.imt.edu/admissions/pgdm/"
+      },
       {
         "timestamp": "2027-01-01T18:09:48.890Z",
         "type": "discovered",
@@ -232,90 +316,6 @@
         "school_name": "IIM Udaipur",
         "summary": "Added missing program MBA in Global Supply Chain Management (GSCM) (MBA) at IIM Udaipur.",
         "source_url": "https://www.iimu.ac.in/programs/one-year-mba-gscm"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "discovered",
-        "school_name": "IIM Udaipur",
-        "summary": "Added missing program MBA in Digital Enterprise Management (DEM) (MBA) at IIM Udaipur.",
-        "source_url": "https://www.iimu.ac.in/programs/one-year-mba-dem"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "discovered",
-        "school_name": "University of Michigan — Ross School of Business",
-        "summary": "Auto-discovered University of Michigan — Ross School of Business (United States, Tier 1) with 2 program(s).",
-        "source_url": "https://michiganross.umich.edu"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "discovered",
-        "school_name": "Northwestern University — Kellogg School of Management (Deferred MBA)",
-        "summary": "Auto-discovered Northwestern University — Kellogg School of Management (Deferred MBA) (United States, Tier 1) with 1 program(s).",
-        "source_url": "https://www.kellogg.northwestern.edu"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "discovered",
-        "school_name": "Dartmouth College — Tuck School of Business",
-        "summary": "Auto-discovered Dartmouth College — Tuck School of Business (United States, Tier 1) with 2 program(s).",
-        "source_url": "https://www.tuck.dartmouth.edu"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "discovered",
-        "school_name": "Institute of Management Technology (IMT), Hyderabad",
-        "summary": "Auto-discovered Institute of Management Technology (IMT), Hyderabad (India, Tier 2) with 1 program(s).",
-        "source_url": "https://www.imthyderabad.edu.in"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "discovered",
-        "school_name": "B. S. Abdur Crescent Institute of Science and Technology - Crescent Business School",
-        "summary": "Auto-discovered B. S. Abdur Crescent Institute of Science and Technology - Crescent Business School (India, Tier 3) with 1 program(s).",
-        "source_url": "https://crescent.education"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "discovered",
-        "school_name": "Institute of Management Technology (IMT), Nagpur",
-        "summary": "Auto-discovered Institute of Management Technology (IMT), Nagpur (India, Tier 2) with 1 program(s).",
-        "source_url": "https://www.imtngp.ac.in"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc in Marketing & Creativity: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Business Analytics & AI: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI"
-      },
-      {
-        "timestamp": "2027-01-01T01:22:30.662Z",
-        "type": "verified",
-        "school_name": "ESCP Business School",
-        "summary": "Verified MSc Finance: 1 round(s) synced (0 upcoming).",
-        "source_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "UVA Darden School of Business",
-        "summary": "Added missing program Master of Science in Business Analytics (MSBA) (Other) at UVA Darden School of Business.",
-        "source_url": "https://www.darden.virginia.edu/ms-business-analytics"
-      },
-      {
-        "timestamp": "2026-12-31T19:51:39.027Z",
-        "type": "discovered",
-        "school_name": "UVA Darden School of Business",
-        "summary": "Added missing program Full-Time MBA (MBA) at UVA Darden School of Business.",
-        "source_url": "https://www.darden.virginia.edu/mba/full-time"
       }
     ]
   },
@@ -1724,6 +1724,22 @@
       "is_new_discovery": true
     },
     {
+      "id": "06603e99-7c64-5346-a700-2dd63bb214d4",
+      "name": "Department of Industrial and Management Engineering (IME), IIT Kanpur",
+      "country": "India",
+      "city": "Kanpur",
+      "website": "https://www.iitk.ac.in/ime/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Top-tier IIT management department with strong focus on analytics and industrial management.",
+      "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "db42e829-9793-5444-8ad4-c6589a584061",
       "name": "Department of Management Sciences, PUMBA (Pune University)",
       "country": "India",
@@ -1736,6 +1752,22 @@
       "ranking_summary": "One of the oldest and most prestigious university-affiliated management departments in India.",
       "accreditations": [
         "NAAC A+"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "5c60de85-0588-5a83-abde-d0388be0afca",
+      "name": "Department of Management Studies, NIT Trichy",
+      "country": "India",
+      "city": "Tiruchirappalli",
+      "website": "https://doms.nitt.edu/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 2",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among top NIT management departments in NIRF rankings.",
+      "accreditations": [
+        "NBA"
       ],
       "is_new_discovery": true
     },
@@ -2190,6 +2222,24 @@
       "is_new_discovery": true
     },
     {
+      "id": "867a54de-be7e-50ce-99b7-fd0b030c8be5",
+      "name": "Tsinghua University — School of Economics and Management (SEM)",
+      "country": "China",
+      "city": "Beijing",
+      "website": "https://www.sem.tsinghua.edu.cn/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Top-ranked business school in China with strong global partnerships (e.g., MiM CEMS alliance).",
+      "accreditations": [
+        "AACSB",
+        "EQUIS",
+        "AMBA"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "890b2718-782a-5e26-b651-8b40d2e6cb89",
       "name": "TUM School of Management",
       "country": "Germany",
@@ -2225,6 +2275,22 @@
       "is_new_discovery": true
     },
     {
+      "id": "38fb6f34-61cd-5a95-9e17-89b2423817d4",
+      "name": "University of California, Berkeley — School of Information (I School)",
+      "country": "USA",
+      "city": "Berkeley",
+      "website": "https://www.ischool.berkeley.edu/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Premier institution for Master of Information and Data Science (MIDS) and Information Management and Systems (MIMS).",
+      "accreditations": [
+        "WASC"
+      ],
+      "is_new_discovery": true
+    },
+    {
       "id": "6deb269f-b192-5dc3-bde8-5e153614f641",
       "name": "University of California, Los Angeles (UCLA) — Anderson School of Management",
       "country": "United States",
@@ -2236,6 +2302,23 @@
       "credibility_score": 50,
       "ranking_summary": "Top-tier global business school with premier placements in tech, consulting, and entertainment in the Western US.",
       "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "c04edc22-e559-540f-90bd-66f6dff8b03b",
+      "name": "University of Chicago — Harris School of Public Policy",
+      "country": "USA",
+      "city": "Chicago",
+      "website": "https://harris.uchicago.edu/",
+      "logo_url": null,
+      "region": "Abroad",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "Consistently ranked among the top policy schools globally, often cross-listed with Booth for joint degrees.",
+      "accreditations": [
+        "NASPAA",
         "AACSB"
       ],
       "is_new_discovery": true
@@ -2370,6 +2453,22 @@
       "global_tier": "Tier 1",
       "credibility_score": 50,
       "ranking_summary": "Strong regional powerhouse with deep ties to the Pacific Northwest tech corridor.",
+      "accreditations": [
+        "AACSB"
+      ],
+      "is_new_discovery": true
+    },
+    {
+      "id": "18b705ef-6926-50f7-b570-ef88305f4124",
+      "name": "Vinod Gupta School of Management (VGSoM), IIT Kharagpur",
+      "country": "India",
+      "city": "Kharagpur",
+      "website": "https://som.iitkgp.ac.in/",
+      "logo_url": null,
+      "region": "India",
+      "global_tier": "Tier 1",
+      "credibility_score": 50,
+      "ranking_summary": "One of the oldest and most prestigious IIT management schools.",
       "accreditations": [
         "AACSB"
       ],
@@ -2620,11 +2719,11 @@
         "TAGE MAGE"
       ],
       "test_waiver_possible": true,
-      "tuition": 28000,
+      "tuition": 28500,
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-finance",
-      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic merit and financial need."
+      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic excellence and financial need."
     },
     {
       "id": "f16fc402-3eb2-5dc8-90b8-593dd3f50a99",
@@ -2638,14 +2737,14 @@
       "tests_accepted": [
         "GMAT",
         "GRE",
-        "TAGE-MAGE"
+        "TAGE MAGE"
       ],
       "test_waiver_possible": true,
-      "tuition": 26500,
+      "tuition": 26000,
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
-      "notes": "ESCP operates on a rolling admissions basis for this program, with applications reviewed as they are received until the cohort is full."
+      "notes": "Tuition and application fees are based on standard ESCP Specialized Master rates; specific scholarship opportunities are available via the ESCP Foundation."
     },
     {
       "id": "4ac5893a-e281-5b1b-a87f-8db1cf67fd20",
@@ -2666,7 +2765,7 @@
       "currency": "EUR",
       "application_fee": 130,
       "official_url": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-marketing-and-creativity",
-      "notes": "Tuition fees are subject to annual review and scholarships are available based on academic excellence and financial need."
+      "notes": "Tuition fees are subject to annual review; scholarships are available based on academic merit and financial need."
     },
     {
       "id": "c6d062fa-2886-509f-945c-3ed2946aaee2",
@@ -3960,7 +4059,7 @@
       "currency": "INR",
       "application_fee": 3500,
       "official_url": "https://www.imt.edu/admissions/pgdm/",
-      "notes": "Common form covers Ghaziabad, Nagpur, Hyderabad (₹3,500). GMAT scores due Jan 15, 2027; offline CTPI (Critical Thinking + PI) from Jan 8, 2027."
+      "notes": "The application deadline for the 2027 intake was officially listed as 28 November 2026."
     },
     {
       "id": "e1ca9010-a3f6-54de-bc8b-a4bfc2898718",
@@ -7489,6 +7588,164 @@
       "application_fee": null,
       "official_url": "https://www.mannheim-business-school.com/en/programs/part-time-mba/",
       "notes": "Modular MBA program designed for working professionals."
+    },
+    {
+      "id": "9b9c407b-94f5-5d2e-928d-2198cb74779c",
+      "school_id": "5c60de85-0588-5a83-abde-d0388be0afca",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 75,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 300000,
+      "currency": "INR",
+      "application_fee": 1500,
+      "official_url": "https://doms.nitt.edu/mba-admissions/",
+      "notes": "Tuition fee is per year; subject to revision."
+    },
+    {
+      "id": "fc551380-0276-5965-8917-5b6317be62d7",
+      "school_id": "06603e99-7c64-5346-a700-2dd63bb214d4",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 100,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 400000,
+      "currency": "INR",
+      "application_fee": 1600,
+      "official_url": "https://www.iitk.ac.in/ime/mba-admissions",
+      "notes": "Tuition fee is per year."
+    },
+    {
+      "id": "16017a6a-1fbf-5c27-a5aa-77e927e8768e",
+      "school_id": "18b705ef-6926-50f7-b570-ef88305f4124",
+      "name": "MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": 150,
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 1200000,
+      "currency": "INR",
+      "application_fee": 1600,
+      "official_url": "https://som.iitkgp.ac.in/admission/",
+      "notes": "Total program fee."
+    },
+    {
+      "id": "72e82604-99a3-5623-b2fe-76951bed49f8",
+      "school_id": "c04edc22-e559-540f-90bd-66f6dff8b03b",
+      "name": "Master of Public Policy (MPP)",
+      "degree_type": "Other",
+      "duration_months": 21,
+      "intake": "Autumn",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GRE",
+        "GMAT"
+      ],
+      "test_waiver_possible": true,
+      "tuition": 65000,
+      "currency": "USD",
+      "application_fee": 95,
+      "official_url": "https://harris.uchicago.edu/academics/degrees/master-public-policy-mpp",
+      "notes": "Highly quantitative curriculum; often pursued by candidates interested in economic policy and consulting."
+    },
+    {
+      "id": "fbe94762-34de-5bfd-aac5-39887ed74f88",
+      "school_id": "38fb6f34-61cd-5a95-9e17-89b2423817d4",
+      "name": "Master of Information Management and Systems (MIMS)",
+      "degree_type": "Other",
+      "duration_months": 21,
+      "intake": "Autumn",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GRE"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 58000,
+      "currency": "USD",
+      "application_fee": 120,
+      "official_url": "https://www.ischool.berkeley.edu/programs/mims",
+      "notes": "Focuses on the intersection of technology, business, and social science."
+    },
+    {
+      "id": "57df7f3a-2d38-585a-8f2d-d3e02f4acae5",
+      "school_id": "867a54de-be7e-50ce-99b7-fd0b030c8be5",
+      "name": "Tsinghua Global MBA",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "Autumn",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "GMAT",
+        "GRE",
+        "Tsinghua MBA Entrance Exam"
+      ],
+      "test_waiver_possible": false,
+      "tuition": 198000,
+      "currency": "CNY",
+      "application_fee": 800,
+      "official_url": "https://gmba.sem.tsinghua.edu.cn/",
+      "notes": "Joint program with MIT Sloan; highly selective."
+    },
+    {
+      "id": "d993f31d-d89d-5b94-a709-0ee3511dc068",
+      "school_id": "0190deaa-c0c7-59f1-b864-d16b59ad0411",
+      "name": "PGP in Human Resources Management (PGP-HRM)",
+      "degree_type": "MBA",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": true,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.iimtrichy.ac.in",
+      "notes": "Specialized MBA program focused on Human Resources Management."
+    },
+    {
+      "id": "b281eb28-ed5c-53cb-8ac5-f2db2480af33",
+      "school_id": "0190deaa-c0c7-59f1-b864-d16b59ad0411",
+      "name": "Post Graduate Program in Business Management (PGPBM) - Executive",
+      "degree_type": "Other",
+      "duration_months": 24,
+      "intake": "2027",
+      "accepts_freshers": false,
+      "max_work_exp_years": null,
+      "tests_accepted": [
+        "CAT",
+        "GMAT",
+        "GRE",
+        "IIMT Entrance Test"
+      ],
+      "test_waiver_possible": false,
+      "tuition": null,
+      "currency": "INR",
+      "application_fee": null,
+      "official_url": "https://www.iimtrichy.ac.in",
+      "notes": "Executive program designed for working professionals."
     }
   ],
   "deadlines": [
@@ -9086,39 +9343,6 @@
       "confidence": "verified",
       "source_url": "https://admissions.mdi.ac.in/mdi-application-form",
       "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "10052bec-4e28-5027-bb5c-a3141c9212ca",
-      "program_id": "744e3e12-c45f-524c-b417-ade396d6ce2c",
-      "round_label": "Common Application Deadline",
-      "deadline_at": "2026-11-28T23:59:00+05:30",
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://www.imt.edu/admissions/pgdm/",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "1aa31ea1-1a4a-5f3d-b6aa-b533e17ce947",
-      "program_id": "744e3e12-c45f-524c-b417-ade396d6ce2c",
-      "round_label": "GMAT Score Submission Deadline",
-      "deadline_at": "2027-01-15T23:59:00+05:30",
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
-      "confidence": "verified",
-      "source_url": "https://www.imt.edu/admissions/pgdm/",
-      "last_verified_at": "2026-12-13"
-    },
-    {
-      "id": "1d208853-431b-58ac-b5be-407840e984f9",
-      "program_id": "744e3e12-c45f-524c-b417-ade396d6ce2c",
-      "round_label": "Final Phase Reopening (Verify)",
-      "deadline_at": null,
-      "timezone": "Asia/Kolkata",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.imt.edu/admissions/pgdm/",
-      "last_verified_at": null
     },
     {
       "id": "0f8980b6-451b-5037-9acd-1d53d3db574b",
@@ -11178,6 +11402,127 @@
       "last_verified_at": null
     },
     {
+      "id": "05dba4d9-7d02-59b6-8fc5-928ff6524d69",
+      "program_id": "fa9a82f3-9e17-5752-99fd-c0c04c9ace8e",
+      "round_label": "Final",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimkashipur.ac.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "58a398b5-5738-5ff4-81d1-585d5812fbb6",
+      "program_id": "4143ab22-a39a-59a0-95bd-b227878331cf",
+      "round_label": "Final",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimrohtak.ac.in/",
+      "last_verified_at": null
+    },
+    {
+      "id": "d9b0dfab-3c6d-5314-bd04-6c9cca21bd04",
+      "program_id": "738d3392-1494-5a9c-8f74-0faee1a9a186",
+      "round_label": "Final",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://nmat.nmims.edu/",
+      "last_verified_at": null
+    },
+    {
+      "id": "331aae91-7677-5234-be75-e2ef6e9f7e84",
+      "program_id": "7fa4397f-f295-5329-ac42-4a98ef61645d",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "CST",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "97caa1e5-96c5-58fa-8af2-9197066af336",
+      "program_id": "19b30049-fd82-5684-af92-c56bc04a6348",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "CST",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.mccombs.utexas.edu/graduate/ms-programs/ms-business-analytics/",
+      "last_verified_at": null
+    },
+    {
+      "id": "6e05cc73-7508-566f-a999-e2fb9c5c7a64",
+      "program_id": "afb01ac9-7995-52e1-a239-801a815838be",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "EST",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.scheller.gatech.edu/degree-programs/mba/full-time-mba/index.html",
+      "last_verified_at": null
+    },
+    {
+      "id": "c04a095a-5805-5e40-bd5b-a9b0f5f7e79b",
+      "program_id": "5d9d464b-90a6-5a12-adb7-d57aea82e5e6",
+      "round_label": "Round 1",
+      "deadline_at": null,
+      "timezone": "PST",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://foster.uw.edu/academics/degree-programs/full-time-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "4f481230-e009-57ca-914b-81b6ed329a10",
+      "program_id": "44a55496-b0bb-5137-8735-ca63c5a4ee58",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.mannheim-business-school.com/en/programs/full-time-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "d4903bb1-3fe8-5263-8aff-df77a4a1b36c",
+      "program_id": "0d765425-dd71-50bb-bd4d-ccb91a25a066",
+      "round_label": "Rolling",
+      "deadline_at": null,
+      "timezone": "UTC",
+      "is_rolling": true,
+      "confidence": "unverified",
+      "source_url": "https://www.mannheim-business-school.com/en/programs/part-time-mba/",
+      "last_verified_at": null
+    },
+    {
+      "id": "1aa31ea1-1a4a-5f3d-b6aa-b533e17ce947",
+      "program_id": "744e3e12-c45f-524c-b417-ade396d6ce2c",
+      "round_label": "GMAT Score Submission Deadline",
+      "deadline_at": "2027-01-15T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.imt.edu/admissions/pgdm/",
+      "last_verified_at": "2026-12-13"
+    },
+    {
+      "id": "240fc3cf-28bf-5e36-ba35-a3d946f2cc9c",
+      "program_id": "744e3e12-c45f-524c-b417-ade396d6ce2c",
+      "round_label": "General Admissions",
+      "deadline_at": "2026-11-28T23:59:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "verified",
+      "source_url": "https://www.imt.edu/admissions/pgdm/",
+      "last_verified_at": "2027-01-01"
+    },
+    {
       "id": "ddb44abe-9997-5ef5-a223-fd10e43a07cb",
       "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
       "round_label": "Session 1",
@@ -11222,9 +11567,9 @@
       "last_verified_at": "2026-12-13"
     },
     {
-      "id": "0fadcfda-99ef-5dd4-bf67-967afb5cfda0",
+      "id": "8ce725d5-ed44-5fcc-bf82-ade35bf2f25d",
       "program_id": "4541fbce-0853-5062-ba40-1ca1fbfc66ac",
-      "round_label": "Round 1",
+      "round_label": "Rolling Admissions",
       "deadline_at": null,
       "timezone": "Europe/Paris",
       "is_rolling": true,
@@ -11343,102 +11688,91 @@
       "last_verified_at": null
     },
     {
-      "id": "05dba4d9-7d02-59b6-8fc5-928ff6524d69",
-      "program_id": "fa9a82f3-9e17-5752-99fd-c0c04c9ace8e",
-      "round_label": "Final",
+      "id": "ad9950f9-f74a-5402-8f44-cb253d42b5e8",
+      "program_id": "9b9c407b-94f5-5d2e-928d-2198cb74779c",
+      "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimkashipur.ac.in/",
+      "source_url": "https://doms.nitt.edu/",
       "last_verified_at": null
     },
     {
-      "id": "58a398b5-5738-5ff4-81d1-585d5812fbb6",
-      "program_id": "4143ab22-a39a-59a0-95bd-b227878331cf",
-      "round_label": "Final",
+      "id": "f41277cb-4a15-55fb-bc83-f22cfa42659d",
+      "program_id": "fc551380-0276-5965-8917-5b6317be62d7",
+      "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.iimrohtak.ac.in/",
+      "source_url": "https://www.iitk.ac.in/ime/",
       "last_verified_at": null
     },
     {
-      "id": "d9b0dfab-3c6d-5314-bd04-6c9cca21bd04",
-      "program_id": "738d3392-1494-5a9c-8f74-0faee1a9a186",
-      "round_label": "Final",
+      "id": "4e1614b3-e6d3-5762-895d-73f6522d298e",
+      "program_id": "16017a6a-1fbf-5c27-a5aa-77e927e8768e",
+      "round_label": "General",
       "deadline_at": null,
       "timezone": "Asia/Kolkata",
-      "is_rolling": true,
+      "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://nmat.nmims.edu/",
+      "source_url": "https://som.iitkgp.ac.in/",
       "last_verified_at": null
     },
     {
-      "id": "331aae91-7677-5234-be75-e2ef6e9f7e84",
-      "program_id": "7fa4397f-f295-5329-ac42-4a98ef61645d",
+      "id": "7409c6a4-2412-5d5d-97fd-fa369b2e2541",
+      "program_id": "72e82604-99a3-5623-b2fe-76951bed49f8",
       "round_label": "Round 1",
       "deadline_at": null,
       "timezone": "CST",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/",
+      "source_url": "https://harris.uchicago.edu/admissions/apply",
       "last_verified_at": null
     },
     {
-      "id": "97caa1e5-96c5-58fa-8af2-9197066af336",
-      "program_id": "19b30049-fd82-5684-af92-c56bc04a6348",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "CST",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.mccombs.utexas.edu/graduate/ms-programs/ms-business-analytics/",
-      "last_verified_at": null
-    },
-    {
-      "id": "6e05cc73-7508-566f-a999-e2fb9c5c7a64",
-      "program_id": "afb01ac9-7995-52e1-a239-801a815838be",
-      "round_label": "Round 1",
-      "deadline_at": null,
-      "timezone": "EST",
-      "is_rolling": false,
-      "confidence": "unverified",
-      "source_url": "https://www.scheller.gatech.edu/degree-programs/mba/full-time-mba/index.html",
-      "last_verified_at": null
-    },
-    {
-      "id": "c04a095a-5805-5e40-bd5b-a9b0f5f7e79b",
-      "program_id": "5d9d464b-90a6-5a12-adb7-d57aea82e5e6",
-      "round_label": "Round 1",
+      "id": "1d2e0517-2a00-59a7-aa46-0084430226d5",
+      "program_id": "fbe94762-34de-5bfd-aac5-39887ed74f88",
+      "round_label": "Final Deadline",
       "deadline_at": null,
       "timezone": "PST",
       "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://foster.uw.edu/academics/degree-programs/full-time-mba/",
+      "source_url": "https://www.ischool.berkeley.edu/admissions/mims/apply",
       "last_verified_at": null
     },
     {
-      "id": "4f481230-e009-57ca-914b-81b6ed329a10",
-      "program_id": "44a55496-b0bb-5137-8735-ca63c5a4ee58",
-      "round_label": "Rolling",
+      "id": "737923c4-0eaf-5aed-befb-1efe7c870436",
+      "program_id": "57df7f3a-2d38-585a-8f2d-d3e02f4acae5",
+      "round_label": "Round 1",
       "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": true,
+      "timezone": "CST",
+      "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.mannheim-business-school.com/en/programs/full-time-mba/",
+      "source_url": "https://gmba.sem.tsinghua.edu.cn/Admissions/Application_Process.htm",
       "last_verified_at": null
     },
     {
-      "id": "d4903bb1-3fe8-5263-8aff-df77a4a1b36c",
-      "program_id": "0d765425-dd71-50bb-bd4d-ccb91a25a066",
-      "round_label": "Rolling",
+      "id": "b9a4269e-b713-5e20-aaa8-7af6ff507b3d",
+      "program_id": "d993f31d-d89d-5b94-a709-0ee3511dc068",
+      "round_label": "General",
       "deadline_at": null,
-      "timezone": "UTC",
-      "is_rolling": true,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
       "confidence": "unverified",
-      "source_url": "https://www.mannheim-business-school.com/en/programs/part-time-mba/",
+      "source_url": "https://www.iimtrichy.ac.in",
+      "last_verified_at": null
+    },
+    {
+      "id": "73b10673-1484-571e-88f5-6bdc8831f459",
+      "program_id": "b281eb28-ed5c-53cb-8ac5-f2db2480af33",
+      "round_label": "General",
+      "deadline_at": null,
+      "timezone": "Asia/Kolkata",
+      "is_rolling": false,
+      "confidence": "unverified",
+      "source_url": "https://www.iimtrichy.ac.in",
       "last_verified_at": null
     }
   ]
