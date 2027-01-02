@@ -1,0 +1,19 @@
+{
+  "name": "Admissions Tracker — India & Abroad",
+  "short_name": "Admissions",
+  "description": "Track Indian & global MiM, MS, Deferred MBA, and PGDM deadlines, scholarships, and live updates.",
+  "start_url": "/school/",
+  "scope": "/school/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='84' font-weight='bold'%3EAT%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
